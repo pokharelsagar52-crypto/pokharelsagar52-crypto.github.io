@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>SN Cold Store — Staff & POS</title>
-  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
       --bg: #111111;
@@ -444,4 +444,589 @@
     <div class="calc-preview" id="totalPreview">Total: 1 unit</div>
 
     <div class="pos-actions">
-      <button class="
+      <button class="btn btn-green" onclick="recordTransaction('bikri')">Record Bikri (Sale)</button>
+      <button class="btn btn-cyan" onclick="recordTransaction('kharid')">Record Kharid (In)</button>
+    </div>
+
+    <div class="hint">Scan a barcode repeatedly to auto-add quantity, or pick an SKU above.</div>
+  </div>
+
+  <!-- Inventory Stats -->
+  <div class="stats-grid">
+    <div class="stat-box">
+      <div class="stat-val" id="statTotal">0</div>
+      <div class="stat-lbl">Total Items</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val green" id="statIn">0</div>
+      <div class="stat-lbl">In Stock</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-val red" id="statOut">0</div>
+      <div class="stat-lbl">Out of Stock</div>
+    </div>
+  </div>
+
+  <!-- Search & Filters -->
+  <div class="row">
+    <input type="text" id="searchInput" placeholder="Search item name or size (e.g. 8848, 650ml, Coke)..." oninput="renderItems()" />
+  </div>
+  <div class="row">
+    <select id="stockFilter" onchange="renderItems()">
+      <option value="all">All Stock Status</option>
+      <option value="in">In Stock Only</option>
+      <option value="out">Out of Stock Only</option>
+    </select>
+    <button class="btn" style="width:auto;" onclick="loadAllData()">Refresh</button>
+  </div>
+
+  <div class="chips" id="categoryChips"></div>
+
+  <!-- Inventory List -->
+  <div id="itemsList"></div>
+
+  <!-- Recent Ledger -->
+  <div class="card" style="margin-top:16px;">
+    <div class="card-header">
+      <div class="card-title">Recent Kharid / Bikri Log</div>
+      <button class="btn" onclick="loadTransactions()">Reload</button>
+    </div>
+    <div id="txList"><div class="hint">No transactions recorded yet.</div></div>
+  </div>
+
+</div>
+
+<!-- Staff PIN Modal -->
+<div class="modal-backdrop hidden" id="staffPinModal">
+  <div class="modal">
+    <div class="card-title" style="margin-bottom:8px;">Staff Counter Login</div>
+    <p class="hint" style="margin-bottom:12px;">Enter SN Cold Store staff PIN to access POS & stock control.</p>
+    <div class="row">
+      <input type="password" id="staffPinInput" placeholder="Staff PIN" onkeydown="if(event.key==='Enter') submitStaffPin()" />
+    </div>
+    <button class="btn btn-orange" style="width:100%;" onclick="submitStaffPin()">Enter Counter</button>
+  </div>
+</div>
+
+<!-- Add New SKU Modal -->
+<div class="modal-backdrop hidden" id="addSkuModal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="card-title">Add New Item</div>
+      <button class="btn" onclick="closeAddModal()">Close</button>
+    </div>
+    <div class="row"><input type="text" id="newName" placeholder="Item Name (e.g. Gorkha Strong)" /></div>
+    <div class="row"><input type="text" id="newSize" placeholder="Size (e.g. 650ml)" /></div>
+    <div class="row"><input type="text" id="newCategory" placeholder="Category (e.g. Beer, Vodka, Soft Drinks)" /></div>
+    <div class="row"><input type="text" id="newBarcode" placeholder="Barcode (optional)" /></div>
+    <button class="btn btn-orange" style="width:100%;" onclick="createNewSku()">Save Item</button>
+  </div>
+</div>
+
+<div class="toast hidden" id="toast"></div>
+
+<script>
+  const API_BASE = 'https://sn-cold-backend.onrender.com/api';
+
+  let staffToken = localStorage.getItem('sn_staff_token') || '';
+  let adminToken = localStorage.getItem('sn_admin_token') || '';
+  let allItems = [];
+  let selectedCategory = 'All';
+  let lastScannedCode = '';
+  let html5QrInstance = null;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.remove('hidden');
+    clearTimeout(t._timer);
+    t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+  }
+
+  function authHeaders(includeAdmin = false) {
+    const h = { 'Content-Type': 'application/json' };
+    if (staffToken) h['x-staff-token'] = staffToken;
+    if (includeAdmin && adminToken) h['x-admin-token'] = adminToken;
+    return h;
+  }
+
+  // --- Universal Camera Scanner (iOS Safari, Android Chrome, Desktop) ---
+  async function toggleCamScanner() {
+    if (html5QrInstance) {
+      await stopCamScanner();
+    } else {
+      await startCamScanner();
+    }
+  }
+
+  async function startCamScanner() {
+    const wrap = document.getElementById('camWrap');
+    const status = document.getElementById('camStatusText');
+    const btn = document.getElementById('scanCamBtn');
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      showToast('Camera blocked: open page over HTTPS in Safari/Chrome');
+      document.getElementById('barcodeInput').focus();
+      return;
+    }
+
+    if (typeof Html5Qrcode === 'undefined') {
+      showToast('Scanner library still loading — try again in 2s');
+      return;
+    }
+
+    wrap.style.display = 'block';
+    status.textContent = 'Starting rear camera...';
+    btn.textContent = 'Stop Cam';
+
+    try {
+      html5QrInstance = new Html5Qrcode('camReader');
+      await html5QrInstance.start(
+        { facingMode: 'environment' },
+        {
+          fps: 12,
+          qrbox: { width: 250, height: 130 },
+          aspectRatio: 1.5
+        },
+        async (decodedText) => {
+          const code = decodedText.trim();
+          if (!code) return;
+          if (navigator.vibrate) navigator.vibrate(80);
+          document.getElementById('barcodeInput').value = code;
+          await stopCamScanner();
+          lookupBarcode(true);
+        },
+        () => {}
+      );
+      status.textContent = 'Align bottle barcode inside the box';
+    } catch (err) {
+      await stopCamScanner();
+      showToast('Camera unavailable: allow camera permission in browser settings');
+      document.getElementById('barcodeInput').focus();
+    }
+  }
+
+  async function stopCamScanner() {
+    const wrap = document.getElementById('camWrap');
+    const btn = document.getElementById('scanCamBtn');
+    if (html5QrInstance) {
+      try {
+        await html5QrInstance.stop();
+        html5QrInstance.clear();
+      } catch (e) {}
+      html5QrInstance = null;
+    }
+    wrap.style.display = 'none';
+    btn.textContent = 'Scan Cam';
+  }
+
+  // --- Staff Auth ---
+  async function submitStaffPin() {
+    const pin = document.getElementById('staffPinInput').value.trim();
+    if (!pin) return;
+    try {
+      const res = await fetch(`${API_BASE}/staff/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ pin })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Invalid PIN');
+      staffToken = data.token || pin;
+      localStorage.setItem('sn_staff_token', staffToken);
+      document.getElementById('staffPinModal').classList.add('hidden');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  function staffLogout() {
+    localStorage.removeItem('sn_staff_token');
+    localStorage.removeItem('sn_admin_token');
+    staffToken = '';
+    adminToken = '';
+    location.reload();
+  }
+
+  // --- Partner Admin Auth ---
+  function openAdminBox() {
+    if (adminToken) {
+      document.getElementById('adminPnlCard').classList.toggle('hidden');
+      return;
+    }
+    document.getElementById('adminLoginCard').classList.remove('hidden');
+  }
+  function closeAdminBox() {
+    document.getElementById('adminLoginCard').classList.add('hidden');
+  }
+
+  async function submitAdminLogin() {
+    const adminId = document.getElementById('adminIdInput').value.trim();
+    const password = document.getElementById('adminPassInput').value.trim();
+    if (!adminId || !password) return showToast('Enter Admin ID and Password');
+    try {
+      const res = await fetch(`${API_BASE}/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminId, password })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Admin login failed');
+      adminToken = data.token;
+      localStorage.setItem('sn_admin_token', adminToken);
+      closeAdminBox();
+      applyAdminUiState();
+      loadAllData();
+      showToast('Partner Admin Unlocked');
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  function lockAdmin() {
+    adminToken = '';
+    localStorage.removeItem('sn_admin_token');
+    applyAdminUiState();
+    renderItems();
+    showToast('Partner Admin Locked');
+  }
+
+  function applyAdminUiState() {
+    const isAdmin = Boolean(adminToken);
+    document.getElementById('adminPnlCard').classList.toggle('hidden', !isAdmin);
+    document.getElementById('headerSub').textContent = isAdmin
+      ? 'BOKSE CHOWK — PARTNER ADMIN + POS'
+      : 'BOKSE CHOWK — STAFF & POS';
+    const btn = document.getElementById('adminToggleBtn');
+    btn.textContent = isAdmin ? 'Partner Mode' : 'Admin';
+  }
+
+  // --- Data Loading ---
+  async function loadAllData() {
+    try {
+      const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(true) });
+      if (res.status === 401 || res.status === 403) {
+        document.getElementById('staffPinModal').classList.remove('hidden');
+        return;
+      }
+      const data = await res.json();
+      allItems = Array.isArray(data) ? data : (data.items || []);
+      populatePosSelect();
+      renderCategories();
+      renderItems();
+      loadTransactions();
+    } catch (e) {
+      showToast('Backend waking up — tap Refresh in a few seconds');
+    }
+  }
+
+  function populatePosSelect() {
+    const sel = document.getElementById('posSkuSelect');
+    const prev = sel.value;
+    sel.innerHTML = allItems.map(item =>
+      `<option value="${item._id}">${item.name} (${item.size || ''})</option>`
+    ).join('');
+    if (prev && allItems.some(i => i._id === prev)) sel.value = prev;
+    updateTotalPreview();
+  }
+
+  function renderCategories() {
+    const cats = ['All', ...new Set(allItems.map(i => i.category).filter(Boolean))];
+    document.getElementById('categoryChips').innerHTML = cats.map(c =>
+      `<div class="chip ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</div>`
+    ).join('');
+  }
+
+  function selectCategory(cat) {
+    selectedCategory = cat;
+    renderCategories();
+    renderItems();
+  }
+
+  function renderItems() {
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sf = document.getElementById('stockFilter').value;
+
+    const inCount = allItems.filter(i => i.inStock !== false).length;
+    document.getElementById('statTotal').textContent = allItems.length;
+    document.getElementById('statIn').textContent = inCount;
+    document.getElementById('statOut').textContent = allItems.length - inCount;
+
+    const filtered = allItems.filter(item => {
+      if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
+      if (sf === 'in' && item.inStock === false) return false;
+      if (sf === 'out' && item.inStock !== false) return false;
+      if (q) {
+        const hay = `${item.name} ${item.size || ''} ${item.category || ''} ${item.barcode || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const isAdmin = Boolean(adminToken);
+    document.getElementById('itemsList').innerHTML = filtered.map(item => {
+      const inStock = item.inStock !== false;
+      const bCode = item.barcode ? ` · #${item.barcode}` : '';
+      const adminBlock = isAdmin ? `
+        <div class="admin-fields">
+          <div>
+            <label>Box Qty</label>
+            <input type="number" id="boxQty_${item._id}" value="${item.unitsPerBox || 12}" />
+          </div>
+          <div>
+            <label>Cost (Rs)</label>
+            <input type="number" id="cost_${item._id}" value="${item.costPrice || 0}" />
+          </div>
+          <div>
+            <label>Retail (Rs)</label>
+            <input type="number" id="retail_${item._id}" value="${item.retailPrice || 0}" />
+          </div>
+          <div>
+            <label>Box Rate</label>
+            <input type="number" id="boxRate_${item._id}" value="${item.boxRate || 0}" />
+          </div>
+          <div class="admin-save-row">
+            <button class="btn btn-amber" style="padding:5px 10px; font-size:0.74rem;" onclick="saveAdminPricing('${item._id}')">Save Pricing</button>
+          </div>
+        </div>
+      ` : '';
+
+      return `
+        <div class="sku-card">
+          <div class="sku-top">
+            <div onclick="selectSkuForPos('${item._id}')" style="cursor:pointer; flex:1;">
+              <div class="sku-name">${item.name}</div>
+              <div class="sku-meta">${item.size || ''} <span>${item.category || ''}${bCode}</span></div>
+            </div>
+            <button class="status-pill ${inStock ? 'in-stock' : 'out-stock'}" onclick="toggleStock('${item._id}', ${!inStock})">
+              ${inStock ? 'IN STOCK' : 'OUT OF STOCK'}
+            </button>
+          </div>
+          ${adminBlock}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectSkuForPos(id) {
+    document.getElementById('posSkuSelect').value = id;
+    updateTotalPreview();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // --- POS Actions ---
+  function lookupBarcode(fromCam = false) {
+    const code = document.getElementById('barcodeInput').value.trim();
+    if (!code) return;
+    const found = allItems.find(i => i.barcode && i.barcode.trim() === code);
+    if (found) {
+      const sel = document.getElementById('posSkuSelect');
+      if (sel.value === found._id && lastScannedCode === code) {
+        changeQty(1);
+      } else {
+        sel.value = found._id;
+        document.getElementById('posQtyInput').value = 1;
+        updateTotalPreview();
+      }
+      lastScannedCode = code;
+      showToast(`Matched: ${found.name} (${found.size || ''})`);
+      if (fromCam) document.getElementById('barcodeInput').value = '';
+    } else {
+      showToast('New barcode — pick SKU below & tap Link SKU');
+    }
+  }
+
+  async function linkBarcodeToSku() {
+    const barcode = document.getElementById('barcodeInput').value.trim();
+    const id = document.getElementById('posSkuSelect').value;
+    if (!barcode) return showToast('Scan or enter a barcode first');
+    try {
+      const res = await fetch(`${API_BASE}/items/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders(false),
+        body: JSON.stringify({ barcode })
+      });
+      if (!res.ok) throw new Error('Failed to link barcode');
+      showToast('Barcode linked to SKU!');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  function changeQty(delta) {
+    const inp = document.getElementById('posQtyInput');
+    const next = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+    inp.value = next;
+    updateTotalPreview();
+  }
+
+  function updateTotalPreview() {
+    const id = document.getElementById('posSkuSelect').value;
+    const item = allItems.find(i => i._id === id);
+    const qty = Math.max(1, parseInt(document.getElementById('posQtyInput').value, 10) || 1);
+    const mode = document.getElementById('posUnitMode').value;
+    const perBox = (item && item.unitsPerBox) ? item.unitsPerBox : 12;
+    const totalUnits = mode === 'box' ? qty * perBox : qty;
+    document.getElementById('totalPreview').textContent = mode === 'box'
+      ? `Total: ${qty} box(es) = ${totalUnits} units`
+      : `Total: ${totalUnits} unit${totalUnits > 1 ? 's' : ''}`;
+  }
+
+  async function recordTransaction(type) {
+    const itemId = document.getElementById('posSkuSelect').value;
+    const item = allItems.find(i => i._id === itemId);
+    if (!item) return;
+
+    const rawQty = Math.max(1, parseInt(document.getElementById('posQtyInput').value, 10) || 1);
+    const mode = document.getElementById('posUnitMode').value;
+    const perBox = item.unitsPerBox || 12;
+    const units = mode === 'box' ? rawQty * perBox : rawQty;
+    const note = document.getElementById('posNoteInput').value.trim();
+
+    try {
+      const res = await fetch(`${API_BASE}/transactions`, {
+        method: 'POST',
+        headers: authHeaders(true),
+        body: JSON.stringify({
+          itemId,
+          itemName: `${item.name} (${item.size || ''})`,
+          type,
+          quantity: units,
+          unitMode: mode,
+          boxCount: mode === 'box' ? rawQty : 0,
+          note
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not save entry');
+
+      document.getElementById('posQtyInput').value = 1;
+      document.getElementById('posNoteInput').value = '';
+      document.getElementById('barcodeInput').value = '';
+      lastScannedCode = '';
+      updateTotalPreview();
+      showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${units} units)`);
+      loadTransactions();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  async function loadTransactions() {
+    try {
+      const res = await fetch(`${API_BASE}/transactions`, { headers: authHeaders(true) });
+      if (!res.ok) return;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (data.transactions || []);
+
+      if (data.summary && adminToken) {
+        document.getElementById('pnlBikri').textContent = `Rs ${Math.round(data.summary.totalBikri || 0).toLocaleString()}`;
+        document.getElementById('pnlKharid').textContent = `Rs ${Math.round(data.summary.totalKharid || 0).toLocaleString()}`;
+        document.getElementById('pnlNet').textContent = `Rs ${Math.round(data.summary.netCashflow || 0).toLocaleString()}`;
+        document.getElementById('pnlSub').textContent =
+          `${data.summary.unitsSold || 0} units sold · ${data.summary.unitsPurchased || 0} units purchased (${list.length} entries)`;
+      }
+
+      const box = document.getElementById('txList');
+      if (!list.length) {
+        box.innerHTML = '<div class="hint">No transactions recorded yet.</div>';
+        return;
+      }
+      box.innerHTML = list.slice(0, 25).map(tx => {
+        const isSale = tx.type === 'bikri';
+        const amtText = (adminToken && tx.totalAmount) ? ` · Rs ${Math.round(tx.totalAmount)}` : '';
+        return `
+          <div class="tx-row">
+            <div>
+              <span class="${isSale ? 'badge-bikri' : 'badge-kharid'}">${isSale ? 'BIKRI' : 'KHARID'}</span>
+              <strong>${tx.itemName || 'Item'}</strong>
+              <div class="hint" style="margin-top:2px;">${tx.note || new Date(tx.createdAt).toLocaleString()}</div>
+            </div>
+            <div style="text-align:right; font-weight:800;">
+              ${isSale ? '-' : '+'}${tx.quantity}u${amtText}
+            </div>
+          </div>
+        `;
+      }).join('');
+    } catch (e) {}
+  }
+
+  // --- Stock & Admin Pricing Updates ---
+  async function toggleStock(id, inStock) {
+    try {
+      const res = await fetch(`${API_BASE}/items/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders(false),
+        body: JSON.stringify({ inStock })
+      });
+      if (!res.ok) throw new Error('Stock update failed');
+      const target = allItems.find(i => i._id === id);
+      if (target) target.inStock = inStock;
+      renderItems();
+      showToast(inStock ? 'Marked IN STOCK' : 'Marked OUT OF STOCK');
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  async function saveAdminPricing(id) {
+    const unitsPerBox = Number(document.getElementById(`boxQty_${id}`).value) || 12;
+    const costPrice = Number(document.getElementById(`cost_${id}`).value) || 0;
+    const retailPrice = Number(document.getElementById(`retail_${id}`).value) || 0;
+    const boxRate = Number(document.getElementById(`boxRate_${id}`).value) || 0;
+
+    try {
+      const res = await fetch(`${API_BASE}/items/${id}/pricing`, {
+        method: 'PATCH',
+        headers: authHeaders(true),
+        body: JSON.stringify({ unitsPerBox, costPrice, retailPrice, boxRate })
+      });
+      if (!res.ok) throw new Error('Pricing save failed');
+      showToast('Pricing & Box Qty saved');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  // --- Add SKU Modal ---
+  function openAddModal() { document.getElementById('addSkuModal').classList.remove('hidden'); }
+  function closeAddModal() { document.getElementById('addSkuModal').classList.add('hidden'); }
+
+  async function createNewSku() {
+    const name = document.getElementById('newName').value.trim();
+    const size = document.getElementById('newSize').value.trim();
+    const category = document.getElementById('newCategory').value.trim() || 'Other Beverages';
+    const barcode = document.getElementById('newBarcode').value.trim();
+    if (!name) return showToast('Enter item name');
+
+    try {
+      const res = await fetch(`${API_BASE}/items`, {
+        method: 'POST',
+        headers: authHeaders(false),
+        body: JSON.stringify({ name, size, category, barcode, inStock: true })
+      });
+      if (!res.ok) throw new Error('Failed to add item');
+      closeAddModal();
+      document.getElementById('newName').value = '';
+      document.getElementById('newSize').value = '';
+      document.getElementById('newBarcode').value = '';
+      showToast('New item added');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  // --- Boot ---
+  applyAdminUiState();
+  if (!staffToken) {
+    document.getElementById('staffPinModal').classList.remove('hidden');
+  } else {
+    loadAllData();
+  }
+</script>
+</body>
+</html>
