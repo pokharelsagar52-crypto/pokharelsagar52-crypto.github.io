@@ -1636,7 +1636,7 @@
                         };
                     });
 
-                schema.hasOfferCatalog = {
+              schema.hasOfferCatalog = {
                     "@type": "OfferCatalog",
                     "name": "SN Cold Store Retail & Wholesale Inventory",
                     "itemListElement": sourceItems.map((item, idx) => ({
@@ -1646,9 +1646,13 @@
                             ? "https://schema.org/OutOfStock"
                             : "https://schema.org/InStock",
                         "itemOffered": {
-                            "@type": "Product",
+                            "@type": "Service",
                             "name": item.size ? `${item.name} (${item.size})` : item.name,
-                            "category": item.category || "Beverage"
+                            "category": item.category || "Beverage",
+                            "provider": {
+                                "@type": "LiquorStore",
+                                "name": "SN Cold Store"
+                            }
                         }
                     }))
                 };
