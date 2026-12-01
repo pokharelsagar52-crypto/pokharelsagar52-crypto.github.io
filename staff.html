@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SN Cold Store — Staff Inventory</title>
+<title>SN Cold Store — Staff & POS</title>
 <style>
 :root {
   --bg: #111111;
@@ -24,30 +24,30 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background: var(--bg);
   color: var(--text);
-  padding-bottom: 40px;
+  padding-bottom: 48px;
 }
 header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(17, 17, 17, 0.95);
+  background: rgba(17, 17, 17, 0.96);
   border-bottom: 1px solid var(--border);
   padding: 12px 16px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 8px;
 }
 .brand {
   font-weight: 800;
-  font-size: 1.05rem;
+  font-size: 1.02rem;
   color: var(--orange);
   letter-spacing: 0.4px;
   text-transform: uppercase;
 }
 .brand span {
   display: block;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: var(--cyan);
   font-weight: 600;
 }
@@ -60,67 +60,75 @@ header {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 14px;
-  padding: 18px;
-  margin-bottom: 16px;
+  padding: 16px;
+  margin-bottom: 14px;
 }
 .card h2 {
   margin: 0 0 6px;
-  font-size: 1.2rem;
+  font-size: 1.12rem;
   color: var(--amber);
 }
 .card p {
-  margin: 0 0 16px;
-  font-size: 0.88rem;
+  margin: 0 0 14px;
+  font-size: 0.86rem;
   color: var(--muted);
 }
 label {
   display: block;
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   color: var(--muted);
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 input, select {
   width: 100%;
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface-2);
   color: var(--text);
-  font-size: 1rem;
-  margin-bottom: 12px;
+  font-size: 0.96rem;
+  margin-bottom: 10px;
   outline: none;
 }
 input:focus, select:focus { border-color: var(--orange); }
 .btn {
   width: 100%;
-  padding: 13px 16px;
+  padding: 12px 14px;
   border: none;
   border-radius: 10px;
-  font-size: 0.98rem;
+  font-size: 0.92rem;
   font-weight: 800;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 0.4px;
 }
 .btn-primary { background: var(--orange); color: #111; }
+.btn-bikri { background: var(--green); color: #081c0f; }
+.btn-kharid { background: var(--cyan); color: #06211e; }
 .btn-sm {
   width: auto;
-  padding: 8px 12px;
-  font-size: 0.78rem;
+  padding: 7px 11px;
+  font-size: 0.76rem;
+  font-weight: 700;
   border-radius: 8px;
   background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--border);
   cursor: pointer;
 }
+.btn-admin-active {
+  border-color: var(--amber);
+  color: var(--amber);
+  background: rgba(255, 183, 3, 0.14);
+}
 .error-msg {
   color: var(--red);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   margin-top: 8px;
-  min-height: 20px;
+  min-height: 18px;
 }
 .stats {
   display: grid;
@@ -135,8 +143,22 @@ input:focus, select:focus { border-color: var(--orange); }
   padding: 10px;
   text-align: center;
 }
-.stat-box strong { display: block; font-size: 1.25rem; }
-.stat-box span { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; }
+.stat-box strong { display: block; font-size: 1.15rem; }
+.stat-box span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
+.pnl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.pnl-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+}
+.pnl-box strong { display: block; font-size: 1.02rem; }
+.pnl-box span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
 .toolbar {
   display: flex;
   flex-direction: column;
@@ -161,7 +183,7 @@ input:focus, select:focus { border-color: var(--orange); }
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   cursor: pointer;
 }
@@ -176,6 +198,8 @@ input:focus, select:focus { border-color: var(--orange); }
   border-radius: 12px;
   padding: 12px 14px;
   margin-bottom: 10px;
+}
+.item-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,7 +212,7 @@ input:focus, select:focus { border-color: var(--orange); }
 .item-info { min-width: 0; flex: 1; }
 .item-name {
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   margin-bottom: 4px;
   word-break: break-word;
 }
@@ -196,7 +220,7 @@ input:focus, select:focus { border-color: var(--orange); }
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   color: var(--muted);
 }
 .badge {
@@ -206,13 +230,21 @@ input:focus, select:focus { border-color: var(--orange); }
   color: var(--cyan);
   font-weight: 600;
 }
+.barcode-pill {
+  background: rgba(255, 183, 3, 0.14);
+  color: var(--amber);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-family: monospace;
+}
 .stock-btn {
-  min-width: 112px;
-  padding: 11px 12px;
+  min-width: 102px;
+  padding: 10px 10px;
   border-radius: 10px;
   border: none;
   font-weight: 800;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   text-transform: uppercase;
   cursor: pointer;
   flex-shrink: 0;
@@ -228,22 +260,6 @@ input:focus, select:focus { border-color: var(--orange); }
   border: 1px solid rgba(239, 68, 68, 0.5);
 }
 .stock-btn:disabled { opacity: 0.5; cursor: wait; }
-.toast {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: #fff;
-  border: 1px solid var(--cyan);
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  z-index: 50;
-  display: none;
-}
-.hidden { display: none !important; }
 .scan-row {
   display: flex;
   gap: 8px;
@@ -259,119 +275,274 @@ input:focus, select:focus { border-color: var(--orange); }
   margin: 8px 0 10px;
   object-fit: cover;
 }
-.barcode-pill {
-  background: rgba(255, 183, 3, 0.14);
-  color: var(--amber);
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-family: monospace;
-}
 .scan-status {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   color: var(--muted);
-  margin-top: 8px;
+  margin-top: 6px;
 }
+.pos-qty-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px 110px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.pos-qty-row input, .pos-qty-row select {
+  margin-bottom: 0;
+  text-align: center;
+  font-weight: 800;
+}
+.qty-step {
+  height: 43px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+.pos-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.admin-price-grid {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.admin-price-grid input {
+  padding: 7px 8px;
+  font-size: 0.8rem;
+  margin-bottom: 0;
+}
+.admin-price-grid label {
+  font-size: 0.64rem;
+  margin-bottom: 3px;
+}
+.tx-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+.tx-row:last-child { border-bottom: none; }
+.tx-tag {
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 6px;
+  text-transform: uppercase;
+}
+.tx-tag.bikri { background: rgba(34, 197, 94, 0.16); color: var(--green); }
+.tx-tag.kharid { background: rgba(0, 245, 212, 0.16); color: var(--cyan); }
+.toast {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #222;
+  color: #fff;
+  border: 1px solid var(--cyan);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  z-index: 50;
+  display: none;
+}
+.hidden { display: none !important; }
 </style>
 </head>
 <body>
 <header>
-<div class="brand">
-  SN Cold Store
-  <span>Bokse Chowk — Staff Stock Control</span>
-</div>
-<div id="headerActions" class="hidden" style="display:flex; gap:8px;">
-  <button class="btn-sm" id="toggleAddBtn">+ Add</button>
-  <button class="btn-sm" id="logoutBtn">Logout</button>
-</div>
+  <div class="brand">
+    SN Cold Store
+    <span id="roleSubtitle">Bokse Chowk — Staff & POS</span>
+  </div>
+  <div id="headerActions" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
+    <button class="btn-sm" id="toggleAdminModalBtn">Admin</button>
+    <button class="btn-sm" id="toggleAddBtn">+ Add</button>
+    <button class="btn-sm" id="logoutBtn">Logout</button>
+  </div>
 </header>
 
 <div class="container">
-<div id="loginView" class="card">
-  <h2>Staff Login</h2>
-  <p>Sign in to update live stock availability for Gaighat / Bokse store.</p>
-  <form id="loginForm">
-    <label for="staffId">Staff ID</label>
-    <input id="staffId" type="text" placeholder="sn_staff" autocomplete="username" required />
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
-    <button class="btn btn-primary" type="submit" id="loginSubmitBtn">Sign In</button>
-    <div class="error-msg" id="loginError"></div>
-  </form>
-</div>
-
-<div id="dashboardView" class="hidden">
-  <div id="addItemCard" class="card hidden">
-    <h2>Add New Product</h2>
-    <p>Add a new drink, spirit, or snack item to the live menu.</p>
-    <form id="addItemForm">
-      <label for="newName">Item Name *</label>
-      <input id="newName" type="text" placeholder="e.g. Gorkha Strong Can" required />
-      <label for="newSize">Size / Pack</label>
-      <input id="newSize" type="text" placeholder="e.g. 500ml" />
-      <label for="newCategory">Category *</label>
-      <select id="newCategory" required>
-        <option value="Beer">Beer</option>
-        <option value="Wine">Wine</option>
-        <option value="Vodka">Vodka</option>
-        <option value="Whiskey">Whiskey</option>
-        <option value="Rum">Rum</option>
-        <option value="Soft Drinks">Soft Drinks</option>
-        <option value="Energy Drinks">Energy Drinks</option>
-        <option value="Other Beverages">Other Beverages</option>
-        <option value="Cigarettes">Cigarettes</option>
-        <option value="Gutkha">Gutkha</option>
-        <option value="Snacks">Snacks</option>
-      </select>
-      <button class="btn btn-primary" type="submit">Save Item</button>
+  <!-- Staff Login -->
+  <div id="loginView" class="card">
+    <h2>Staff Login</h2>
+    <p>Sign in to manage stock, scan barcodes, and record Kharid / Bikri.</p>
+    <form id="loginForm">
+      <label for="staffId">Staff ID</label>
+      <input id="staffId" type="text" placeholder="sn_staff" autocomplete="username" required />
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
+      <button class="btn btn-primary" type="submit" id="loginSubmitBtn">Sign In</button>
+      <div class="error-msg" id="loginError"></div>
     </form>
   </div>
-<div class="card" style="padding: 14px;">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <h2 style="margin:0; font-size:1.02rem;">Scan &amp; Link Barcode</h2>
-      <button type="button" class="btn-sm" id="toggleCamBtn" style="border-color:var(--cyan); color:var(--cyan);">Scan Cam</button>
-    </div>
-    <div class="scan-row">
-      <input id="barcodeInput" type="text" placeholder="Scan or type barcode..." />
-      <button type="button" class="btn-sm" id="lookupBarcodeBtn">Find</button>
-    </div>
-    <video id="barcodeVideo" class="cam-box hidden" playsinline muted></video>
-    <div class="scan-row">
-      <select id="barcodeItemSelect"></select>
-      <button type="button" class="btn-sm" id="bindBarcodeBtn" style="background:var(--orange); color:#111; border-color:var(--orange); font-weight:800; white-space:nowrap;">Link SKU</button>
-    </div>
-    <div id="scanStatus" class="scan-status">Scan a bottle or pick an item + size to save its barcode.</div>
-  </div>
-  <div class="stats">
-    <div class="stat-box"><strong id="totalCount">0</strong><span>Total Items</span></div>
-    <div class="stat-box"><strong id="inStockCount" style="color: var(--green);">0</strong><span>In Stock</span></div>
-    <div class="stat-box"><strong id="outStockCount" style="color: var(--red);">0</strong><span>Out of Stock</span></div>
-  </div>
 
-  <div class="toolbar">
-    <input id="searchInput" type="search" placeholder="Search item name or size (e.g. 8848, 650ml, Coke)..." />
-    <div class="toolbar-row">
-      <select id="statusFilter">
-        <option value="all">All Stock Status</option>
-        <option value="in">In Stock Only</option>
-        <option value="out">Out of Stock Only</option>
-      </select>
-      <button class="btn-sm" id="refreshBtn" style="white-space:nowrap;">Refresh</button>
+  <div id="dashboardView" class="hidden">
+    <!-- Partner Admin Login Modal Card -->
+    <div id="adminLoginCard" class="card hidden" style="border-color: var(--amber);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <h2 style="margin:0;">Partner Admin Unlock</h2>
+        <button type="button" class="btn-sm" id="closeAdminLoginBtn">Close</button>
+      </div>
+      <p>Unlock P&amp;L reports, SKU cost/retail prices, box multiples, and transaction corrections.</p>
+      <form id="adminLoginForm">
+        <label for="adminId">Partner Admin ID</label>
+        <input id="adminId" type="text" placeholder="partner" required />
+        <label for="adminPassword">Admin Password</label>
+        <input id="adminPassword" type="password" placeholder="Enter partner password" required />
+        <button class="btn btn-primary" type="submit" id="adminSubmitBtn">Unlock Partner Admin</button>
+        <div class="error-msg" id="adminLoginError"></div>
+      </form>
+    </div>
+
+    <!-- Partner Admin Live P&L Summary -->
+    <div id="adminPnlCard" class="card hidden" style="border-color: var(--amber);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h2 style="margin:0; font-size:1.02rem;">Partner Admin — Live P&amp;L</h2>
+        <button type="button" class="btn-sm" id="adminLockBtn" style="color:var(--red); border-color:rgba(239,68,68,0.4);">Lock Admin</button>
+      </div>
+      <div class="pnl-grid">
+        <div class="pnl-box"><strong id="pnlBikri" style="color:var(--green);">Rs 0</strong><span>Total Bikri</span></div>
+        <div class="pnl-box"><strong id="pnlKharid" style="color:var(--cyan);">Rs 0</strong><span>Total Kharid</span></div>
+        <div class="pnl-box"><strong id="pnlNet" style="color:var(--amber);">Rs 0</strong><span>Net Cashflow</span></div>
+      </div>
+      <div id="pnlUnitsMeta" style="font-size:0.75rem; color:var(--muted); margin-top:8px; text-align:center;">
+        0 units sold · 0 units purchased
+      </div>
+    </div>
+
+    <!-- Add New Product -->
+    <div id="addItemCard" class="card hidden">
+      <h2>Add New Product</h2>
+      <p>Add a new drink, spirit, or snack item to the live menu.</p>
+      <form id="addItemForm">
+        <label for="newName">Item Name *</label>
+        <input id="newName" type="text" placeholder="e.g. Gorkha Strong Can" required />
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+          <div>
+            <label for="newSize">Size / Pack</label>
+            <input id="newSize" type="text" placeholder="e.g. 500ml" />
+          </div>
+          <div>
+            <label for="newBoxMultiple">Units Per Box</label>
+            <input id="newBoxMultiple" type="number" min="1" placeholder="e.g. 12 or 24" />
+          </div>
+        </div>
+        <label for="newCategory">Category *</label>
+        <select id="newCategory" required>
+          <option value="Beer">Beer</option>
+          <option value="Wine">Wine</option>
+          <option value="Vodka">Vodka</option>
+          <option value="Whiskey">Whiskey</option>
+          <option value="Rum">Rum</option>
+          <option value="Soft Drinks">Soft Drinks</option>
+          <option value="Energy Drinks">Energy Drinks</option>
+          <option value="Other Beverages">Other Beverages</option>
+          <option value="Cigarettes">Cigarettes</option>
+          <option value="Gutkha">Gutkha</option>
+          <option value="Snacks">Snacks</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Save Item</button>
+      </form>
+    </div>
+
+    <!-- POS Counter: Scan + Kharid / Bikri -->
+    <div class="card" style="padding: 14px; border-color: rgba(0, 245, 212, 0.35);">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1.02rem; color:var(--cyan);">POS Counter — Scan &amp; Record</h2>
+        <button type="button" class="btn-sm" id="toggleCamBtn" style="border-color:var(--cyan); color:var(--cyan);">Scan Cam</button>
+      </div>
+
+      <div class="scan-row">
+        <input id="barcodeInput" type="text" placeholder="Scan or type barcode..." />
+        <button type="button" class="btn-sm" id="lookupBarcodeBtn">Find</button>
+      </div>
+      <video id="barcodeVideo" class="cam-box hidden" playsinline muted></video>
+
+      <div class="scan-row">
+        <select id="barcodeItemSelect"></select>
+        <button type="button" class="btn-sm" id="bindBarcodeBtn" style="background:var(--surface-2); color:var(--amber); border-color:var(--amber); white-space:nowrap;">Link SKU</button>
+      </div>
+
+      <div class="pos-qty-row">
+        <button type="button" class="qty-step" id="qtyMinusBtn">−</button>
+        <input id="posQtyInput" type="number" min="1" value="1" />
+        <button type="button" class="qty-step" id="qtyPlusBtn">+</button>
+        <select id="posUnitSelect">
+          <option value="unit">Units</option>
+          <option value="box">Boxes</option>
+        </select>
+      </div>
+
+      <input id="posNoteInput" type="text" placeholder="Optional note (e.g. supplier bill #, party order)..." style="margin-bottom:8px; font-size:0.86rem; padding:9px 12px;" />
+
+      <div id="posCalcPreview" style="font-size:0.78rem; color:var(--amber); margin-bottom:10px; font-weight:600;">
+        Total: 1 unit
+      </div>
+
+      <div class="pos-actions">
+        <button type="button" class="btn btn-bikri" id="recordBikriBtn">Record Bikri (Sale)</button>
+        <button type="button" class="btn btn-kharid" id="recordKharidBtn">Record Kharid (In)</button>
+      </div>
+
+      <div id="scanStatus" class="scan-status">Scan a barcode repeatedly to auto-add quantity, or pick an SKU above.</div>
+    </div>
+
+    <!-- Stock Stats -->
+    <div class="stats">
+      <div class="stat-box"><strong id="totalCount">0</strong><span>Total Items</span></div>
+      <div class="stat-box"><strong id="inStockCount" style="color: var(--green);">0</strong><span>In Stock</span></div>
+      <div class="stat-box"><strong id="outStockCount" style="color: var(--red);">0</strong><span>Out of Stock</span></div>
+    </div>
+
+    <!-- Search & Filter -->
+    <div class="toolbar">
+      <input id="searchInput" type="search" placeholder="Search item name, size, or barcode..." />
+      <div class="toolbar-row">
+        <select id="statusFilter">
+          <option value="all">All Stock Status</option>
+          <option value="in">In Stock Only</option>
+          <option value="out">Out of Stock Only</option>
+        </select>
+        <button class="btn-sm" id="refreshBtn" style="white-space:nowrap;">Refresh</button>
+      </div>
+    </div>
+
+    <div class="pills" id="categoryPills"></div>
+    <div id="itemsList"></div>
+
+    <!-- Recent POS Ledger -->
+    <div class="card" style="margin-top: 18px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0; font-size:1rem;">Recent Kharid / Bikri Log</h2>
+        <button type="button" class="btn-sm" id="refreshTxBtn">Reload</button>
+      </div>
+      <div id="txList"><p style="color:var(--muted); font-size:0.82rem;">No transactions recorded yet.</p></div>
     </div>
   </div>
-
-  <div class="pills" id="categoryPills"></div>
-  <div id="itemsList"></div>
-</div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
 const API_BASE = "https://sn-cold-backend.onrender.com";
-let token = localStorage.getItem("sn_staff_token") || "";
+let staffToken = localStorage.getItem("sn_staff_token") || "";
+let adminToken = localStorage.getItem("sn_admin_token") || "";
 let allItems = [];
 let selectedCategory = "All";
+let lastScannedCode = "";
 
 const loginView = document.getElementById("loginView");
 const dashboardView = document.getElementById("dashboardView");
@@ -385,28 +556,61 @@ const statusFilter = document.getElementById("statusFilter");
 const addItemCard = document.getElementById("addItemCard");
 const toastEl = document.getElementById("toast");
 
-// New Barcode Elements
+// POS & Barcode Elements
 const barcodeInput = document.getElementById("barcodeInput");
 const barcodeItemSelect = document.getElementById("barcodeItemSelect");
+const posQtyInput = document.getElementById("posQtyInput");
+const posUnitSelect = document.getElementById("posUnitSelect");
+const posNoteInput = document.getElementById("posNoteInput");
+const posCalcPreview = document.getElementById("posCalcPreview");
 const scanStatus = document.getElementById("scanStatus");
 const barcodeVideo = document.getElementById("barcodeVideo");
 const toggleCamBtn = document.getElementById("toggleCamBtn");
 let activeCamStream = null;
 let barcodeScanTimer = null;
 
+function activeAuthToken() {
+  return adminToken || staffToken;
+}
+
+function isAdmin() {
+  return Boolean(adminToken);
+}
+
 function showToast(msg) {
   toastEl.textContent = msg;
   toastEl.style.display = "block";
   clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 2200);
+  window._toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 2300);
 }
 
-function setLoggedIn(isLoggedIn) {
-  if (isLoggedIn) {
+function syncAdminUI() {
+  const adminBtn = document.getElementById("toggleAdminModalBtn");
+  const adminPnlCard = document.getElementById("adminPnlCard");
+  const subtitle = document.getElementById("roleSubtitle");
+
+  if (isAdmin()) {
+    adminBtn.textContent = "Partner Mode";
+    adminBtn.classList.add("btn-admin-active");
+    adminPnlCard.classList.remove("hidden");
+    subtitle.textContent = "Bokse Chowk — Partner Admin + POS";
+    loadAdminPnl();
+  } else {
+    adminBtn.textContent = "Admin";
+    adminBtn.classList.remove("btn-admin-active");
+    adminPnlCard.classList.add("hidden");
+    subtitle.textContent = "Bokse Chowk — Staff & POS";
+  }
+}
+
+function setLoggedIn(loggedIn) {
+  if (loggedIn) {
     loginView.classList.add("hidden");
     dashboardView.classList.remove("hidden");
     headerActions.classList.remove("hidden");
+    syncAdminUI();
     loadItems();
+    loadTransactions();
   } else {
     loginView.classList.remove("hidden");
     dashboardView.classList.add("hidden");
@@ -431,10 +635,10 @@ loginForm.addEventListener("submit", async (e) => {
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || data.message || "Invalid credentials");
-    token = data.token;
-    localStorage.setItem("sn_staff_token", token);
+    staffToken = data.token;
+    localStorage.setItem("sn_staff_token", staffToken);
     setLoggedIn(true);
-    showToast("Logged in");
+    showToast("Signed in");
   } catch (err) {
     loginError.textContent = err.message;
   } finally {
@@ -443,9 +647,65 @@ loginForm.addEventListener("submit", async (e) => {
   }
 });
 
+// Partner Admin Unlock & Lock
+document.getElementById("toggleAdminModalBtn").addEventListener("click", () => {
+  if (isAdmin()) {
+    document.getElementById("adminPnlCard").scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  document.getElementById("adminLoginCard").classList.toggle("hidden");
+});
+
+document.getElementById("closeAdminLoginBtn").addEventListener("click", () => {
+  document.getElementById("adminLoginCard").classList.add("hidden");
+});
+
+document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById("adminLoginError");
+  errEl.textContent = "";
+  const btn = document.getElementById("adminSubmitBtn");
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/login`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        adminId: document.getElementById("adminId").value.trim(),
+        password: document.getElementById("adminPassword").value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Invalid Partner Admin credentials");
+    adminToken = data.token;
+    localStorage.setItem("sn_admin_token", adminToken);
+    document.getElementById("adminLoginForm").reset();
+    document.getElementById("adminLoginCard").classList.add("hidden");
+    syncAdminUI();
+    renderItems();
+    loadTransactions();
+    showToast("Partner Admin unlocked");
+  } catch (err) {
+    errEl.textContent = err.message;
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("adminLockBtn").addEventListener("click", () => {
+  adminToken = "";
+  localStorage.removeItem("sn_admin_token");
+  syncAdminUI();
+  renderItems();
+  loadTransactions();
+  showToast("Partner Admin locked");
+});
+
 document.getElementById("logoutBtn").addEventListener("click", () => {
-  token = "";
+  staffToken = "";
+  adminToken = "";
   localStorage.removeItem("sn_staff_token");
+  localStorage.removeItem("sn_admin_token");
   stopCameraScanner();
   setLoggedIn(false);
 });
@@ -456,7 +716,9 @@ document.getElementById("toggleAddBtn").addEventListener("click", () => {
 
 document.getElementById("refreshBtn").addEventListener("click", () => {
   loadItems();
-  showToast("Inventory refreshed");
+  loadTransactions();
+  if (isAdmin()) loadAdminPnl();
+  showToast("Refreshed");
 });
 
 async function loadItems() {
@@ -467,6 +729,7 @@ async function loadItems() {
     allItems = await res.json();
     renderCategories();
     populateBarcodeSelect();
+    updatePosPreview();
     renderItems();
   } catch (err) {
     itemsList.innerHTML = `<p style="color:var(--red); text-align:center;">Could not load items: ${err.message}</p>`;
@@ -491,7 +754,8 @@ function populateBarcodeSelect() {
   const prev = barcodeItemSelect.value;
   barcodeItemSelect.innerHTML = allItems
     .map((item) => {
-      const label = `${escapeHtml(item.name)}${item.size ? " (" + escapeHtml(item.size) + ")" : ""}${item.barcode ? " ✓" : ""}`;
+      const boxInfo = item.boxMultiple ? ` [${item.boxMultiple}/box]` : "";
+      const label = `${escapeHtml(item.name)}${item.size ? " (" + escapeHtml(item.size) + ")" : ""}${boxInfo}${item.barcode ? " ✓" : ""}`;
       return `<option value="${item._id}">${label}</option>`;
     })
     .join("");
@@ -525,21 +789,75 @@ function renderItems() {
     return;
   }
 
+  const adminUnlocked = isAdmin();
+
   itemsList.innerHTML = filtered.map((item) => `
     <div class="item-card ${item.available ? "" : "out"}">
-      <div class="item-info">
-        <div class="item-name">${escapeHtml(item.name)}</div>
-        <div class="item-meta">
-          ${item.size ? `<span class="badge">${escapeHtml(item.size)}</span>` : ""}
-          ${item.barcode ? `<span class="barcode-pill">#${escapeHtml(item.barcode)}</span>` : ""}
-          <span>${escapeHtml(item.category || "")}</span>
+      <div class="item-top">
+        <div class="item-info">
+          <div class="item-name">${escapeHtml(item.name)}</div>
+          <div class="item-meta">
+            ${item.size ? `<span class="badge">${escapeHtml(item.size)}</span>` : ""}
+            ${item.boxMultiple ? `<span class="badge" style="color:var(--amber);">${item.boxMultiple}/box</span>` : ""}
+            ${item.barcode ? `<span class="barcode-pill">#${escapeHtml(item.barcode)}</span>` : ""}
+            <span>${escapeHtml(item.category || "")}</span>
+          </div>
         </div>
+        <button class="stock-btn ${item.available ? "in-stock" : "out-stock"}" onclick="toggleAvailability('${item._id}', ${!item.available}, this)">
+          ${item.available ? "In Stock" : "Out"}
+        </button>
       </div>
-      <button class="stock-btn ${item.available ? "in-stock" : "out-stock"}" onclick="toggleAvailability('${item._id}', ${!item.available}, this)">
-        ${item.available ? "In Stock" : "Out"}
-      </button>
+      ${adminUnlocked ? `
+        <div class="admin-price-grid">
+          <div>
+            <label>Box Qty</label>
+            <input type="number" min="1" id="bm_${item._id}" value="${item.boxMultiple ?? ""}" placeholder="12" />
+          </div>
+          <div>
+            <label>Cost (Rs)</label>
+            <input type="number" step="0.01" id="cp_${item._id}" value="${item.costPrice ?? ""}" placeholder="0" />
+          </div>
+          <div>
+            <label>Retail (Rs)</label>
+            <input type="number" step="0.01" id="up_${item._id}" value="${item.unitPrice ?? ""}" placeholder="0" />
+          </div>
+          <div>
+            <label>Box Rate</label>
+            <div style="display:flex; gap:4px;">
+              <input type="number" step="0.01" id="wb_${item._id}" value="${item.wholesaleBoxPrice ?? ""}" placeholder="0" />
+              <button type="button" class="btn-sm" style="background:var(--amber); color:#111; border:none; padding:0 8px;" onclick="saveSkuPricing('${item._id}')">Save</button>
+            </div>
+          </div>
+        </div>
+      ` : ""}
     </div>
   `).join("");
+}
+
+async function saveSkuPricing(id) {
+  try {
+    const payload = {
+      boxMultiple: document.getElementById(`bm_${id}`).value,
+      costPrice: document.getElementById(`cp_${id}`).value,
+      unitPrice: document.getElementById(`up_${id}`).value,
+      wholesaleBoxPrice: document.getElementById(`wb_${id}`).value
+    };
+    const res = await fetch(`${API_BASE}/api/items/${id}/pricing`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Failed to save pricing");
+    const idx = allItems.findIndex((i) => i._id === id);
+    if (idx !== -1) allItems[idx] = data;
+    populateBarcodeSelect();
+    updatePosPreview();
+    renderItems();
+    showToast(`Saved pricing for ${data.name}`);
+  } catch (err) {
+    showToast(err.message);
+  }
 }
 
 async function toggleAvailability(id, nextAvailable, btnEl) {
@@ -547,15 +865,15 @@ async function toggleAvailability(id, nextAvailable, btnEl) {
   try {
     const res = await fetch(`${API_BASE}/api/items/${id}/availability`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
       body: JSON.stringify({ available: nextAvailable })
     });
     const data = await res.json();
     if (!res.ok) {
-      if (res.status === 401 || res.status === 403) {
+      if (res.status === 401) {
         localStorage.removeItem("sn_staff_token");
         setLoggedIn(false);
-        throw new Error("Session expired. Please sign in again.");
+        throw new Error("Session expired. Sign in again.");
       }
       throw new Error(data.error || data.message || "Update failed");
     }
@@ -573,12 +891,13 @@ document.getElementById("addItemForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const name = document.getElementById("newName").value.trim();
   const size = document.getElementById("newSize").value.trim();
+  const boxMultiple = document.getElementById("newBoxMultiple").value.trim();
   const category = document.getElementById("newCategory").value;
   try {
     const res = await fetch(`${API_BASE}/api/items`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-      body: JSON.stringify({ name, size, category, available: true })
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
+      body: JSON.stringify({ name, size, boxMultiple, category, available: true })
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error || data.message || "Could not add item");
@@ -591,6 +910,149 @@ document.getElementById("addItemForm").addEventListener("submit", async (e) => {
   }
 });
 
+// --- POS Quantity, Box Preview & Kharid/Bikri Recording ---
+function updatePosPreview() {
+  const item = allItems.find((i) => i._id === barcodeItemSelect.value);
+  const qty = Math.max(1, parseInt(posQtyInput.value, 10) || 1);
+  const mode = posUnitSelect.value;
+  const mult = mode === "box" ? (item?.boxMultiple || 1) : 1;
+  const totalUnits = qty * mult;
+  const boxNote = mode === "box"
+    ? (item?.boxMultiple ? ` (${qty} × ${item.boxMultiple}/box)` : " (set Box Qty in Admin)")
+    : "";
+  posCalcPreview.textContent = `Total: ${totalUnits} unit${totalUnits === 1 ? "" : "s"}${boxNote}`;
+}
+
+document.getElementById("qtyMinusBtn").addEventListener("click", () => {
+  posQtyInput.value = Math.max(1, (parseInt(posQtyInput.value, 10) || 1) - 1);
+  updatePosPreview();
+});
+
+document.getElementById("qtyPlusBtn").addEventListener("click", () => {
+  posQtyInput.value = (parseInt(posQtyInput.value, 10) || 1) + 1;
+  updatePosPreview();
+});
+
+posQtyInput.addEventListener("input", updatePosPreview);
+posUnitSelect.addEventListener("change", updatePosPreview);
+barcodeItemSelect.addEventListener("change", () => {
+  lastScannedCode = "";
+  updatePosPreview();
+});
+
+async function submitTransaction(type) {
+  const itemId = barcodeItemSelect.value;
+  const quantity = Math.max(1, parseInt(posQtyInput.value, 10) || 1);
+  const entryUnit = posUnitSelect.value;
+  const note = posNoteInput.value.trim();
+
+  if (!itemId) {
+    showToast("Select an item first");
+    return;
+  }
+
+  const bikriBtn = document.getElementById("recordBikriBtn");
+  const kharidBtn = document.getElementById("recordKharidBtn");
+  bikriBtn.disabled = true;
+  kharidBtn.disabled = true;
+
+  try {
+    const res = await fetch(`${API_BASE}/api/transactions`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
+      body: JSON.stringify({ type, itemId, entryUnit, quantity, note })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Failed to record transaction");
+
+    posQtyInput.value = 1;
+    posNoteInput.value = "";
+    lastScannedCode = "";
+    updatePosPreview();
+    scanStatus.innerHTML = `Recorded <strong style="color:${type === "bikri" ? "var(--green)" : "var(--cyan)"};">${type.toUpperCase()}</strong>: ${data.totalUnits} unit(s) of <strong>${escapeHtml(data.itemName)} ${escapeHtml(data.itemSize || "")}</strong>.`;
+    showToast(`${type === "bikri" ? "Bikri" : "Kharid"} saved (${data.totalUnits} units)`);
+    loadTransactions();
+    if (isAdmin()) loadAdminPnl();
+  } catch (err) {
+    showToast(err.message);
+  } finally {
+    bikriBtn.disabled = false;
+    kharidBtn.disabled = false;
+  }
+}
+
+document.getElementById("recordBikriBtn").addEventListener("click", () => submitTransaction("bikri"));
+document.getElementById("recordKharidBtn").addEventListener("click", () => submitTransaction("kharid"));
+
+async function loadTransactions() {
+  const txList = document.getElementById("txList");
+  try {
+    const res = await fetch(`${API_BASE}/api/transactions?limit=30`, {
+      headers: { Authorization: `Bearer ${activeAuthToken()}` }
+    });
+    if (!res.ok) return;
+    const list = await res.json();
+    if (!list.length) {
+      txList.innerHTML = `<p style="color:var(--muted); font-size:0.82rem;">No transactions recorded yet.</p>`;
+      return;
+    }
+    const adminUnlocked = isAdmin();
+    txList.innerHTML = list.map((tx) => {
+      const time = new Date(tx.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      const unitDesc = tx.entryUnit === "box" ? `${tx.quantity} box (${tx.totalUnits}u)` : `${tx.totalUnits} unit${tx.totalUnits === 1 ? "" : "s"}`;
+      const amtText = adminUnlocked && tx.totalAmount ? ` · Rs ${tx.totalAmount}` : "";
+      return `
+        <div class="tx-row">
+          <div>
+            <span class="tx-tag ${tx.type}">${tx.type}</span>
+            <strong>${escapeHtml(tx.itemName)}</strong> ${escapeHtml(tx.itemSize || "")}
+            <div style="color:var(--muted); font-size:0.74rem; margin-top:2px;">
+              ${unitDesc}${amtText} · ${time}${tx.note ? " · " + escapeHtml(tx.note) : ""}
+            </div>
+          </div>
+          ${adminUnlocked ? `<button type="button" class="btn-sm" style="color:var(--red); border-color:rgba(239,68,68,0.4);" onclick="deleteTx('${tx._id}')">Void</button>` : ""}
+        </div>
+      `;
+    }).join("");
+  } catch (err) {}
+}
+
+async function deleteTx(id) {
+  if (!confirm("Void/delete this transaction entry?")) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/transactions/${id}`, {
+      method: "DELETE",
+      headers: { Authorization: `Bearer ${adminToken}` }
+    });
+    if (!res.ok) throw new Error("Failed to void transaction");
+    showToast("Transaction voided");
+    loadTransactions();
+    loadAdminPnl();
+  } catch (err) {
+    showToast(err.message);
+  }
+}
+
+async function loadAdminPnl() {
+  if (!isAdmin()) return;
+  try {
+    const res = await fetch(`${API_BASE}/api/admin/pnl`, {
+      headers: { Authorization: `Bearer ${adminToken}` }
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    document.getElementById("pnlBikri").textContent = `Rs ${Math.round(data.totalBikri)}`;
+    document.getElementById("pnlKharid").textContent = `Rs ${Math.round(data.totalKharid)}`;
+    document.getElementById("pnlNet").textContent = `Rs ${Math.round(data.netCashflow)}`;
+    document.getElementById("pnlUnitsMeta").textContent = `${data.bikriUnits} units sold · ${data.kharidUnits} units purchased (${data.transactionCount} entries)`;
+  } catch (err) {}
+}
+
+document.getElementById("refreshTxBtn").addEventListener("click", () => {
+  loadTransactions();
+  if (isAdmin()) loadAdminPnl();
+});
+
 // --- Barcode Lookup, Binding & Camera Scanner ---
 async function lookupBarcode(code) {
   const clean = String(code || "").trim();
@@ -600,13 +1062,19 @@ async function lookupBarcode(code) {
   }
   const localMatch = allItems.find((i) => i.barcode === clean);
   if (localMatch) {
-    barcodeItemSelect.value = localMatch._id;
-    searchInput.value = clean;
-    renderItems();
-    scanStatus.innerHTML = `Matched <strong style="color:var(--cyan);">${escapeHtml(localMatch.name)} ${escapeHtml(localMatch.size || "")}</strong>`;
+    if (barcodeItemSelect.value === localMatch._id && lastScannedCode === clean) {
+      posQtyInput.value = (parseInt(posQtyInput.value, 10) || 1) + 1;
+    } else {
+      barcodeItemSelect.value = localMatch._id;
+      posQtyInput.value = 1;
+    }
+    lastScannedCode = clean;
+    updatePosPreview();
+    scanStatus.innerHTML = `Ready: <strong style="color:var(--cyan);">${escapeHtml(localMatch.name)} ${escapeHtml(localMatch.size || "")}</strong> (Qty: ${posQtyInput.value})`;
     return;
   }
-  scanStatus.innerHTML = `Unlinked barcode <strong style="color:var(--amber);">${escapeHtml(clean)}</strong> — pick the item + size above and tap <strong>Link SKU</strong>.`;
+  lastScannedCode = "";
+  scanStatus.innerHTML = `Unlinked barcode <strong style="color:var(--amber);">${escapeHtml(clean)}</strong> — pick item + size above and tap <strong>Link SKU</strong>.`;
 }
 
 async function bindBarcodeToSelected() {
@@ -621,7 +1089,7 @@ async function bindBarcodeToSelected() {
   try {
     const res = await fetch(`${API_BASE}/api/items/${itemId}/barcode`, {
       method: "PATCH",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
       body: JSON.stringify({ barcode })
     });
     const data = await res.json();
@@ -630,7 +1098,7 @@ async function bindBarcodeToSelected() {
     if (idx !== -1) allItems[idx].barcode = data.barcode;
     populateBarcodeSelect();
     renderItems();
-    scanStatus.innerHTML = `Saved barcode <strong style="color:var(--green);">${escapeHtml(data.barcode)}</strong> to <strong>${escapeHtml(data.name)} ${escapeHtml(data.size || "")}</strong>.`;
+    scanStatus.innerHTML = `Linked <strong style="color:var(--green);">${escapeHtml(data.barcode)}</strong> to <strong>${escapeHtml(data.name)} ${escapeHtml(data.size || "")}</strong>.`;
     showToast("Barcode linked!");
   } catch (err) {
     scanStatus.innerHTML = `<span style="color:var(--red);">${escapeHtml(err.message)}</span>`;
@@ -657,7 +1125,7 @@ toggleCamBtn.addEventListener("click", async () => {
     return;
   }
   if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
-    scanStatus.textContent = "Live camera detector not supported in this browser—type or use a barcode scanner in the box.";
+    scanStatus.textContent = "Live camera detector not supported in this browser—type or use a USB/Bluetooth barcode scanner.";
     barcodeInput.focus();
     return;
   }
@@ -699,7 +1167,7 @@ function escapeHtml(str) {
 
 searchInput.addEventListener("input", renderItems);
 statusFilter.addEventListener("change", renderItems);
-if (token) setLoggedIn(true);
+if (staffToken || adminToken) setLoggedIn(true);
 </script>
 </body>
 </html>
