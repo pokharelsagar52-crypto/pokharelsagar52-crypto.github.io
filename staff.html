@@ -244,6 +244,34 @@ input:focus, select:focus { border-color: var(--orange); }
   display: none;
 }
 .hidden { display: none !important; }
+.scan-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.scan-row input, .scan-row select { margin-bottom: 0; }
+.cam-box {
+  width: 100%;
+  max-height: 200px;
+  border-radius: 10px;
+  background: #000;
+  border: 1px solid var(--cyan);
+  margin: 8px 0 10px;
+  object-fit: cover;
+}
+.barcode-pill {
+  background: rgba(255, 183, 3, 0.14);
+  color: var(--amber);
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 600;
+  font-family: monospace;
+}
+.scan-status {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 8px;
+}
 </style>
 </head>
 <body>
@@ -298,7 +326,22 @@ input:focus, select:focus { border-color: var(--orange); }
       <button class="btn btn-primary" type="submit">Save Item</button>
     </form>
   </div>
-
+<div class="card" style="padding: 14px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <h2 style="margin:0; font-size:1.02rem;">Scan &amp; Link Barcode</h2>
+      <button type="button" class="btn-sm" id="toggleCamBtn" style="border-color:var(--cyan); color:var(--cyan);">Scan Cam</button>
+    </div>
+    <div class="scan-row">
+      <input id="barcodeInput" type="text" placeholder="Scan or type barcode..." />
+      <button type="button" class="btn-sm" id="lookupBarcodeBtn">Find</button>
+    </div>
+    <video id="barcodeVideo" class="cam-box hidden" playsinline muted></video>
+    <div class="scan-row">
+      <select id="barcodeItemSelect"></select>
+      <button type="button" class="btn-sm" id="bindBarcodeBtn" style="background:var(--orange); color:#111; border-color:var(--orange); font-weight:800; white-space:nowrap;">Link SKU</button>
+    </div>
+    <div id="scanStatus" class="scan-status">Scan a bottle or pick an item + size to save its barcode.</div>
+  </div>
   <div class="stats">
     <div class="stat-box"><strong id="totalCount">0</strong><span>Total Items</span></div>
     <div class="stat-box"><strong id="inStockCount" style="color: var(--green);">0</strong><span>In Stock</span></div>
@@ -341,6 +384,15 @@ const searchInput = document.getElementById("searchInput");
 const statusFilter = document.getElementById("statusFilter");
 const addItemCard = document.getElementById("addItemCard");
 const toastEl = document.getElementById("toast");
+
+// New Barcode Elements
+const barcodeInput = document.getElementById("barcodeInput");
+const barcodeItemSelect = document.getElementById("barcodeItemSelect");
+const scanStatus = document.getElementById("scanStatus");
+const barcodeVideo = document.getElementById("barcodeVideo");
+const toggleCamBtn = document.getElementById("toggleCamBtn");
+let activeCamStream = null;
+let barcodeScanTimer = null;
 
 function showToast(msg) {
   toastEl.textContent = msg;
@@ -394,6 +446,7 @@ loginForm.addEventListener("submit", async (e) => {
 document.getElementById("logoutBtn").addEventListener("click", () => {
   token = "";
   localStorage.removeItem("sn_staff_token");
+  stopCameraScanner();
   setLoggedIn(false);
 });
 
@@ -413,6 +466,7 @@ async function loadItems() {
     if (!res.ok) throw new Error("Failed to fetch items");
     allItems = await res.json();
     renderCategories();
+    populateBarcodeSelect();
     renderItems();
   } catch (err) {
     itemsList.innerHTML = `<p style="color:var(--red); text-align:center;">Could not load items: ${err.message}</p>`;
@@ -433,6 +487,19 @@ function renderCategories() {
   });
 }
 
+function populateBarcodeSelect() {
+  const prev = barcodeItemSelect.value;
+  barcodeItemSelect.innerHTML = allItems
+    .map((item) => {
+      const label = `${escapeHtml(item.name)}${item.size ? " (" + escapeHtml(item.size) + ")" : ""}${item.barcode ? " ✓" : ""}`;
+      return `<option value="${item._id}">${label}</option>`;
+    })
+    .join("");
+  if (prev && allItems.some((i) => i._id === prev)) {
+    barcodeItemSelect.value = prev;
+  }
+}
+
 function renderItems() {
   const q = searchInput.value.trim().toLowerCase();
   const status = statusFilter.value;
@@ -448,7 +515,8 @@ function renderItems() {
     const matchesQuery = !q ||
       (item.name && item.name.toLowerCase().includes(q)) ||
       (item.size && item.size.toLowerCase().includes(q)) ||
-      (item.category && item.category.toLowerCase().includes(q));
+      (item.category && item.category.toLowerCase().includes(q)) ||
+      (item.barcode && item.barcode.toLowerCase().includes(q));
     return matchesCat && matchesStatus && matchesQuery;
   });
 
@@ -463,6 +531,7 @@ function renderItems() {
         <div class="item-name">${escapeHtml(item.name)}</div>
         <div class="item-meta">
           ${item.size ? `<span class="badge">${escapeHtml(item.size)}</span>` : ""}
+          ${item.barcode ? `<span class="barcode-pill">#${escapeHtml(item.barcode)}</span>` : ""}
           <span>${escapeHtml(item.category || "")}</span>
         </div>
       </div>
@@ -521,6 +590,108 @@ document.getElementById("addItemForm").addEventListener("submit", async (e) => {
     showToast(err.message);
   }
 });
+
+// --- Barcode Lookup, Binding & Camera Scanner ---
+async function lookupBarcode(code) {
+  const clean = String(code || "").trim();
+  if (!clean) {
+    scanStatus.textContent = "Enter or scan a barcode first.";
+    return;
+  }
+  const localMatch = allItems.find((i) => i.barcode === clean);
+  if (localMatch) {
+    barcodeItemSelect.value = localMatch._id;
+    searchInput.value = clean;
+    renderItems();
+    scanStatus.innerHTML = `Matched <strong style="color:var(--cyan);">${escapeHtml(localMatch.name)} ${escapeHtml(localMatch.size || "")}</strong>`;
+    return;
+  }
+  scanStatus.innerHTML = `Unlinked barcode <strong style="color:var(--amber);">${escapeHtml(clean)}</strong> — pick the item + size above and tap <strong>Link SKU</strong>.`;
+}
+
+async function bindBarcodeToSelected() {
+  const barcode = barcodeInput.value.trim();
+  const itemId = barcodeItemSelect.value;
+  if (!barcode || !itemId) {
+    scanStatus.textContent = "Scan/type a barcode and select an item first.";
+    return;
+  }
+  const btn = document.getElementById("bindBarcodeBtn");
+  btn.disabled = true;
+  try {
+    const res = await fetch(`${API_BASE}/api/items/${itemId}/barcode`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
+      body: JSON.stringify({ barcode })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.message || "Could not link barcode");
+    const idx = allItems.findIndex((i) => i._id === itemId);
+    if (idx !== -1) allItems[idx].barcode = data.barcode;
+    populateBarcodeSelect();
+    renderItems();
+    scanStatus.innerHTML = `Saved barcode <strong style="color:var(--green);">${escapeHtml(data.barcode)}</strong> to <strong>${escapeHtml(data.name)} ${escapeHtml(data.size || "")}</strong>.`;
+    showToast("Barcode linked!");
+  } catch (err) {
+    scanStatus.innerHTML = `<span style="color:var(--red);">${escapeHtml(err.message)}</span>`;
+    showToast(err.message);
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+function stopCameraScanner() {
+  if (barcodeScanTimer) clearInterval(barcodeScanTimer);
+  barcodeScanTimer = null;
+  if (activeCamStream) {
+    activeCamStream.getTracks().forEach((t) => t.stop());
+    activeCamStream = null;
+  }
+  barcodeVideo.classList.add("hidden");
+  toggleCamBtn.textContent = "Scan Cam";
+}
+
+toggleCamBtn.addEventListener("click", async () => {
+  if (activeCamStream) {
+    stopCameraScanner();
+    return;
+  }
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
+    scanStatus.textContent = "Live camera detector not supported in this browser—type or use a barcode scanner in the box.";
+    barcodeInput.focus();
+    return;
+  }
+  try {
+    activeCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+    barcodeVideo.srcObject = activeCamStream;
+    barcodeVideo.classList.remove("hidden");
+    await barcodeVideo.play();
+    toggleCamBtn.textContent = "Stop Cam";
+    scanStatus.textContent = "Point camera at bottle/pack barcode...";
+    const detector = new BarcodeDetector();
+    barcodeScanTimer = setInterval(async () => {
+      if (barcodeVideo.readyState < 2) return;
+      const codes = await detector.detect(barcodeVideo);
+      if (codes.length > 0) {
+        const scanned = codes[0].rawValue;
+        barcodeInput.value = scanned;
+        stopCameraScanner();
+        lookupBarcode(scanned);
+      }
+    }, 400);
+  } catch (err) {
+    scanStatus.textContent = "Camera access denied or unavailable.";
+  }
+});
+
+document.getElementById("lookupBarcodeBtn").addEventListener("click", () => lookupBarcode(barcodeInput.value));
+barcodeInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    lookupBarcode(barcodeInput.value);
+  }
+});
+document.getElementById("bindBarcodeBtn").addEventListener("click", bindBarcodeToSelected);
 
 function escapeHtml(str) {
   return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
