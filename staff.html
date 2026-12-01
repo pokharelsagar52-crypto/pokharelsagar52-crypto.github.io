@@ -652,12 +652,17 @@
   }
 
   function staffLogout() {
-    localStorage.removeItem('sn_staff_token');
-    localStorage.removeItem('sn_admin_token');
-    staffToken = '';
-    adminToken = '';
-    location.reload();
-  }
+  function staffLogout() {
+  localStorage.removeItem('sn_staff_token');
+  localStorage.removeItem('sn_admin_token');
+  staffToken = '';
+  adminToken = '';
+  document.getElementById('staffIdInput').value = '';
+  document.getElementById('staffPassInput').value = '';
+  document.querySelector('.container').classList.add('hidden');
+  document.getElementById('staffLoginModal').classList.remove('hidden');
+  showToast('Logged out of counter');
+}
 
   // --- Partner Admin Auth ---
   function openAdminBox() {
