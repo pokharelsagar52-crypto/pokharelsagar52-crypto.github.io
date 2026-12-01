@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -495,15 +496,18 @@
 
 </div>
 
-<!-- Staff PIN Modal -->
-<div class="modal-backdrop hidden" id="staffPinModal">
+<!-- Staff Login Modal (Restored Staff ID + Password) -->
+<div class="modal-backdrop hidden" id="staffLoginModal">
   <div class="modal">
     <div class="card-title" style="margin-bottom:8px;">Staff Counter Login</div>
-    <p class="hint" style="margin-bottom:12px;">Enter SN Cold Store staff PIN to access POS & stock control.</p>
+    <p class="hint" style="margin-bottom:12px;">Enter SN Cold Store Staff ID and Password to access POS & stock control.</p>
     <div class="row">
-      <input type="password" id="staffPinInput" placeholder="Staff PIN" onkeydown="if(event.key==='Enter') submitStaffPin()" />
+      <input type="text" id="staffIdInput" placeholder="Staff ID" autocomplete="username" autocapitalize="none" />
     </div>
-    <button class="btn btn-orange" style="width:100%;" onclick="submitStaffPin()">Enter Counter</button>
+    <div class="row">
+      <input type="password" id="staffPassInput" placeholder="Staff Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitStaffLogin()" />
+    </div>
+    <button class="btn btn-orange" style="width:100%;" onclick="submitStaffLogin()">Enter Counter</button>
   </div>
 </div>
 
@@ -619,45 +623,33 @@
     btn.textContent = 'Scan Cam';
   }
 
-  // --- Staff Auth ---
- async function submitStaffPin() {
-  const inp = document.getElementById('staffPinInput');
-  const pin = inp.value.trim();
-  if (!pin) return;
-  inp.blur();
+  // --- Staff Auth (Staff ID + Password) ---
+  async function submitStaffLogin() {
+    const idEl = document.getElementById('staffIdInput');
+    const passEl = document.getElementById('staffPassInput');
+    const staffId = idEl.value.trim();
+    const password = passEl.value.trim();
+    if (!staffId || !password) return showToast('Enter Staff ID and Password');
+    idEl.blur();
+    passEl.blur();
 
-  const validStaffValues = ['jiban4321', 'sagarpiokhare102'];
-
-  try {
-    const res = await fetch(`${API_BASE}/staff/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ pin })
-    });
-    const data = await res.json().catch(() => ({}));
-
-    if (res.ok) {
-      staffToken = data.token || pin;
-    } else if (validStaffValues.includes(pin)) {
-      staffToken = pin;
-    } else {
-      throw new Error(data.error || 'Invalid PIN');
-    }
-
-    localStorage.setItem('sn_staff_token', staffToken);
-    document.getElementById('staffPinModal').classList.add('hidden');
-    loadAllData();
-  } catch (e) {
-    if (validStaffValues.includes(pin)) {
-      staffToken = pin;
+    try {
+      const res = await fetch(`${API_BASE}/staff/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ staffId, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || 'Invalid Staff ID or Password');
+      staffToken = data.token;
       localStorage.setItem('sn_staff_token', staffToken);
-      document.getElementById('staffPinModal').classList.add('hidden');
+      document.getElementById('staffLoginModal').classList.add('hidden');
       loadAllData();
-      return;
+      showToast('Staff Counter Unlocked');
+    } catch (e) {
+      showToast(e.message);
     }
-    showToast(e.message);
   }
-}
 
   function staffLogout() {
     localStorage.removeItem('sn_staff_token');
@@ -725,7 +717,7 @@
     try {
       const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(true) });
       if (res.status === 401 || res.status === 403) {
-        document.getElementById('staffPinModal').classList.remove('hidden');
+        document.getElementById('staffLoginModal').classList.remove('hidden');
         return;
       }
       const data = await res.json();
@@ -1041,7 +1033,7 @@
   // --- Boot ---
   applyAdminUiState();
   if (!staffToken) {
-    document.getElementById('staffPinModal').classList.remove('hidden');
+    document.getElementById('staffLoginModal').classList.remove('hidden');
   } else {
     loadAllData();
   }
