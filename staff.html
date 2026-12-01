@@ -1,1173 +1,447 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>SN Cold Store — Staff & POS</title>
-<style>
-:root {
-  --bg: #111111;
-  --surface: #1a1a1a;
-  --surface-2: #242424;
-  --border: #2f2f2f;
-  --orange: #f77f00;
-  --cyan: #00f5d4;
-  --amber: #ffb703;
-  --green: #22c55e;
-  --red: #ef4444;
-  --text: #ffffff;
-  --muted: #a3a3a3;
-}
-* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  padding-bottom: 48px;
-}
-header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  background: rgba(17, 17, 17, 0.96);
-  border-bottom: 1px solid var(--border);
-  padding: 12px 16px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.brand {
-  font-weight: 800;
-  font-size: 1.02rem;
-  color: var(--orange);
-  letter-spacing: 0.4px;
-  text-transform: uppercase;
-}
-.brand span {
-  display: block;
-  font-size: 0.7rem;
-  color: var(--cyan);
-  font-weight: 600;
-}
-.container {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 16px;
-}
-.card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 16px;
-  margin-bottom: 14px;
-}
-.card h2 {
-  margin: 0 0 6px;
-  font-size: 1.12rem;
-  color: var(--amber);
-}
-.card p {
-  margin: 0 0 14px;
-  font-size: 0.86rem;
-  color: var(--muted);
-}
-label {
-  display: block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-  color: var(--muted);
-  margin-bottom: 5px;
-}
-input, select {
-  width: 100%;
-  padding: 11px 13px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 0.96rem;
-  margin-bottom: 10px;
-  outline: none;
-}
-input:focus, select:focus { border-color: var(--orange); }
-.btn {
-  width: 100%;
-  padding: 12px 14px;
-  border: none;
-  border-radius: 10px;
-  font-size: 0.92rem;
-  font-weight: 800;
-  cursor: pointer;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-}
-.btn-primary { background: var(--orange); color: #111; }
-.btn-bikri { background: var(--green); color: #081c0f; }
-.btn-kharid { background: var(--cyan); color: #06211e; }
-.btn-sm {
-  width: auto;
-  padding: 7px 11px;
-  font-size: 0.76rem;
-  font-weight: 700;
-  border-radius: 8px;
-  background: var(--surface-2);
-  color: var(--text);
-  border: 1px solid var(--border);
-  cursor: pointer;
-}
-.btn-admin-active {
-  border-color: var(--amber);
-  color: var(--amber);
-  background: rgba(255, 183, 3, 0.14);
-}
-.error-msg {
-  color: var(--red);
-  font-size: 0.84rem;
-  margin-top: 8px;
-  min-height: 18px;
-}
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.stat-box {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px;
-  text-align: center;
-}
-.stat-box strong { display: block; font-size: 1.15rem; }
-.stat-box span { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; }
-.pnl-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-.pnl-box {
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 8px;
-  text-align: center;
-}
-.pnl-box strong { display: block; font-size: 1.02rem; }
-.pnl-box span { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; }
-.toolbar {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.toolbar-row { display: flex; gap: 8px; }
-.toolbar input, .toolbar select { margin-bottom: 0; }
-.pills {
-  display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  margin-bottom: 12px;
-  scrollbar-width: none;
-}
-.pills::-webkit-scrollbar { display: none; }
-.pill {
-  white-space: nowrap;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--muted);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-.pill.active {
-  background: var(--orange);
-  color: #111;
-  border-color: var(--orange);
-}
-.item-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 12px 14px;
-  margin-bottom: 10px;
-}
-.item-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-}
-.item-card.out {
-  border-color: rgba(239, 68, 68, 0.45);
-  background: #171212;
-}
-.item-info { min-width: 0; flex: 1; }
-.item-name {
-  font-weight: 700;
-  font-size: 0.96rem;
-  margin-bottom: 4px;
-  word-break: break-word;
-}
-.item-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  font-size: 0.74rem;
-  color: var(--muted);
-}
-.badge {
-  background: var(--surface-2);
-  padding: 2px 8px;
-  border-radius: 6px;
-  color: var(--cyan);
-  font-weight: 600;
-}
-.barcode-pill {
-  background: rgba(255, 183, 3, 0.14);
-  color: var(--amber);
-  padding: 2px 8px;
-  border-radius: 6px;
-  font-weight: 600;
-  font-family: monospace;
-}
-.stock-btn {
-  min-width: 102px;
-  padding: 10px 10px;
-  border-radius: 10px;
-  border: none;
-  font-weight: 800;
-  font-size: 0.78rem;
-  text-transform: uppercase;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-.stock-btn.in-stock {
-  background: rgba(34, 197, 94, 0.16);
-  color: var(--green);
-  border: 1px solid rgba(34, 197, 94, 0.45);
-}
-.stock-btn.out-stock {
-  background: rgba(239, 68, 68, 0.18);
-  color: var(--red);
-  border: 1px solid rgba(239, 68, 68, 0.5);
-}
-.stock-btn:disabled { opacity: 0.5; cursor: wait; }
-.scan-row {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 10px;
-}
-.scan-row input, .scan-row select { margin-bottom: 0; }
-.cam-box {
-  width: 100%;
-  max-height: 200px;
-  border-radius: 10px;
-  background: #000;
-  border: 1px solid var(--cyan);
-  margin: 8px 0 10px;
-  object-fit: cover;
-}
-.scan-status {
-  font-size: 0.8rem;
-  color: var(--muted);
-  margin-top: 6px;
-}
-.pos-qty-row {
-  display: grid;
-  grid-template-columns: 44px 1fr 44px 110px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 10px;
-}
-.pos-qty-row input, .pos-qty-row select {
-  margin-bottom: 0;
-  text-align: center;
-  font-weight: 800;
-}
-.qty-step {
-  height: 43px;
-  border-radius: 10px;
-  border: 1px solid var(--border);
-  background: var(--surface-2);
-  color: var(--text);
-  font-size: 1.2rem;
-  font-weight: 800;
-  cursor: pointer;
-}
-.pos-actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-.admin-price-grid {
-  margin-top: 10px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--border);
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 6px;
-}
-.admin-price-grid input {
-  padding: 7px 8px;
-  font-size: 0.8rem;
-  margin-bottom: 0;
-}
-.admin-price-grid label {
-  font-size: 0.64rem;
-  margin-bottom: 3px;
-}
-.tx-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
-  font-size: 0.82rem;
-}
-.tx-row:last-child { border-bottom: none; }
-.tx-tag {
-  font-size: 0.68rem;
-  font-weight: 800;
-  padding: 2px 7px;
-  border-radius: 6px;
-  text-transform: uppercase;
-}
-.tx-tag.bikri { background: rgba(34, 197, 94, 0.16); color: var(--green); }
-.tx-tag.kharid { background: rgba(0, 245, 212, 0.16); color: var(--cyan); }
-.toast {
-  position: fixed;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: #222;
-  color: #fff;
-  border: 1px solid var(--cyan);
-  padding: 10px 16px;
-  border-radius: 999px;
-  font-size: 0.84rem;
-  font-weight: 600;
-  z-index: 50;
-  display: none;
-}
-.hidden { display: none !important; }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>SN Cold Store — Staff & POS</title>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <style>
+    :root {
+      --bg: #111111;
+      --surface: #1a1a1a;
+      --surface-2: #242424;
+      --border: #2f2f2f;
+      --orange: #f77f00;
+      --cyan: #00f5d4;
+      --amber: #ffb703;
+      --green: #22c55e;
+      --red: #ef4444;
+      --text: #ffffff;
+      --muted: #a3a3a3;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 48px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(17, 17, 17, 0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.02rem;
+      color: var(--orange);
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .brand span {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--cyan);
+      font-weight: 700;
+      letter-spacing: 0.6px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-orange { background: var(--orange); color: #111; border-color: var(--orange); }
+    .btn-cyan { background: var(--cyan); color: #111; border-color: var(--cyan); }
+    .btn-amber { background: rgba(255, 183, 3, 0.16); color: var(--amber); border-color: var(--amber); }
+    .btn-green { background: var(--green); color: #052e16; border-color: var(--green); }
+    .btn-red { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: var(--red); }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .card-highlight { border-color: rgba(247, 127, 0, 0.55); }
+    .card-admin { border-color: rgba(255, 183, 3, 0.65); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--orange);
+    }
+    .card-title.amber { color: var(--amber); }
+
+    .row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    input, select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    input:focus, select:focus { border-color: var(--orange); }
+
+    #camWrap {
+      display: none;
+      margin: 10px 0;
+      background: #000;
+      border: 1px solid var(--cyan);
+      border-radius: 10px;
+      overflow: hidden;
+      position: relative;
+    }
+    #camReader { width: 100%; }
+    .cam-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      background: #141414;
+      font-size: 0.78rem;
+      color: var(--cyan);
+    }
+
+    .qty-row {
+      display: grid;
+      grid-template-columns: 44px 1fr 44px 110px;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .qty-btn {
+      font-size: 1.15rem;
+      font-weight: 800;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-input {
+      text-align: center;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+    .calc-preview {
+      font-size: 0.8rem;
+      color: var(--amber);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .pos-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .pos-actions .btn {
+      padding: 12px 10px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .hint {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.amber { color: var(--amber); }
+    .stat-lbl {
+      font-size: 0.68rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--orange);
+      color: #111;
+      border-color: var(--orange);
+    }
+
+    .sku-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .sku-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sku-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .sku-meta {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .sku-meta span { color: var(--muted); }
+    .status-pill {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .in-stock { background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .out-stock { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .admin-fields {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .admin-fields label {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--amber);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+    .admin-fields input {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+    }
+    .admin-save-row {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .tx-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .tx-row:last-child { border-bottom: none; }
+    .badge-bikri { color: var(--green); font-weight: 800; }
+    .badge-kharid { color: var(--cyan); font-weight: 800; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--orange);
+      border-radius: 12px;
+      padding: 18px;
+      width: 100%;
+      max-width: 400px;
+    }
+    .hidden { display: none !important; }
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #222;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      z-index: 60;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+    }
+  </style>
 </head>
 <body>
+
 <header>
   <div class="brand">
-    SN Cold Store
-    <span id="roleSubtitle">Bokse Chowk — Staff & POS</span>
+    SN COLD STORE
+    <span id="headerSub">BOKSE CHOWK — STAFF & POS</span>
   </div>
-  <div id="headerActions" class="hidden" style="display:flex; gap:6px; flex-wrap:wrap; justify-content:flex-end;">
-    <button class="btn-sm" id="toggleAdminModalBtn">Admin</button>
-    <button class="btn-sm" id="toggleAddBtn">+ Add</button>
-    <button class="btn-sm" id="logoutBtn">Logout</button>
+  <div class="header-actions">
+    <button class="btn btn-amber" id="adminToggleBtn" onclick="openAdminBox()">Admin</button>
+    <button class="btn" onclick="openAddModal()">+ Add</button>
+    <button class="btn" onclick="staffLogout()">Logout</button>
   </div>
 </header>
 
 <div class="container">
-  <!-- Staff Login -->
-  <div id="loginView" class="card">
-    <h2>Staff Login</h2>
-    <p>Sign in to manage stock, scan barcodes, and record Kharid / Bikri.</p>
-    <form id="loginForm">
-      <label for="staffId">Staff ID</label>
-      <input id="staffId" type="text" placeholder="sn_staff" autocomplete="username" required />
-      <label for="password">Password</label>
-      <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required />
-      <button class="btn btn-primary" type="submit" id="loginSubmitBtn">Sign In</button>
-      <div class="error-msg" id="loginError"></div>
-    </form>
+
+  <!-- Partner Admin Login Box -->
+  <div class="card card-admin hidden" id="adminLoginCard">
+    <div class="card-header">
+      <div class="card-title amber">Partner Admin Unlock</div>
+      <button class="btn" onclick="closeAdminBox()">Close</button>
+    </div>
+    <div class="row">
+      <input type="text" id="adminIdInput" placeholder="Partner Admin ID" autocomplete="username" />
+    </div>
+    <div class="row">
+      <input type="password" id="adminPassInput" placeholder="Admin Password" autocomplete="current-password" />
+    </div>
+    <button class="btn btn-amber" style="width:100%;" onclick="submitAdminLogin()">Unlock Partner Admin</button>
   </div>
 
-  <div id="dashboardView" class="hidden">
-    <!-- Partner Admin Login Modal Card -->
-    <div id="adminLoginCard" class="card hidden" style="border-color: var(--amber);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <h2 style="margin:0;">Partner Admin Unlock</h2>
-        <button type="button" class="btn-sm" id="closeAdminLoginBtn">Close</button>
-      </div>
-      <p>Unlock P&amp;L reports, SKU cost/retail prices, box multiples, and transaction corrections.</p>
-      <form id="adminLoginForm">
-        <label for="adminId">Partner Admin ID</label>
-        <input id="adminId" type="text" placeholder="partner" required />
-        <label for="adminPassword">Admin Password</label>
-        <input id="adminPassword" type="password" placeholder="Enter partner password" required />
-        <button class="btn btn-primary" type="submit" id="adminSubmitBtn">Unlock Partner Admin</button>
-        <div class="error-msg" id="adminLoginError"></div>
-      </form>
+  <!-- Partner Admin Live P&L Summary -->
+  <div class="card card-admin hidden" id="adminPnlCard">
+    <div class="card-header">
+      <div class="card-title amber">Partner Admin — Live P&L</div>
+      <button class="btn btn-red" onclick="lockAdmin()">Lock Admin</button>
     </div>
-
-    <!-- Partner Admin Live P&L Summary -->
-    <div id="adminPnlCard" class="card hidden" style="border-color: var(--amber);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2 style="margin:0; font-size:1.02rem;">Partner Admin — Live P&amp;L</h2>
-        <button type="button" class="btn-sm" id="adminLockBtn" style="color:var(--red); border-color:rgba(239,68,68,0.4);">Lock Admin</button>
+    <div class="stats-grid" style="margin-bottom:6px;">
+      <div class="stat-box">
+        <div class="stat-val green" id="pnlBikri">Rs 0</div>
+        <div class="stat-lbl">Total Bikri</div>
       </div>
-      <div class="pnl-grid">
-        <div class="pnl-box"><strong id="pnlBikri" style="color:var(--green);">Rs 0</strong><span>Total Bikri</span></div>
-        <div class="pnl-box"><strong id="pnlKharid" style="color:var(--cyan);">Rs 0</strong><span>Total Kharid</span></div>
-        <div class="pnl-box"><strong id="pnlNet" style="color:var(--amber);">Rs 0</strong><span>Net Cashflow</span></div>
+      <div class="stat-box">
+        <div class="stat-val cyan" id="pnlKharid">Rs 0</div>
+        <div class="stat-lbl">Total Kharid</div>
       </div>
-      <div id="pnlUnitsMeta" style="font-size:0.75rem; color:var(--muted); margin-top:8px; text-align:center;">
-        0 units sold · 0 units purchased
+      <div class="stat-box">
+        <div class="stat-val amber" id="pnlNet">Rs 0</div>
+        <div class="stat-lbl">Net Cashflow</div>
       </div>
     </div>
-
-    <!-- Add New Product -->
-    <div id="addItemCard" class="card hidden">
-      <h2>Add New Product</h2>
-      <p>Add a new drink, spirit, or snack item to the live menu.</p>
-      <form id="addItemForm">
-        <label for="newName">Item Name *</label>
-        <input id="newName" type="text" placeholder="e.g. Gorkha Strong Can" required />
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <div>
-            <label for="newSize">Size / Pack</label>
-            <input id="newSize" type="text" placeholder="e.g. 500ml" />
-          </div>
-          <div>
-            <label for="newBoxMultiple">Units Per Box</label>
-            <input id="newBoxMultiple" type="number" min="1" placeholder="e.g. 12 or 24" />
-          </div>
-        </div>
-        <label for="newCategory">Category *</label>
-        <select id="newCategory" required>
-          <option value="Beer">Beer</option>
-          <option value="Wine">Wine</option>
-          <option value="Vodka">Vodka</option>
-          <option value="Whiskey">Whiskey</option>
-          <option value="Rum">Rum</option>
-          <option value="Soft Drinks">Soft Drinks</option>
-          <option value="Energy Drinks">Energy Drinks</option>
-          <option value="Other Beverages">Other Beverages</option>
-          <option value="Cigarettes">Cigarettes</option>
-          <option value="Gutkha">Gutkha</option>
-          <option value="Snacks">Snacks</option>
-        </select>
-        <button class="btn btn-primary" type="submit">Save Item</button>
-      </form>
-    </div>
-
-    <!-- POS Counter: Scan + Kharid / Bikri -->
-    <div class="card" style="padding: 14px; border-color: rgba(0, 245, 212, 0.35);">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h2 style="margin:0; font-size:1.02rem; color:var(--cyan);">POS Counter — Scan &amp; Record</h2>
-        <button type="button" class="btn-sm" id="toggleCamBtn" style="border-color:var(--cyan); color:var(--cyan);">Scan Cam</button>
-      </div>
-
-      <div class="scan-row">
-        <input id="barcodeInput" type="text" placeholder="Scan or type barcode..." />
-        <button type="button" class="btn-sm" id="lookupBarcodeBtn">Find</button>
-      </div>
-      <video id="barcodeVideo" class="cam-box hidden" playsinline muted></video>
-
-      <div class="scan-row">
-        <select id="barcodeItemSelect"></select>
-        <button type="button" class="btn-sm" id="bindBarcodeBtn" style="background:var(--surface-2); color:var(--amber); border-color:var(--amber); white-space:nowrap;">Link SKU</button>
-      </div>
-
-      <div class="pos-qty-row">
-        <button type="button" class="qty-step" id="qtyMinusBtn">−</button>
-        <input id="posQtyInput" type="number" min="1" value="1" />
-        <button type="button" class="qty-step" id="qtyPlusBtn">+</button>
-        <select id="posUnitSelect">
-          <option value="unit">Units</option>
-          <option value="box">Boxes</option>
-        </select>
-      </div>
-
-      <input id="posNoteInput" type="text" placeholder="Optional note (e.g. supplier bill #, party order)..." style="margin-bottom:8px; font-size:0.86rem; padding:9px 12px;" />
-
-      <div id="posCalcPreview" style="font-size:0.78rem; color:var(--amber); margin-bottom:10px; font-weight:600;">
-        Total: 1 unit
-      </div>
-
-      <div class="pos-actions">
-        <button type="button" class="btn btn-bikri" id="recordBikriBtn">Record Bikri (Sale)</button>
-        <button type="button" class="btn btn-kharid" id="recordKharidBtn">Record Kharid (In)</button>
-      </div>
-
-      <div id="scanStatus" class="scan-status">Scan a barcode repeatedly to auto-add quantity, or pick an SKU above.</div>
-    </div>
-
-    <!-- Stock Stats -->
-    <div class="stats">
-      <div class="stat-box"><strong id="totalCount">0</strong><span>Total Items</span></div>
-      <div class="stat-box"><strong id="inStockCount" style="color: var(--green);">0</strong><span>In Stock</span></div>
-      <div class="stat-box"><strong id="outStockCount" style="color: var(--red);">0</strong><span>Out of Stock</span></div>
-    </div>
-
-    <!-- Search & Filter -->
-    <div class="toolbar">
-      <input id="searchInput" type="search" placeholder="Search item name, size, or barcode..." />
-      <div class="toolbar-row">
-        <select id="statusFilter">
-          <option value="all">All Stock Status</option>
-          <option value="in">In Stock Only</option>
-          <option value="out">Out of Stock Only</option>
-        </select>
-        <button class="btn-sm" id="refreshBtn" style="white-space:nowrap;">Refresh</button>
-      </div>
-    </div>
-
-    <div class="pills" id="categoryPills"></div>
-    <div id="itemsList"></div>
-
-    <!-- Recent POS Ledger -->
-    <div class="card" style="margin-top: 18px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-        <h2 style="margin:0; font-size:1rem;">Recent Kharid / Bikri Log</h2>
-        <button type="button" class="btn-sm" id="refreshTxBtn">Reload</button>
-      </div>
-      <div id="txList"><p style="color:var(--muted); font-size:0.82rem;">No transactions recorded yet.</p></div>
-    </div>
+    <div class="hint" style="text-align:center;" id="pnlSub">0 units sold · 0 units purchased (0 entries)</div>
   </div>
-</div>
 
-<div class="toast" id="toast"></div>
-
-<script>
-const API_BASE = "https://sn-cold-backend.onrender.com";
-let staffToken = localStorage.getItem("sn_staff_token") || "";
-let adminToken = localStorage.getItem("sn_admin_token") || "";
-let allItems = [];
-let selectedCategory = "All";
-let lastScannedCode = "";
-
-const loginView = document.getElementById("loginView");
-const dashboardView = document.getElementById("dashboardView");
-const headerActions = document.getElementById("headerActions");
-const loginForm = document.getElementById("loginForm");
-const loginError = document.getElementById("loginError");
-const itemsList = document.getElementById("itemsList");
-const categoryPills = document.getElementById("categoryPills");
-const searchInput = document.getElementById("searchInput");
-const statusFilter = document.getElementById("statusFilter");
-const addItemCard = document.getElementById("addItemCard");
-const toastEl = document.getElementById("toast");
-
-// POS & Barcode Elements
-const barcodeInput = document.getElementById("barcodeInput");
-const barcodeItemSelect = document.getElementById("barcodeItemSelect");
-const posQtyInput = document.getElementById("posQtyInput");
-const posUnitSelect = document.getElementById("posUnitSelect");
-const posNoteInput = document.getElementById("posNoteInput");
-const posCalcPreview = document.getElementById("posCalcPreview");
-const scanStatus = document.getElementById("scanStatus");
-const barcodeVideo = document.getElementById("barcodeVideo");
-const toggleCamBtn = document.getElementById("toggleCamBtn");
-let activeCamStream = null;
-let barcodeScanTimer = null;
-
-function activeAuthToken() {
-  return adminToken || staffToken;
-}
-
-function isAdmin() {
-  return Boolean(adminToken);
-}
-
-function showToast(msg) {
-  toastEl.textContent = msg;
-  toastEl.style.display = "block";
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => { toastEl.style.display = "none"; }, 2300);
-}
-
-function syncAdminUI() {
-  const adminBtn = document.getElementById("toggleAdminModalBtn");
-  const adminPnlCard = document.getElementById("adminPnlCard");
-  const subtitle = document.getElementById("roleSubtitle");
-
-  if (isAdmin()) {
-    adminBtn.textContent = "Partner Mode";
-    adminBtn.classList.add("btn-admin-active");
-    adminPnlCard.classList.remove("hidden");
-    subtitle.textContent = "Bokse Chowk — Partner Admin + POS";
-    loadAdminPnl();
-  } else {
-    adminBtn.textContent = "Admin";
-    adminBtn.classList.remove("btn-admin-active");
-    adminPnlCard.classList.add("hidden");
-    subtitle.textContent = "Bokse Chowk — Staff & POS";
-  }
-}
-
-function setLoggedIn(loggedIn) {
-  if (loggedIn) {
-    loginView.classList.add("hidden");
-    dashboardView.classList.remove("hidden");
-    headerActions.classList.remove("hidden");
-    syncAdminUI();
-    loadItems();
-    loadTransactions();
-  } else {
-    loginView.classList.remove("hidden");
-    dashboardView.classList.add("hidden");
-    headerActions.classList.add("hidden");
-  }
-}
-
-loginForm.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  loginError.textContent = "";
-  const btn = document.getElementById("loginSubmitBtn");
-  btn.disabled = true;
-  btn.textContent = "Signing in...";
-  try {
-    const res = await fetch(`${API_BASE}/api/staff/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        staffId: document.getElementById("staffId").value.trim(),
-        password: document.getElementById("password").value
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.message || "Invalid credentials");
-    staffToken = data.token;
-    localStorage.setItem("sn_staff_token", staffToken);
-    setLoggedIn(true);
-    showToast("Signed in");
-  } catch (err) {
-    loginError.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-    btn.textContent = "Sign In";
-  }
-});
-
-// Partner Admin Unlock & Lock
-document.getElementById("toggleAdminModalBtn").addEventListener("click", () => {
-  if (isAdmin()) {
-    document.getElementById("adminPnlCard").scrollIntoView({ behavior: "smooth" });
-    return;
-  }
-  document.getElementById("adminLoginCard").classList.toggle("hidden");
-});
-
-document.getElementById("closeAdminLoginBtn").addEventListener("click", () => {
-  document.getElementById("adminLoginCard").classList.add("hidden");
-});
-
-document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const errEl = document.getElementById("adminLoginError");
-  errEl.textContent = "";
-  const btn = document.getElementById("adminSubmitBtn");
-  btn.disabled = true;
-  try {
-    const res = await fetch(`${API_BASE}/api/admin/login`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        adminId: document.getElementById("adminId").value.trim(),
-        password: document.getElementById("adminPassword").value
-      })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Invalid Partner Admin credentials");
-    adminToken = data.token;
-    localStorage.setItem("sn_admin_token", adminToken);
-    document.getElementById("adminLoginForm").reset();
-    document.getElementById("adminLoginCard").classList.add("hidden");
-    syncAdminUI();
-    renderItems();
-    loadTransactions();
-    showToast("Partner Admin unlocked");
-  } catch (err) {
-    errEl.textContent = err.message;
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-document.getElementById("adminLockBtn").addEventListener("click", () => {
-  adminToken = "";
-  localStorage.removeItem("sn_admin_token");
-  syncAdminUI();
-  renderItems();
-  loadTransactions();
-  showToast("Partner Admin locked");
-});
-
-document.getElementById("logoutBtn").addEventListener("click", () => {
-  staffToken = "";
-  adminToken = "";
-  localStorage.removeItem("sn_staff_token");
-  localStorage.removeItem("sn_admin_token");
-  stopCameraScanner();
-  setLoggedIn(false);
-});
-
-document.getElementById("toggleAddBtn").addEventListener("click", () => {
-  addItemCard.classList.toggle("hidden");
-});
-
-document.getElementById("refreshBtn").addEventListener("click", () => {
-  loadItems();
-  loadTransactions();
-  if (isAdmin()) loadAdminPnl();
-  showToast("Refreshed");
-});
-
-async function loadItems() {
-  itemsList.innerHTML = `<p style="color:var(--muted); text-align:center;">Loading inventory...</p>`;
-  try {
-    const res = await fetch(`${API_BASE}/api/items`);
-    if (!res.ok) throw new Error("Failed to fetch items");
-    allItems = await res.json();
-    renderCategories();
-    populateBarcodeSelect();
-    updatePosPreview();
-    renderItems();
-  } catch (err) {
-    itemsList.innerHTML = `<p style="color:var(--red); text-align:center;">Could not load items: ${err.message}</p>`;
-  }
-}
-
-function renderCategories() {
-  const cats = ["All", ...new Set(allItems.map((i) => i.category).filter(Boolean))];
-  categoryPills.innerHTML = cats
-    .map((c) => `<button class="pill ${c === selectedCategory ? "active" : ""}" data-cat="${c}">${c}</button>`)
-    .join("");
-  categoryPills.querySelectorAll(".pill").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectedCategory = btn.dataset.cat;
-      renderCategories();
-      renderItems();
-    });
-  });
-}
-
-function populateBarcodeSelect() {
-  const prev = barcodeItemSelect.value;
-  barcodeItemSelect.innerHTML = allItems
-    .map((item) => {
-      const boxInfo = item.boxMultiple ? ` [${item.boxMultiple}/box]` : "";
-      const label = `${escapeHtml(item.name)}${item.size ? " (" + escapeHtml(item.size) + ")" : ""}${boxInfo}${item.barcode ? " ✓" : ""}`;
-      return `<option value="${item._id}">${label}</option>`;
-    })
-    .join("");
-  if (prev && allItems.some((i) => i._id === prev)) {
-    barcodeItemSelect.value = prev;
-  }
-}
-
-function renderItems() {
-  const q = searchInput.value.trim().toLowerCase();
-  const status = statusFilter.value;
-  const total = allItems.length;
-  const inCount = allItems.filter((i) => i.available).length;
-  document.getElementById("totalCount").textContent = total;
-  document.getElementById("inStockCount").textContent = inCount;
-  document.getElementById("outStockCount").textContent = total - inCount;
-
-  const filtered = allItems.filter((item) => {
-    const matchesCat = selectedCategory === "All" || item.category === selectedCategory;
-    const matchesStatus = status === "all" || (status === "in" && item.available) || (status === "out" && !item.available);
-    const matchesQuery = !q ||
-      (item.name && item.name.toLowerCase().includes(q)) ||
-      (item.size && item.size.toLowerCase().includes(q)) ||
-      (item.category && item.category.toLowerCase().includes(q)) ||
-      (item.barcode && item.barcode.toLowerCase().includes(q));
-    return matchesCat && matchesStatus && matchesQuery;
-  });
-
-  if (!filtered.length) {
-    itemsList.innerHTML = `<p style="color:var(--muted); text-align:center; padding:24px 0;">No matching items found.</p>`;
-    return;
-  }
-
-  const adminUnlocked = isAdmin();
-
-  itemsList.innerHTML = filtered.map((item) => `
-    <div class="item-card ${item.available ? "" : "out"}">
-      <div class="item-top">
-        <div class="item-info">
-          <div class="item-name">${escapeHtml(item.name)}</div>
-          <div class="item-meta">
-            ${item.size ? `<span class="badge">${escapeHtml(item.size)}</span>` : ""}
-            ${item.boxMultiple ? `<span class="badge" style="color:var(--amber);">${item.boxMultiple}/box</span>` : ""}
-            ${item.barcode ? `<span class="barcode-pill">#${escapeHtml(item.barcode)}</span>` : ""}
-            <span>${escapeHtml(item.category || "")}</span>
-          </div>
-        </div>
-        <button class="stock-btn ${item.available ? "in-stock" : "out-stock"}" onclick="toggleAvailability('${item._id}', ${!item.available}, this)">
-          ${item.available ? "In Stock" : "Out"}
-        </button>
-      </div>
-      ${adminUnlocked ? `
-        <div class="admin-price-grid">
-          <div>
-            <label>Box Qty</label>
-            <input type="number" min="1" id="bm_${item._id}" value="${item.boxMultiple ?? ""}" placeholder="12" />
-          </div>
-          <div>
-            <label>Cost (Rs)</label>
-            <input type="number" step="0.01" id="cp_${item._id}" value="${item.costPrice ?? ""}" placeholder="0" />
-          </div>
-          <div>
-            <label>Retail (Rs)</label>
-            <input type="number" step="0.01" id="up_${item._id}" value="${item.unitPrice ?? ""}" placeholder="0" />
-          </div>
-          <div>
-            <label>Box Rate</label>
-            <div style="display:flex; gap:4px;">
-              <input type="number" step="0.01" id="wb_${item._id}" value="${item.wholesaleBoxPrice ?? ""}" placeholder="0" />
-              <button type="button" class="btn-sm" style="background:var(--amber); color:#111; border:none; padding:0 8px;" onclick="saveSkuPricing('${item._id}')">Save</button>
-            </div>
-          </div>
-        </div>
-      ` : ""}
+  <!-- POS Counter Card -->
+  <div class="card card-highlight">
+    <div class="card-header">
+      <div class="card-title">POS Counter — Scan & Record</div>
+      <button class="btn btn-cyan" id="scanCamBtn" onclick="toggleCamScanner()">Scan Cam</button>
     </div>
-  `).join("");
-}
 
-async function saveSkuPricing(id) {
-  try {
-    const payload = {
-      boxMultiple: document.getElementById(`bm_${id}`).value,
-      costPrice: document.getElementById(`cp_${id}`).value,
-      unitPrice: document.getElementById(`up_${id}`).value,
-      wholesaleBoxPrice: document.getElementById(`wb_${id}`).value
-    };
-    const res = await fetch(`${API_BASE}/api/items/${id}/pricing`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${adminToken}` },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Failed to save pricing");
-    const idx = allItems.findIndex((i) => i._id === id);
-    if (idx !== -1) allItems[idx] = data;
-    populateBarcodeSelect();
-    updatePosPreview();
-    renderItems();
-    showToast(`Saved pricing for ${data.name}`);
-  } catch (err) {
-    showToast(err.message);
-  }
-}
+    <!-- Live Phone/Laptop Camera Box -->
+    <div id="camWrap">
+      <div id="camReader"></div>
+      <div class="cam-bar">
+        <span id="camStatusText">Point rear camera at bottle barcode...</span>
+        <button class="btn btn-red" style="padding:4px 9px; font-size:0.72rem;" onclick="stopCamScanner()">Close Cam</button>
+      </div>
+    </div>
 
-async function toggleAvailability(id, nextAvailable, btnEl) {
-  btnEl.disabled = true;
-  try {
-    const res = await fetch(`${API_BASE}/api/items/${id}/availability`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
-      body: JSON.stringify({ available: nextAvailable })
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      if (res.status === 401) {
-        localStorage.removeItem("sn_staff_token");
-        setLoggedIn(false);
-        throw new Error("Session expired. Sign in again.");
-      }
-      throw new Error(data.error || data.message || "Update failed");
-    }
-    const idx = allItems.findIndex((i) => i._id === id);
-    if (idx !== -1) allItems[idx].available = nextAvailable;
-    renderItems();
-    showToast(nextAvailable ? "Marked In Stock" : "Marked Out of Stock");
-  } catch (err) {
-    showToast(err.message);
-    btnEl.disabled = false;
-  }
-}
+    <div class="row">
+      <input type="text" id="barcodeInput" placeholder="Scan or type barcode..." onkeydown="if(event.key==='Enter') lookupBarcode()" />
+      <button class="btn" style="width:auto; min-width:64px;" onclick="lookupBarcode()">Find</button>
+    </div>
 
-document.getElementById("addItemForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const name = document.getElementById("newName").value.trim();
-  const size = document.getElementById("newSize").value.trim();
-  const boxMultiple = document.getElementById("newBoxMultiple").value.trim();
-  const category = document.getElementById("newCategory").value;
-  try {
-    const res = await fetch(`${API_BASE}/api/items`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
-      body: JSON.stringify({ name, size, boxMultiple, category, available: true })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.error || data.message || "Could not add item");
-    document.getElementById("addItemForm").reset();
-    addItemCard.classList.add("hidden");
-    await loadItems();
-    showToast(`Added ${name}`);
-  } catch (err) {
-    showToast(err.message);
-  }
-});
+    <div class="row">
+      <select id="posSkuSelect" onchange="updateTotalPreview()"></select>
+      <button class="btn btn-orange" style="width:auto; min-width:86px;" onclick="linkBarcodeToSku()">Link SKU</button>
+    </div>
 
-// --- POS Quantity, Box Preview & Kharid/Bikri Recording ---
-function updatePosPreview() {
-  const item = allItems.find((i) => i._id === barcodeItemSelect.value);
-  const qty = Math.max(1, parseInt(posQtyInput.value, 10) || 1);
-  const mode = posUnitSelect.value;
-  const mult = mode === "box" ? (item?.boxMultiple || 1) : 1;
-  const totalUnits = qty * mult;
-  const boxNote = mode === "box"
-    ? (item?.boxMultiple ? ` (${qty} × ${item.boxMultiple}/box)` : " (set Box Qty in Admin)")
-    : "";
-  posCalcPreview.textContent = `Total: ${totalUnits} unit${totalUnits === 1 ? "" : "s"}${boxNote}`;
-}
+    <div class="qty-row">
+      <button class="btn qty-btn" onclick="changeQty(-1)">−</button>
+      <input type="number" id="posQtyInput" class="qty-input" value="1" min="1" oninput="updateTotalPreview()" />
+      <button class="btn qty-btn" onclick="changeQty(1)">+</button>
+      <select id="posUnitMode" onchange="updateTotalPreview()">
+        <option value="unit">Units</option>
+        <option value="box">Boxes</option>
+      </select>
+    </div>
 
-document.getElementById("qtyMinusBtn").addEventListener("click", () => {
-  posQtyInput.value = Math.max(1, (parseInt(posQtyInput.value, 10) || 1) - 1);
-  updatePosPreview();
-});
+    <div class="row">
+      <input type="text" id="posNoteInput" placeholder="Optional note (e.g. supplier bill #, party order)..." />
+    </div>
 
-document.getElementById("qtyPlusBtn").addEventListener("click", () => {
-  posQtyInput.value = (parseInt(posQtyInput.value, 10) || 1) + 1;
-  updatePosPreview();
-});
+    <div class="calc-preview" id="totalPreview">Total: 1 unit</div>
 
-posQtyInput.addEventListener("input", updatePosPreview);
-posUnitSelect.addEventListener("change", updatePosPreview);
-barcodeItemSelect.addEventListener("change", () => {
-  lastScannedCode = "";
-  updatePosPreview();
-});
-
-async function submitTransaction(type) {
-  const itemId = barcodeItemSelect.value;
-  const quantity = Math.max(1, parseInt(posQtyInput.value, 10) || 1);
-  const entryUnit = posUnitSelect.value;
-  const note = posNoteInput.value.trim();
-
-  if (!itemId) {
-    showToast("Select an item first");
-    return;
-  }
-
-  const bikriBtn = document.getElementById("recordBikriBtn");
-  const kharidBtn = document.getElementById("recordKharidBtn");
-  bikriBtn.disabled = true;
-  kharidBtn.disabled = true;
-
-  try {
-    const res = await fetch(`${API_BASE}/api/transactions`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
-      body: JSON.stringify({ type, itemId, entryUnit, quantity, note })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Failed to record transaction");
-
-    posQtyInput.value = 1;
-    posNoteInput.value = "";
-    lastScannedCode = "";
-    updatePosPreview();
-    scanStatus.innerHTML = `Recorded <strong style="color:${type === "bikri" ? "var(--green)" : "var(--cyan)"};">${type.toUpperCase()}</strong>: ${data.totalUnits} unit(s) of <strong>${escapeHtml(data.itemName)} ${escapeHtml(data.itemSize || "")}</strong>.`;
-    showToast(`${type === "bikri" ? "Bikri" : "Kharid"} saved (${data.totalUnits} units)`);
-    loadTransactions();
-    if (isAdmin()) loadAdminPnl();
-  } catch (err) {
-    showToast(err.message);
-  } finally {
-    bikriBtn.disabled = false;
-    kharidBtn.disabled = false;
-  }
-}
-
-document.getElementById("recordBikriBtn").addEventListener("click", () => submitTransaction("bikri"));
-document.getElementById("recordKharidBtn").addEventListener("click", () => submitTransaction("kharid"));
-
-async function loadTransactions() {
-  const txList = document.getElementById("txList");
-  try {
-    const res = await fetch(`${API_BASE}/api/transactions?limit=30`, {
-      headers: { Authorization: `Bearer ${activeAuthToken()}` }
-    });
-    if (!res.ok) return;
-    const list = await res.json();
-    if (!list.length) {
-      txList.innerHTML = `<p style="color:var(--muted); font-size:0.82rem;">No transactions recorded yet.</p>`;
-      return;
-    }
-    const adminUnlocked = isAdmin();
-    txList.innerHTML = list.map((tx) => {
-      const time = new Date(tx.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-      const unitDesc = tx.entryUnit === "box" ? `${tx.quantity} box (${tx.totalUnits}u)` : `${tx.totalUnits} unit${tx.totalUnits === 1 ? "" : "s"}`;
-      const amtText = adminUnlocked && tx.totalAmount ? ` · Rs ${tx.totalAmount}` : "";
-      return `
-        <div class="tx-row">
-          <div>
-            <span class="tx-tag ${tx.type}">${tx.type}</span>
-            <strong>${escapeHtml(tx.itemName)}</strong> ${escapeHtml(tx.itemSize || "")}
-            <div style="color:var(--muted); font-size:0.74rem; margin-top:2px;">
-              ${unitDesc}${amtText} · ${time}${tx.note ? " · " + escapeHtml(tx.note) : ""}
-            </div>
-          </div>
-          ${adminUnlocked ? `<button type="button" class="btn-sm" style="color:var(--red); border-color:rgba(239,68,68,0.4);" onclick="deleteTx('${tx._id}')">Void</button>` : ""}
-        </div>
-      `;
-    }).join("");
-  } catch (err) {}
-}
-
-async function deleteTx(id) {
-  if (!confirm("Void/delete this transaction entry?")) return;
-  try {
-    const res = await fetch(`${API_BASE}/api/transactions/${id}`, {
-      method: "DELETE",
-      headers: { Authorization: `Bearer ${adminToken}` }
-    });
-    if (!res.ok) throw new Error("Failed to void transaction");
-    showToast("Transaction voided");
-    loadTransactions();
-    loadAdminPnl();
-  } catch (err) {
-    showToast(err.message);
-  }
-}
-
-async function loadAdminPnl() {
-  if (!isAdmin()) return;
-  try {
-    const res = await fetch(`${API_BASE}/api/admin/pnl`, {
-      headers: { Authorization: `Bearer ${adminToken}` }
-    });
-    if (!res.ok) return;
-    const data = await res.json();
-    document.getElementById("pnlBikri").textContent = `Rs ${Math.round(data.totalBikri)}`;
-    document.getElementById("pnlKharid").textContent = `Rs ${Math.round(data.totalKharid)}`;
-    document.getElementById("pnlNet").textContent = `Rs ${Math.round(data.netCashflow)}`;
-    document.getElementById("pnlUnitsMeta").textContent = `${data.bikriUnits} units sold · ${data.kharidUnits} units purchased (${data.transactionCount} entries)`;
-  } catch (err) {}
-}
-
-document.getElementById("refreshTxBtn").addEventListener("click", () => {
-  loadTransactions();
-  if (isAdmin()) loadAdminPnl();
-});
-
-// --- Barcode Lookup, Binding & Camera Scanner ---
-async function lookupBarcode(code) {
-  const clean = String(code || "").trim();
-  if (!clean) {
-    scanStatus.textContent = "Enter or scan a barcode first.";
-    return;
-  }
-  const localMatch = allItems.find((i) => i.barcode === clean);
-  if (localMatch) {
-    if (barcodeItemSelect.value === localMatch._id && lastScannedCode === clean) {
-      posQtyInput.value = (parseInt(posQtyInput.value, 10) || 1) + 1;
-    } else {
-      barcodeItemSelect.value = localMatch._id;
-      posQtyInput.value = 1;
-    }
-    lastScannedCode = clean;
-    updatePosPreview();
-    scanStatus.innerHTML = `Ready: <strong style="color:var(--cyan);">${escapeHtml(localMatch.name)} ${escapeHtml(localMatch.size || "")}</strong> (Qty: ${posQtyInput.value})`;
-    return;
-  }
-  lastScannedCode = "";
-  scanStatus.innerHTML = `Unlinked barcode <strong style="color:var(--amber);">${escapeHtml(clean)}</strong> — pick item + size above and tap <strong>Link SKU</strong>.`;
-}
-
-async function bindBarcodeToSelected() {
-  const barcode = barcodeInput.value.trim();
-  const itemId = barcodeItemSelect.value;
-  if (!barcode || !itemId) {
-    scanStatus.textContent = "Scan/type a barcode and select an item first.";
-    return;
-  }
-  const btn = document.getElementById("bindBarcodeBtn");
-  btn.disabled = true;
-  try {
-    const res = await fetch(`${API_BASE}/api/items/${itemId}/barcode`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json", Authorization: `Bearer ${activeAuthToken()}` },
-      body: JSON.stringify({ barcode })
-    });
-    const data = await res.json();
-    if (!res.ok) throw new Error(data.message || "Could not link barcode");
-    const idx = allItems.findIndex((i) => i._id === itemId);
-    if (idx !== -1) allItems[idx].barcode = data.barcode;
-    populateBarcodeSelect();
-    renderItems();
-    scanStatus.innerHTML = `Linked <strong style="color:var(--green);">${escapeHtml(data.barcode)}</strong> to <strong>${escapeHtml(data.name)} ${escapeHtml(data.size || "")}</strong>.`;
-    showToast("Barcode linked!");
-  } catch (err) {
-    scanStatus.innerHTML = `<span style="color:var(--red);">${escapeHtml(err.message)}</span>`;
-    showToast(err.message);
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-function stopCameraScanner() {
-  if (barcodeScanTimer) clearInterval(barcodeScanTimer);
-  barcodeScanTimer = null;
-  if (activeCamStream) {
-    activeCamStream.getTracks().forEach((t) => t.stop());
-    activeCamStream = null;
-  }
-  barcodeVideo.classList.add("hidden");
-  toggleCamBtn.textContent = "Scan Cam";
-}
-
-toggleCamBtn.addEventListener("click", async () => {
-  if (activeCamStream) {
-    stopCameraScanner();
-    return;
-  }
-  if (!("BarcodeDetector" in window) || !navigator.mediaDevices?.getUserMedia) {
-    scanStatus.textContent = "Live camera detector not supported in this browser—type or use a USB/Bluetooth barcode scanner.";
-    barcodeInput.focus();
-    return;
-  }
-  try {
-    activeCamStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
-    barcodeVideo.srcObject = activeCamStream;
-    barcodeVideo.classList.remove("hidden");
-    await barcodeVideo.play();
-    toggleCamBtn.textContent = "Stop Cam";
-    scanStatus.textContent = "Point camera at bottle/pack barcode...";
-    const detector = new BarcodeDetector();
-    barcodeScanTimer = setInterval(async () => {
-      if (barcodeVideo.readyState < 2) return;
-      const codes = await detector.detect(barcodeVideo);
-      if (codes.length > 0) {
-        const scanned = codes[0].rawValue;
-        barcodeInput.value = scanned;
-        stopCameraScanner();
-        lookupBarcode(scanned);
-      }
-    }, 400);
-  } catch (err) {
-    scanStatus.textContent = "Camera access denied or unavailable.";
-  }
-});
-
-document.getElementById("lookupBarcodeBtn").addEventListener("click", () => lookupBarcode(barcodeInput.value));
-barcodeInput.addEventListener("keydown", (e) => {
-  if (e.key === "Enter") {
-    e.preventDefault();
-    lookupBarcode(barcodeInput.value);
-  }
-});
-document.getElementById("bindBarcodeBtn").addEventListener("click", bindBarcodeToSelected);
-
-function escapeHtml(str) {
-  return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-
-searchInput.addEventListener("input", renderItems);
-statusFilter.addEventListener("change", renderItems);
-if (staffToken || adminToken) setLoggedIn(true);
-</script>
-</body>
-</html>
+    <div class="pos-actions">
+      <button class="
