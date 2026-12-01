@@ -651,15 +651,20 @@
     }
   }
 
-  function staffLogout() {
-  function staffLogout() {
+ function staffLogout() {
   localStorage.removeItem('sn_staff_token');
   localStorage.removeItem('sn_admin_token');
   staffToken = '';
   adminToken = '';
+  allItems = [];
   document.getElementById('staffIdInput').value = '';
   document.getElementById('staffPassInput').value = '';
-  document.querySelector('.container').classList.add('hidden');
+  document.getElementById('statTotal').textContent = '0';
+  document.getElementById('statIn').textContent = '0';
+  document.getElementById('statOut').textContent = '0';
+  document.getElementById('itemsList').innerHTML = '';
+  document.getElementById('txList').innerHTML = '<div class="hint">Logged out.</div>';
+  applyAdminUiState();
   document.getElementById('staffLoginModal').classList.remove('hidden');
   showToast('Logged out of counter');
 }
