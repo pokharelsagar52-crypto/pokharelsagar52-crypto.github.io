@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SN Cold Store | Bokse Chowk (Next to Veterinary Office), Gaighat</title>
-    <meta name="description" content="SN Cold Store at Bokse Chowk next to the Veterinary Office along the Sagarmatha Highway (Gaighat–Diktel Highway) in Bokse, Gaighat, Triyuga (56300). Open daily 9 AM–8 PM for chilled beer, drinks, spirits, bhujiyas, playing cards, and 10-minute call-ahead counter pickup.">
+    <title>Cold Drinks, Beer, Spirits &amp; Snacks in Gaighat | SN Cold Store (Bokse Chowk)</title>
+    <meta name="description" content="SN Cold Store at Bokse Chowk (next to Veterinary Office), Sagarmatha Highway, Gaighat, Triyuga (56300). Check live counter stock for cold drinks, bottled water, beer, whiskey, vodka, wine, dalmoth, bhujiyas, and playing cards. Open daily 9 AM–8 PM. 18+ ID required for alcohol.">
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -13,8 +13,7 @@
   "alternateName": "एस.एन. कोल्ड स्टोर",
   "url": "https://sncoldstore.com/",
   "telephone": "+977-9849175714",
-  "priceRange": "$$",
-  "description": "Retail and wholesale cold store at Bokse Chowk next to the Veterinary Office along the Sagarmatha Highway (Gaighat–Diktel Highway) in Bokse, Gaighat, Triyuga (56300). Open daily 9 AM–8 PM for chilled beer, drinks, spirits, bhujiyas, playing cards, and 10-minute call-ahead counter pickup with free highway parking.",
+  "description": "Licensed retail and wholesale cold store at Bokse Chowk next to the Veterinary Office along the Sagarmatha Highway (Gaighat–Diktel Highway) in Bokse, Gaighat, Triyuga (56300). Open daily 9 AM–8 PM for cold drinks, water, beer, spirits, wine, bhujiyas, dalmoth, and playing cards with counter pickup and free highway parking. 18+ ID required for alcohol.",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Bokse Chowk (Next to Veterinary Office), Sagarmatha Highway (Gaighat–Diktel Highway)",
@@ -117,7 +116,6 @@
             gap: 14px;
         }
 
-        /* --- TOP BAR (CUSTOM SIGNBOARD CREST LOGO & LANGUAGE DROPDOWN) --- */
         .top-bar {
             width: 100%;
             display: flex;
@@ -145,7 +143,6 @@
             justify-content: center;
             box-shadow: 0 3px 8px rgba(198, 40, 40, 0.28);
             flex-shrink: 0;
-            position: relative;
         }
 
         .brand-crest-stars {
@@ -204,16 +201,6 @@
             align-items: center;
             gap: 4px;
             box-shadow: 0 2px 6px rgba(20, 36, 59, 0.22);
-            transition: background 0.2s, transform 0.15s;
-        }
-
-        .nav-check-stock-btn:hover {
-            background-color: #1f3554;
-        }
-
-        .lang-dropdown-wrapper {
-            position: relative;
-            display: inline-block;
         }
 
         .lang-select {
@@ -226,10 +213,8 @@
             font-weight: 700;
             cursor: pointer;
             outline: none;
-            box-shadow: 0 2px 5px rgba(74, 46, 29, 0.2);
         }
 
-        /* --- SIGNBOARD-INSPIRED ANIMATED HERO BOARD --- */
         .led-sign-board {
             width: 100%;
             background: radial-gradient(circle at top, #271519 0%, #151822 70%, #0f172a 100%);
@@ -249,40 +234,6 @@
             border: 1.5px dashed rgba(243, 198, 79, 0.55);
             border-radius: 9px;
             pointer-events: none;
-            animation: borderPulse 2.2s infinite alternate;
-        }
-
-        .sign-corner {
-            position: absolute;
-            width: 0;
-            height: 0;
-            pointer-events: none;
-        }
-        .sign-corner.tl {
-            top: 0; left: 0;
-            border-top: 22px solid var(--sign-navy);
-            border-right: 22px solid transparent;
-        }
-        .sign-corner.tr {
-            top: 0; right: 0;
-            border-top: 22px solid var(--sign-navy);
-            border-left: 22px solid transparent;
-        }
-        .sign-corner.bl {
-            bottom: 0; left: 0;
-            border-bottom: 22px solid var(--sign-navy);
-            border-right: 22px solid transparent;
-        }
-        .sign-corner.br {
-            bottom: 0; right: 0;
-            border-bottom: 22px solid var(--sign-navy);
-            border-left: 22px solid transparent;
-        }
-
-        @keyframes borderPulse {
-            0% { opacity: 0.45; border-color: #f3c64f; box-shadow: 0 0 6px rgba(243, 198, 79, 0.4); }
-            50% { opacity: 0.9; border-color: #ff6b6b; box-shadow: 0 0 10px rgba(255, 107, 107, 0.45); }
-            100% { opacity: 0.85; border-color: #00f5d4; box-shadow: 0 0 8px rgba(0, 245, 212, 0.4); }
         }
 
         .sign-stars {
@@ -290,19 +241,14 @@
             font-size: 13px;
             letter-spacing: 5px;
             margin-bottom: 4px;
-            text-shadow: 0 0 6px rgba(243, 198, 79, 0.6);
         }
 
         .sign-title {
-            font-size: 31px;
+            font-size: 30px;
             font-weight: 900;
             color: #ffffff;
             text-transform: uppercase;
             letter-spacing: 1.2px;
-            text-shadow:
-                0 2px 0 var(--sign-crimson-dark),
-                0 0 14px rgba(214, 40, 40, 0.85),
-                0 0 24px rgba(243, 198, 79, 0.35);
             margin-bottom: 6px;
         }
 
@@ -315,7 +261,6 @@
             padding: 3px 14px;
             border-radius: 999px;
             margin-bottom: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
         }
 
         .sign-hours-line1 {
@@ -332,10 +277,8 @@
             font-weight: 800;
             color: var(--ice-cyan);
             letter-spacing: 1px;
-            text-shadow: 0 0 10px rgba(0, 245, 212, 0.75);
         }
 
-        /* --- INTEGRATED LIVE DISTANCE STRIP --- */
         .live-distance-strip {
             width: 100%;
             background: var(--sign-navy);
@@ -377,39 +320,19 @@
             padding: 7px 11px;
             border-radius: 7px;
             text-decoration: none;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
             white-space: nowrap;
         }
 
-        .live-distance-map-link:hover {
-            filter: brightness(1.06);
-        }
-
-        /* Bulk & Event Notice Banner */
-        .event-banner {
+        .compliance-strip {
             width: 100%;
-            background: linear-gradient(135deg, #fff5d6 0%, #fde6a8 100%);
-            border: 1.5px solid #e6b44c;
-            border-left: 4px solid var(--shop-pink);
-            border-radius: 10px;
-            padding: 12px 16px;
-            text-align: center;
-            font-size: 13px;
-            color: #5c3a14;
-            font-weight: 500;
-            line-height: 1.45;
-            box-shadow: 0 3px 8px rgba(212, 160, 36, 0.12);
-        }
-
-        .event-banner a {
-            color: var(--sign-crimson);
-            font-weight: 800;
-            text-decoration: underline;
-            display: inline-block;
-            margin-top: 4px;
+            background: #fff8eb;
+            border: 1px solid #e6b44c;
+            border-left: 4px solid var(--sign-crimson);
+            border-radius: 9px;
+            padding: 9px 12px;
+            font-size: 12px;
+            color: #4a2e1d;
+            line-height: 1.4;
         }
 
         .sub-text {
@@ -417,40 +340,35 @@
             color: var(--wood-brown);
             font-weight: 600;
             text-align: center;
-            margin-top: 2px;
         }
 
-        /* Action Buttons */
+        .quick-cta-row {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
         .btn {
             width: 100%;
-            padding: 14px;
+            padding: 13px 10px;
             border-radius: 10px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 700;
             text-align: center;
             text-decoration: none;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 8px;
+            gap: 6px;
             cursor: pointer;
-            transition: transform 0.15s, background 0.2s;
             border: none;
-        }
-
-        .btn:active {
-            transform: scale(0.99);
         }
 
         .btn-primary {
             background: linear-gradient(135deg, #d62828 0%, #b51d1d 100%);
             color: white;
             border: 1.5px solid var(--sign-gold-light);
-            box-shadow: 0 5px 14px rgba(198, 40, 40, 0.28);
-        }
-
-        .btn-primary:hover {
-            background: linear-gradient(135deg, #b51d1d 0%, #991616 100%);
         }
 
         .btn-secondary {
@@ -459,155 +377,12 @@
             border: 1px solid rgba(212, 160, 36, 0.4);
         }
 
-        .btn-secondary:hover {
-            background-color: #1f3554;
-        }
-
-        /* --- INTEGRATED PARTY CALCULATOR SECTION --- */
-        .calculator-box {
-            width: 100%;
-            background: linear-gradient(180deg, var(--wood-brown) 0%, var(--wood-dark) 100%);
-            color: #fff;
-            border: 2px solid var(--sign-gold);
-            border-radius: 14px;
-            padding: 20px;
-            box-shadow: 0 10px 26px rgba(42, 24, 14, 0.28);
-        }
-
-        .calc-header {
-            text-align: center;
-            margin-bottom: 16px;
-        }
-
-        .calc-badge {
-            background: rgba(243, 198, 79, 0.2);
-            color: var(--sign-gold-light);
-            border: 1px solid rgba(243, 198, 79, 0.45);
-            padding: 4px 12px;
-            border-radius: 20px;
-            font-size: 0.75rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .calc-title {
-            color: #fff;
-            font-size: 1.22rem;
-            margin: 10px 0 6px 0;
-            font-weight: 800;
-            letter-spacing: 0.3px;
-        }
-
-        .calc-desc {
-            color: #e7d8c9;
-            font-size: 0.85rem;
-            line-height: 1.4;
-            margin: 0;
-        }
-
-        .calc-form-group {
-            margin-bottom: 14px;
-        }
-
-        .calc-label {
-            display: block;
-            font-size: 0.8rem;
-            margin-bottom: 4px;
-            color: #f5ebe0;
-            font-weight: 600;
-        }
-
-        .calc-input, .calc-select {
-            width: 100%;
-            padding: 10px 12px;
-            background: rgba(20, 12, 7, 0.75);
-            color: #fff;
-            border: 1px solid rgba(212, 160, 36, 0.45);
-            border-radius: 8px;
-            font-size: 0.95rem;
-            outline: none;
-            box-sizing: border-box;
-        }
-
-        .calc-input:focus, .calc-select:focus {
-            border-color: var(--sign-gold-light);
-            box-shadow: 0 0 0 2px rgba(243, 198, 79, 0.2);
-        }
-
-        .calc-actions {
-            display: flex;
-            gap: 10px;
-            margin-top: 15px;
-        }
-
-        .btn-whatsapp {
-            flex: 1;
-            background: #25D366;
+        .btn-whatsapp-sm {
+            background: #1f9d55;
             color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.25);
         }
 
-        .btn-whatsapp:hover {
-            background: #20ba5a;
-        }
-
-        .btn-sms {
-            flex: 1;
-            background: #007AFF;
-            color: white;
-            border: none;
-            padding: 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
-        }
-
-        .btn-sms:hover {
-            background: #0062cc;
-        }
-
-        .calc-output-box {
-            display: none;
-            margin-top: 20px;
-            background: rgba(20, 12, 7, 0.85);
-            border-left: 4px solid var(--sign-gold-light);
-            padding: 14px;
-            border-radius: 8px;
-        }
-
-        .calc-output-title {
-            margin: 0 0 8px 0;
-            color: var(--sign-gold-light);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .calc-output-text {
-            margin: 0;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            color: #f5ebe0;
-        }
-
-        /* Categories Section */
         .categories-header {
             width: 100%;
             font-size: 13px;
@@ -615,7 +390,7 @@
             color: var(--wood-brown);
             text-transform: uppercase;
             letter-spacing: 0.5px;
-            margin-top: 6px;
+            margin-top: 4px;
             padding: 0 2px;
             display: flex;
             justify-content: space-between;
@@ -632,12 +407,6 @@
             display: flex;
             flex-direction: column;
             box-shadow: 0 3px 8px rgba(74, 46, 29, 0.05);
-            transition: border-color 0.2s ease, transform 0.15s ease;
-        }
-
-        .category-card:hover {
-            border-color: var(--sign-crimson);
-            border-left-color: var(--sign-crimson);
         }
 
         .category-toggle-btn {
@@ -695,7 +464,6 @@
             flex-shrink: 0;
         }
 
-        /* Dropdown Panel Content */
         .dropdown-content {
             display: none;
             width: 100%;
@@ -721,7 +489,6 @@
             font-size: 14px;
             font-weight: 500;
             color: #292524;
-            transition: opacity 0.2s ease;
         }
 
         .brand-item[data-available="false"] {
@@ -756,14 +523,127 @@
             font-size: 13px;
         }
 
-        /* --- COLLAPSIBLE PLACES WE SERVE DRAWER --- */
+        .calculator-box {
+            width: 100%;
+            background: linear-gradient(180deg, var(--wood-brown) 0%, var(--wood-dark) 100%);
+            color: #fff;
+            border: 2px solid var(--sign-gold);
+            border-radius: 14px;
+            padding: 18px;
+            box-shadow: 0 10px 26px rgba(42, 24, 14, 0.28);
+        }
+
+        .calc-header {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .calc-badge {
+            background: rgba(243, 198, 79, 0.2);
+            color: var(--sign-gold-light);
+            border: 1px solid rgba(243, 198, 79, 0.45);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.72rem;
+            font-weight: 800;
+            text-transform: uppercase;
+        }
+
+        .calc-title {
+            color: #fff;
+            font-size: 1.15rem;
+            margin: 8px 0 4px 0;
+            font-weight: 800;
+        }
+
+        .calc-desc {
+            color: #e7d8c9;
+            font-size: 0.82rem;
+            line-height: 1.4;
+        }
+
+        .calc-form-group {
+            margin-bottom: 12px;
+        }
+
+        .calc-label {
+            display: block;
+            font-size: 0.78rem;
+            margin-bottom: 4px;
+            color: #f5ebe0;
+            font-weight: 600;
+        }
+
+        .calc-input, .calc-select {
+            width: 100%;
+            padding: 10px 12px;
+            background: rgba(20, 12, 7, 0.75);
+            color: #fff;
+            border: 1px solid rgba(212, 160, 36, 0.45);
+            border-radius: 8px;
+            font-size: 0.92rem;
+            outline: none;
+        }
+
+        .calc-output-box {
+            display: none;
+            margin-top: 12px;
+            margin-bottom: 12px;
+            background: rgba(20, 12, 7, 0.85);
+            border-left: 4px solid var(--sign-gold-light);
+            padding: 12px;
+            border-radius: 8px;
+        }
+
+        .calc-output-title {
+            margin: 0 0 6px 0;
+            color: var(--sign-gold-light);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .calc-output-text {
+            font-size: 0.86rem;
+            line-height: 1.5;
+            color: #f5ebe0;
+        }
+
+        .calc-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            background: #25D366;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.86rem;
+        }
+
+        .btn-sms {
+            flex: 1;
+            background: #007AFF;
+            color: white;
+            border: none;
+            padding: 11px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 0.86rem;
+        }
+
         .service-area-drawer {
             width: 100%;
             background: #ffffff;
             border: 1.5px solid #e6c89c;
             border-left: 4px solid var(--sign-gold);
             border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(74, 46, 29, 0.06);
             overflow: hidden;
         }
 
@@ -776,26 +656,21 @@
             justify-content: space-between;
             gap: 8px;
             background: #fdf8f2;
-            user-select: none;
         }
 
         .service-area-summary::-webkit-details-marker {
             display: none;
         }
 
-        .service-area-summary-left {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
         .service-area-summary-title {
+            display: block;
             font-size: 0.84rem;
             font-weight: 800;
             color: var(--sign-navy);
         }
 
         .service-area-summary-sub {
+            display: block;
             font-size: 0.72rem;
             font-weight: 600;
             color: var(--text-muted);
@@ -810,15 +685,6 @@
             padding: 4px 9px;
             border-radius: 999px;
             white-space: nowrap;
-            flex-shrink: 0;
-        }
-
-        .service-area-drawer[open] .service-area-toggle-pill::after {
-            content: " ▲";
-        }
-
-        .service-area-drawer:not([open]) .service-area-toggle-pill::after {
-            content: " ▼";
         }
 
         .service-area-body {
@@ -835,36 +701,6 @@
             line-height: 1.45;
         }
 
-        .value-props-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 6px;
-        }
-
-        .value-prop-pill {
-            background: #fdf8f2;
-            border: 1px solid #ecd6b5;
-            border-radius: 8px;
-            padding: 7px 5px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 3px;
-        }
-
-        .value-prop-icon {
-            font-size: 14px;
-            line-height: 1;
-        }
-
-        .value-prop-text {
-            font-size: 0.68rem;
-            font-weight: 700;
-            color: var(--wood-dark);
-            line-height: 1.2;
-        }
-
         .zone-card {
             background: #fdf9f7;
             border: 1px solid #ecd9df;
@@ -873,23 +709,13 @@
             padding: 10px 11px;
         }
 
-        .zone-card.zone-2 {
-            border-left-color: var(--sign-gold);
-            background: #fffdf7;
-            border-color: #efe1bc;
-        }
-
-        .zone-card.zone-3 {
-            border-left-color: var(--sign-navy);
-            background: #f7f9fc;
-            border-color: #d8e1ee;
-        }
+        .zone-card.zone-2 { border-left-color: var(--sign-gold); }
+        .zone-card.zone-3 { border-left-color: var(--sign-navy); }
 
         .zone-header-row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 6px;
             margin-bottom: 7px;
             flex-wrap: wrap;
         }
@@ -903,21 +729,10 @@
         .zone-time-badge {
             font-size: 0.67rem;
             font-weight: 800;
-            background: var(--sign-crimson);
+            background: var(--sign-navy);
             color: #ffffff;
             padding: 2px 8px;
             border-radius: 999px;
-            white-space: nowrap;
-        }
-
-        .zone-card.zone-2 .zone-time-badge {
-            background: var(--sign-gold);
-            color: #1c1917;
-        }
-
-        .zone-card.zone-3 .zone-time-badge {
-            background: var(--sign-navy);
-            color: #ffffff;
         }
 
         .tol-chips {
@@ -935,39 +750,8 @@
             border: 1px solid #e5d7dc;
             padding: 3px 7px;
             border-radius: 6px;
-            line-height: 1.25;
         }
 
-        .zone-card.zone-2 .tol-chip {
-            border-color: #eadbb3;
-        }
-
-        .zone-card.zone-3 .tol-chip {
-            border-color: #d3deec;
-        }
-
-        .service-area-cta {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            width: 100%;
-            background: #25D366;
-            color: #ffffff;
-            font-size: 0.82rem;
-            font-weight: 800;
-            text-decoration: none;
-            padding: 10px 12px;
-            border-radius: 8px;
-            box-shadow: 0 3px 8px rgba(37, 211, 102, 0.25);
-            transition: background 0.2s;
-        }
-
-        .service-area-cta:hover {
-            background: #20ba5a;
-        }
-
-        /* Footer SEO & Location Section */
         .footer-section {
             width: 100%;
             background: var(--sign-navy);
@@ -979,7 +763,6 @@
             margin-top: 4px;
             padding: 16px 14px;
             line-height: 1.55;
-            box-shadow: 0 6px 16px rgba(20, 36, 59, 0.16);
         }
 
         .footer-section strong {
@@ -990,7 +773,6 @@
 <body>
 
     <div class="container">
-        <!-- TOP BAR: CUSTOM SIGNBOARD-INSPIRED LOGO CREST & LANGUAGE DROPDOWN -->
         <header class="top-bar">
             <a href="#" class="brand-hook" aria-label="SN Cold Store Home">
                 <div class="brand-crest" aria-hidden="true">
@@ -1002,140 +784,73 @@
                     <span class="brand-sub-hook" data-en="Bokse Chowk • Gaighat" data-ne="त्रियुगा न.पा. १०, बोक्से">Bokse Chowk • Gaighat</span>
                 </div>
             </a>
-            <div class="top-bar-right">
+            <div class="top-bar-right" data-nosnippet>
                 <button type="button" onclick="openInventorySearch()" class="nav-check-stock-btn" data-en="🔍 Check Stock" data-ne="🔍 स्टक चेक">🔍 Check Stock</button>
-                <div class="lang-dropdown-wrapper">
-                    <select id="langSelector" class="lang-select" aria-label="Select Language" onchange="switchLanguage(this.value)">
-                        <option value="en">English</option>
-                        <option value="ne">नेपाली</option>
-                    </select>
-                </div>
+                <select id="langSelector" class="lang-select" aria-label="Select Language" onchange="switchLanguage(this.value)">
+                    <option value="en">English</option>
+                    <option value="ne">नेपाली</option>
+                </select>
             </div>
         </header>
 
         <main style="width: 100%; display: flex; flex-direction: column; align-items: center; gap: 14px;">
-            <!-- TOP SIGNBOARD-INSPIRED ANIMATED HERO BOARD -->
             <section class="led-sign-board" aria-label="SN Cold Store Signboard">
-                <span class="sign-corner tl" aria-hidden="true"></span>
-                <span class="sign-corner tr" aria-hidden="true"></span>
-                <span class="sign-corner bl" aria-hidden="true"></span>
-                <span class="sign-corner br" aria-hidden="true"></span>
                 <div class="sign-stars" aria-hidden="true">★ ★ ★</div>
                 <h1 class="sign-title" data-en="SN Cold Store" data-ne="एस.एन. कोल्ड स्टोर">SN Cold Store</h1>
-                <div class="sign-ward-pill" data-en="Bokse Chowk • Next to Veterinary Office" data-ne="त्रियुगा न.पा. १०, बोक्से (भेटेरिनरी नजिक)">Bokse Chowk • Next to Veterinary Office</div>
-                <div class="sign-hours-line1" data-en="Open 7 Days a Week" data-ne="हप्ताको ७ दिन खुल्ला">Open 7 Days a Week</div>
+                <div class="sign-ward-pill" data-en="Bokse Chowk • Next to Veterinary Office, Gaighat" data-ne="बोक्से चोक • भेटेरिनरी कार्यालय नजिक, गाईघाट">Bokse Chowk • Next to Veterinary Office, Gaighat</div>
+                <div class="sign-hours-line1" data-en="Retail &amp; Wholesale Counter • Open 7 Days" data-ne="खुद्रा तथा थोक काउन्टर • हप्ताको ७ दिन खुल्ला">Retail &amp; Wholesale Counter • Open 7 Days</div>
                 <div class="sign-hours-line2">9 AM - 8 PM</div>
             </section>
 
-            <!-- INTEGRATED VALUE STRIP (LIVE DISTANCE / TIME & MAP BUTTON BELOW HERO SIGN) -->
             <section class="live-distance-strip" aria-label="Store Location and Distance">
                 <div class="live-distance-left">
-                    <span class="live-distance-title" data-en="📍 Bokse Chowk (Next to Veterinary Office)" data-ne="📍 बोक्से चोक (भेटेरिनरी कार्यालय नजिक)">📍 Bokse Chowk (Next to Veterinary Office)</span>
-                    <span id="liveDistanceText" class="live-distance-value" data-en="Locating GPS position..." data-ne="स्थान पत्ता लगाउँदै...">Locating GPS position...</span>
+                    <span class="live-distance-title" data-en="📍 Sagarmatha Highway • Bokse Chowk, Gaighat" data-ne="📍 सगरमाथा राजमार्ग • बोक्से चोक, गाईघाट">📍 Sagarmatha Highway • Bokse Chowk, Gaighat</span>
+                    <span id="liveDistanceText" class="live-distance-value" data-nosnippet data-en="Sagarmatha Highway (Gaighat–Diktel Highway) • 9 AM – 8 PM" data-ne="सगरमाथा राजमार्ग (गाईघाट–दिक्तेल राजमार्ग) • बिहान ९ – बेलुका ८">Sagarmatha Highway (Gaighat–Diktel Highway) • 9 AM – 8 PM</span>
                 </div>
-                <a id="liveDirectionsBtn" href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="live-distance-map-link" data-en="🗺️ Get Directions" data-ne="🗺️ बाटो हेर्नुहोस्">
-                    🗺️ Get Directions
+                <a id="liveDirectionsBtn" data-nosnippet href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="live-distance-map-link" data-en="🗺️ Directions" data-ne="🗺️ बाटो">
+                    🗺️ Directions
                 </a>
             </section>
 
-            <!-- Bulk & Event Notice Banner -->
-            <div class="event-banner">
-                🎉 <strong data-en="Planning a party?" data-ne="पार्टी वा कार्यक्रम छ?">Planning a party?</strong> <span data-en="We have cold drinks & water ready in bulk." data-ne="चिसो पेयपदार्थ र पानी थोकमा पाइन्छ।">We have cold drinks & water ready in bulk.</span><br>
-                <a href="tel:9779849175714" data-en="📞 Call us to order in advance at Bokse Chowk" data-ne="📞 बोक्से चोकमा अर्डर गर्न फोन गर्नुहोस्">📞 Call us to order in advance at Bokse Chowk</a>
+            <div class="compliance-strip" data-en="<strong>Licensed Counter Information:</strong> Check live product availability below for cold drinks, bottled water, snacks, beer, whiskey, vodka, and wine in Gaighat. Valid <strong>18+ ID required</strong> for in-person alcohol counter pickup." data-ne="<strong>इजाजतप्राप्त काउन्टर जानकारी:</strong> गाईघाटमा चिसो पेय, पानी, भुजिया, बियर, ह्विस्की, भोडका र वाइनको उपलब्धता तल हेर्नुहोस्। मदिरा खरिदका लागि <strong>१८ वर्ष पूरा भएको परिचयपत्र अनिवार्य</strong> छ।">
+                <strong>Licensed Counter Information:</strong> Check live product availability below for cold drinks, bottled water, snacks, beer, whiskey, vodka, and wine in Gaighat. Valid <strong>18+ ID required</strong> for in-person alcohol counter pickup.
             </div>
 
-            <div class="sub-text" data-en="Tap any item below to check prices and stock." data-ne="मूल्य र सामान हेर्न तलको कुनै पनि ट्याप गर्नुहोस्।">Tap any item below to check prices and stock.</div>
+            <div class="quick-cta-row" data-nosnippet>
+                <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call Counter" data-ne="📞 फोन गर्नुहोस्">📞 Call Counter</a>
+                <a href="https://wa.me/9779849175714?text=Hi%20SN%20Cold%20Store!%20Checking%20counter%20availability%20at%20Bokse%20Chowk." target="_blank" rel="noopener" class="btn btn-whatsapp-sm" data-en="💬 WhatsApp Inquiry" data-ne="💬 हवाट्सएप सोधपुछ">💬 WhatsApp Inquiry</a>
+            </div>
 
-            <!-- Action Buttons -->
-            <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates & Orders" data-ne="📞 फोन गरी रेट बुझ्नुहोस्">
-                📞 Call for Box Rates & Orders
-            </a>
+            <div class="sub-text" data-en="Tap any category below to view current counter availability." data-ne="हाल काउन्टरमा उपलब्ध सामानहरू हेर्न तलको श्रेणी छान्नुहोस्।">Tap any category below to view current counter availability.</div>
 
-            <!-- --- INTEGRATED PARTY CALCULATOR SECTION --- -->
-            <section class="calculator-box" aria-labelledby="partyCalcHeading">
-                <div class="calc-header">
-                    <span class="calc-badge" data-en="⚡ Quick Party Calculator" data-ne="⚡ पार्टी क्याल्कुलेटर">⚡ Quick Party Calculator</span>
-                    <h2 id="partyCalcHeading" class="calc-title" data-en="SN COLD STORE PARTY CALCULATOR" data-ne="एस.एन. पार्टी क्याल्कुलेटर">SN COLD STORE PARTY CALCULATOR</h2>
-                    <p class="calc-desc" data-en="Enter your details to calculate exact drink & alcohol volume." data-ne="कार्यक्रमको लागि आवश्यक पेयपदार्थ र मदिराको ठ्याक्कै परिमाण निकाल्नुहोस्।">
-                        Enter your details to calculate exact drink & alcohol volume.
-                    </p>
-                </div>
-
-                <!-- Input 1: Name / Location -->
-                <div class="calc-form-group">
-                    <label for="customerName" class="calc-label" data-en="Your Name / Location (e.g., Hari from Bokse):" data-ne="तपाईंको नाम / स्थान (जस्तै: हरि, बोक्से):">Your Name / Location (e.g., Hari from Bokse):</label>
-                    <input type="text" id="customerName" class="calc-input" placeholder="Hari (Bokse Chowk)" data-en="Hari (Bokse Chowk)" data-ne="हरि (बोक्से चोक)" required />
-                </div>
-
-                <!-- Input 2: Headcount -->
-                <div class="calc-form-group">
-                    <label for="headcount" class="calc-label" data-en="Headcount (People coming):" data-ne="पाहुनाहरूको संख्या (कति जना आउँदै छन्?):">Headcount (People coming):</label>
-                    <input type="number" id="headcount" class="calc-input" placeholder="e.g., 25" min="1" max="1000" required />
-                </div>
-
-                <!-- Input 3: Crowd Vibe / Drinking Nature -->
-                <div class="calc-form-group">
-                    <label for="crowdVibe" class="calc-label" data-en="Nature of Crowd / Party Vibe:" data-ne="भीडको प्रकृति / पार्टीको माहोल:">Nature of Crowd / Party Vibe:</label>
-                    <select id="crowdVibe" class="calc-select">
-                        <option value="light" data-en="Light / Family & Soft Drinks (Mostly water, juices & soda)" data-ne="हल्का / पारिवारिक जमघट (प्रशस्त पानी, जुस र सोडा)">Light / Family & Soft Drinks (Mostly water, juices & soda)</option>
-                        <option value="standard" data-en="Standard Get-Together (Balanced beer, whiskey & mixers)" data-ne="सामान्य जमघट (बियर, ह्विस्की र मिक्सरहरूको संतुलित मात्रा)">Standard Get-Together (Balanced beer, whiskey & mixers)</option>
-                        <option value="heavy" data-en="Heavy Celebration / Hard Drinkers (High spirits, beer & ice volume)" data-ne="कडा पार्टी / रमाइलो जमघट (भरपुर स्पिरिट, बियर र बरफ)">Heavy Celebration / Hard Drinkers (High spirits, beer & ice volume)</option>
-                    </select>
-                </div>
-
-                <!-- Input 4: Mobile Number -->
-                <div class="calc-form-group" style="margin-bottom: 15px;">
-                    <label for="customerPhone" class="calc-label" data-en="Your Mobile Number (Required to unlock estimate):" data-ne="तपाईंको मोबाइल नम्बर (अनुमानित सूची हेर्न):">Your Mobile Number (Required to unlock estimate):</label>
-                    <input type="tel" id="customerPhone" class="calc-input" placeholder="e.g., 98XXXXXXXX" required />
-                </div>
-
-                <p style="margin: 10px 0 5px 0; font-size: 0.85rem; color: #f5ebe0;" data-en="Choose dispatch channel to unlock your quote:" data-ne="अर्डर पठाउन माध्यम छान्नुहोस्:">Choose dispatch channel to unlock your quote:</p>
-
-                <!-- Action Dispatch Buttons -->
-                <div class="calc-actions">
-                    <button type="button" onclick="processOrder('whatsapp')" class="btn-whatsapp">
-                        <span aria-hidden="true">📱</span> <span data-en="Send via WhatsApp" data-ne="हवाट्सएप (WhatsApp)">Send via WhatsApp</span>
-                    </button>
-                    <button type="button" onclick="processOrder('sms')" class="btn-sms">
-                        <span aria-hidden="true">💬</span> <span data-en="Send via SMS Text" data-ne="एसएमएस (SMS Text)">Send via SMS Text</span>
-                    </button>
-                </div>
-
-                <!-- LOCKED RESULTS PANEL (Hidden by default) -->
-                <div id="resultsPanel" class="calc-output-box" aria-live="polite">
-                    <h3 class="calc-output-title" data-en="Estimated Package Requirements:" data-ne="अनुमानित आवश्यक सामानहरू:">Estimated Package Requirements:</h3>
-                    <p id="outputDetails" class="calc-output-text"></p>
-                </div>
-            </section>
-
-            <!-- Categories Header -->
+            <!-- FULL INVENTORY MOVED ABOVE CALCULATOR FOR FASTER SEARCH LANDING -->
             <div class="categories-header" id="inventorySection">
-                <span data-en="Full Inventory" data-ne="सबै सामान सूची">Full Inventory</span>
-                <span style="font-size: 11px;" data-en="In Stock" data-ne="स्टकमा छ">In Stock</span>
+                <span data-en="Full Counter Inventory" data-ne="काउन्टर सामान सूची">Full Counter Inventory</span>
+                <span style="font-size: 11px;" data-en="Live Stock Status" data-ne="हालको अवस्था">Live Stock Status</span>
             </div>
 
-            <!-- 1. Chilled Beers -->
-            <div class="category-card" id="card-beer">
-                <button type="button" class="category-toggle-btn" aria-expanded="false" aria-controls="dropdown-beer" onclick="toggleCard('card-beer', this)">
+            <!-- 1. Beer -->
+            <div class="category-card active" id="card-beer">
+                <button type="button" class="category-toggle-btn" aria-expanded="true" aria-controls="dropdown-beer" onclick="toggleCard('card-beer', this)">
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🍺</div>
                         <div class="category-info">
-                            <h3 data-en="Cold Beer" data-ne="चिसो बियर">Cold Beer</h3>
-                            <p data-en="Gorkha, Carlsberg, Tuborg & more" data-ne="गोर्खा, कार्लबर्ग, टुबोर्ग आदि">Gorkha, Carlsberg, Tuborg & more</p>
+                            <h3 data-en="Beer (500ml, 330ml, 650ml)" data-ne="बियर (५०० मि.लि., ३३० मि.लि., ६५० मि.लि.)">Beer (500ml, 330ml, 650ml)</h3>
+                            <p data-en="Gorkha, Carlsberg, Tuborg, Bison, Thamel" data-ne="गोर्खा, कार्लबर्ग, टुबोर्ग, बाइसन, ठमेल">Gorkha, Carlsberg, Tuborg, Bison, Thamel</p>
                         </div>
                     </div>
-                    <span class="stock-badge" data-en="Ice Cold" data-ne="दमदार चिसो">Ice Cold</span>
+                    <span class="stock-badge" data-en="In Stock" data-ne="उपलब्ध">In Stock</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-beer">
-                    <div class="brand-item"><span>Gorkha Premium Strong (500ml, 330ml, 650ml)</span><span class="brand-sub-badge" data-en="Ice Cold" data-ne="चिसो">Ice Cold</span></div>
-                    <div class="brand-item"><span>Tuborg Premium Gold (330ml, 500ml, 650ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Carlsberg Danish Pilsner (650ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Gorkha Pilsner (330ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Bison Super Strong Beer (650ml, 330ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Thamel Dry Hopped Lager (330ml, 650ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Gorkha Unfiltered (330ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>Gorkha Premium Strong (500ml, 330ml, 650ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Tuborg Premium Gold (330ml, 500ml, 650ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Carlsberg Danish Pilsner (650ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Gorkha Pilsner (330ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Bison Super Strong Beer (650ml, 330ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Thamel Dry Hopped Lager (330ml, 650ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Gorkha Unfiltered (330ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Counter Availability" data-ne="📞 काउन्टर उपलब्धता बुझ्न फोन गर्नुहोस्">📞 Call for Counter Availability</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
@@ -1147,22 +862,22 @@
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🥃</div>
                         <div class="category-info">
-                            <h3 data-en="Whiskey & Spirits" data-ne="ह्विस्की र स्पिरिट्स">Whiskey & Spirits</h3>
-                            <p data-en="Old Durbar, Signature, Golden Oak" data-ne="ओल्ड दरबार, सिग्नेचर, गोल्डेन ओक">Old Durbar, Signature, Golden Oak</p>
+                            <h3 data-en="Whiskey &amp; Spirits" data-ne="ह्विस्की र स्पिरिट्स">Whiskey &amp; Spirits</h3>
+                            <p data-en="Old Durbar, Signature, Golden Oak, Gurkhas &amp; Guns" data-ne="ओल्ड दरबार, सिग्नेचर, गोल्डेन ओक">Old Durbar, Signature, Golden Oak, Gurkhas &amp; Guns</p>
                         </div>
                     </div>
-                    <span class="stock-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span>
+                    <span class="stock-badge" data-en="In Stock" data-ne="उपलब्ध">In Stock</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-whiskey">
-                    <div class="brand-item"><span>Old Durbar (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Gurkhas and Guns (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Signature Premium Grain Whiskey (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Golden Oak Premium Blended Malt (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Shlok (180ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Challenger (180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>My Dear (180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>Old Durbar (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Gurkhas and Guns (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Signature Premium Grain Whiskey (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Golden Oak Premium Blended Malt (180ml, 350ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Shlok (180ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Challenger (180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>My Dear (180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Counter Availability" data-ne="📞 काउन्टर उपलब्धता बुझ्न फोन गर्नुहोस्">📞 Call for Counter Availability</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
@@ -1174,23 +889,23 @@
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🍸</div>
                         <div class="category-info">
-                            <h3 data-en="Vodka, Rum & Wine" data-ne="भोडका, रम र वाइन">Vodka, Rum & Wine</h3>
-                            <p data-en="Khukuri Rum, 8848, Silver Oak" data-ne="खुकुरी रम, ८८४८, सिल्भर ओक">Khukuri Rum, 8848, Silver Oak</p>
+                            <h3 data-en="Vodka, Rum &amp; Wine" data-ne="भोडका, रम र वाइन">Vodka, Rum &amp; Wine</h3>
+                            <p data-en="Khukuri Rum, 8848, Highlander, Yeti, Silver Oak, Wine" data-ne="खुकुरी रम, ८८४८, हाइल्याण्डर, यती, वाइन">Khukuri Rum, 8848, Highlander, Yeti, Silver Oak, Wine</p>
                         </div>
                     </div>
-                    <span class="stock-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span>
+                    <span class="stock-badge" data-en="In Stock" data-ne="उपलब्ध">In Stock</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-vodka">
-                    <div class="brand-item"><span>Khukuri 3X Rum (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>8848 Vodka (180ml, 375ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Yeti Vodka (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Highlander Vodka (180ml, 375ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Silver Oak Vodka (180ml, 750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>8 Peaks Vodka (180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Manang Valley Premium Sweet Wine (750ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Big Master Perfect Fruit Red Wine (750ml, 375ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>Khukuri 3X Rum (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>8848 Vodka (180ml, 375ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Yeti Vodka (750ml, 180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Highlander Vodka (180ml, 375ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Silver Oak Vodka (180ml, 750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>8 Peaks Vodka (180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Manang Valley Sweet Wine (750ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Big Master Fruit Red Wine (750ml, 375ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Counter Availability" data-ne="📞 काउन्टर उपलब्धता बुझ्न फोन गर्नुहोस्">📞 Call for Counter Availability</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
@@ -1202,24 +917,24 @@
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🥤</div>
                         <div class="category-info">
-                            <h3 data-en="Cold Drinks & Energy" data-ne="चिसो पेय र ऊर्जा पेय">Cold Drinks & Energy</h3>
-                            <p data-en="Coke, Sprite, Red Bull, Sting" data-ne="कोकाकोला, स्प्राइट, रेड बुल, स्टिंग">Coke, Sprite, Red Bull, Sting</p>
+                            <h3 data-en="Cold Drinks &amp; Energy" data-ne="चिसो पेय र ऊर्जा पेय">Cold Drinks &amp; Energy</h3>
+                            <p data-en="Coke, Sprite, Fanta, Mountain Dew, Red Bull, Sting, Xtreme" data-ne="कोकाकोला, स्प्राइट, फ्यान्टा, रेड बुल, स्टिंग">Coke, Sprite, Fanta, Mountain Dew, Red Bull, Sting, Xtreme</p>
                         </div>
                     </div>
-                    <span class="stock-badge" data-en="Cold" data-ne="चिसो">Cold</span>
+                    <span class="stock-badge" data-en="Chilled" data-ne="चिसो">Chilled</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-softdrinks">
-                    <div class="brand-item"><span>Coca Cola (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Sprite (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Fanta (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Mountain Dew (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Macho Dew (2.25L, 1.5L, 600ml, 250ml)</span><span class="brand-sub-badge" data-en="Cold" data-ne="चिसो">Cold</span></div>
-                    <div class="brand-item"><span>Red Bull (250ml, 330ml)</span><span class="brand-sub-badge" data-en="Ice Cold" data-ne="दमदार चिसो">Ice Cold</span></div>
-                    <div class="brand-item"><span>Sting Energy (330ml)</span><span class="brand-sub-badge" data-en="Ice Cold" data-ne="दमदार चिसो">Ice Cold</span></div>
-                    <div class="brand-item"><span>Xtreme Energy (330ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Max Tiger Energy (330ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>Coca Cola (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Sprite (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Fanta (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Mountain Dew (2.25L, 1.5L, 1L, 500ml, 250ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Macho Dew (2.25L, 1.5L, 600ml, 250ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Red Bull (250ml, 330ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Sting Energy (330ml)</span><span class="brand-sub-badge" data-en="Chilled" data-ne="चिसो">Chilled</span></div>
+                    <div class="brand-item"><span>Xtreme Energy (330ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Max Tiger Energy (330ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Case Rates" data-ne="📞 क्यारेट रेटको लागि फोन गर्नुहोस्">📞 Call for Case Rates</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
@@ -1231,22 +946,22 @@
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🧃</div>
                         <div class="category-info">
-                            <h3 data-en="Water & Juices" data-ne="पानी र जुस">Water & Juices</h3>
-                            <p data-en="Badam milk, Frooti, Water bottles" data-ne="बाम दुध, फ्रुटी, पानी बोतल">Badam milk, Frooti, Water bottles</p>
+                            <h3 data-en="Water &amp; Juices" data-ne="पानी र जुस">Water &amp; Juices</h3>
+                            <p data-en="Bottled Water (1L), Badam Milk, Frooti, Nimbu Pani" data-ne="बोतल पानी (१ लिटर), बदाम दुध, फ्रुटी">Bottled Water (1L), Badam Milk, Frooti, Nimbu Pani</p>
                         </div>
                     </div>
                     <span class="stock-badge" data-en="Fresh" data-ne="ताजा">Fresh</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-beverages">
-                    <div class="brand-item"><span>ATM Badam Drink (180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Jusica Badam Drink (180ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Goodlife Mango Frooti (100ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Lemonza Nimbu Pani (250ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Jusica Litchi Drink (150ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Perna Litchi Drink (100ml)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Wevera Purified Bottled Water (1L)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>ATM Badam Drink (180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Jusica Badam Drink (180ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Goodlife Mango Frooti (100ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Lemonza Nimbu Pani (250ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Jusica Litchi Drink (150ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Perna Litchi Drink (100ml)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Wevera Purified Bottled Water (1L)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Case Rates" data-ne="📞 क्यारेट रेटको लागि फोन गर्नुहोस्">📞 Call for Case Rates</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
@@ -1258,90 +973,106 @@
                     <div class="category-left">
                         <div class="category-icon" aria-hidden="true">🃏</div>
                         <div class="category-info">
-                            <h3 data-en="Bhujiyas & Playing Cards" data-ne="भुजिया र तास">Bhujiyas & Playing Cards</h3>
-                            <p data-en="Bhujiyas, Playing Cards, Peanuts & Dalmoth" data-ne="भुजिया, तास, मटर र दालमोट">Bhujiyas, Playing Cards, Peanuts & Dalmoth</p>
+                            <h3 data-en="Dalmoth, Bhujiyas &amp; Playing Cards" data-ne="दालमोट, भुजिया र तास">Dalmoth, Bhujiyas &amp; Playing Cards</h3>
+                            <p data-en="Siddhivinayak Dalmoth, Bhujiya, Peanuts &amp; Playing Cards" data-ne="सिद्धिविनायक दालमोट, भुजिया, बदाम र तास">Siddhivinayak Dalmoth, Bhujiya, Peanuts &amp; Playing Cards</p>
                         </div>
                     </div>
                     <span class="stock-badge" data-en="Fresh" data-ne="ताजा">Fresh</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-snacks">
-                    <div class="brand-item"><span>Playing Cards (Standard Deck)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Siddhivinayak Salted Peanuts</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Siddhivinayak Mix Dalmoth (Small/Medium)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Siddhivinayak Punjabi Tadka Namkeen (Small/Medium)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Siddhivinayak Moong Dalmoth (Small/Medium)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Siddhivinayak Plain Bhujiya (Small/Medium)</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Amrit Plus Gutkha</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Vola Gutkha</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
+                    <div class="brand-item"><span>Playing Cards (Standard Deck)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Siddhivinayak Salted Peanuts</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Siddhivinayak Mix Dalmoth (Small/Medium)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Siddhivinayak Punjabi Tadka Namkeen (Small/Medium)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Siddhivinayak Moong Dalmoth (Small/Medium)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="brand-item"><span>Siddhivinayak Plain Bhujiya (Small/Medium)</span><span class="brand-sub-badge" data-en="Available" data-ne="उपलब्ध">Available</span></div>
+                    <div class="dropdown-actions" data-nosnippet>
+                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call Counter" data-ne="📞 काउन्टरमा फोन गर्नुहोस्">📞 Call Counter</a>
                         <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
                     </div>
                 </div>
             </div>
 
-            <!-- 7. Cigarettes -->
+            <!-- 7. Counter Essentials -->
             <div class="category-card" id="card-cigs">
                 <button type="button" class="category-toggle-btn" aria-expanded="false" aria-controls="dropdown-cigs" onclick="toggleCard('card-cigs', this)">
                     <div class="category-left">
-                        <div class="category-icon" aria-hidden="true">🚬</div>
+                        <div class="category-icon" aria-hidden="true">🏪</div>
                         <div class="category-info">
-                            <h3 data-en="Cigarettes" data-ne="चुरोट">Cigarettes</h3>
-                            <p data-en="Surya, Shikhar, Pilot & more" data-ne="सूर्य, शिखर, पाइलट आदि">Surya, Shikhar, Pilot & more</p>
+                            <h3 data-en="Counter Essentials (18+)" data-ne="काउन्टर सामान (१८+)">Counter Essentials (18+)</h3>
+                            <p data-en="In-person counter items only" data-ne="काउन्टरमा मात्र उपलब्ध">In-person counter items only</p>
                         </div>
                     </div>
-                    <span class="stock-badge" data-en="Counter" data-ne="काउन्टर">Counter</span>
+                    <span class="stock-badge" data-en="Counter Only" data-ne="काउन्टर">Counter Only</span>
                 </button>
                 <div class="dropdown-content" id="dropdown-cigs">
-                    <div class="brand-item"><span>Surya Luxury Kings</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Shikhar Ice</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Pilot Filter</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Khukuri Filter</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Shaan Filter</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="brand-item"><span>Bijuli Filter</span><span class="brand-sub-badge" data-en="Ready" data-ne="उपलब्ध">Ready</span></div>
-                    <div class="dropdown-actions">
-                        <a href="tel:9779849175714" class="btn btn-primary" data-en="📞 Call for Box Rates" data-ne="📞 बक्स रेटको लागि फोन गर्नुहोस्">📞 Call for Box Rates</a>
-                        <a href="https://maps.app.goo.gl/TK2ZdVA65D43NWGz5" target="_blank" rel="noopener" class="btn btn-secondary" data-en="📍 Open Map Location" data-ne="📍 गूगल नक्सा (Map) हेर्नुहोस्">📍 Open Map Location</a>
-                    </div>
+                    <div class="brand-item"><span>In-person 18+ counter items available at Bokse Chowk</span><span class="brand-sub-badge" data-en="Counter" data-ne="काउन्टर">Counter</span></div>
                 </div>
             </div>
 
-            <!-- COLLAPSIBLE PLACES WE SERVE DRAWER (CLEAN BY DEFAULT, OPENS ON TAP, INDEXABLE BY SEARCH ENGINES) -->
+            <!-- EVENT & GATHERING QUANTITY ESTIMATOR (INSTANT PREVIEW, OPTIONAL INQUIRY) -->
+            <section class="calculator-box" aria-labelledby="partyCalcHeading">
+                <div class="calc-header">
+                    <span class="calc-badge" data-en="📋 Event Quantity Estimator" data-ne="📋 कार्यक्रम परिमाण गणक">📋 Event Quantity Estimator</span>
+                    <h2 id="partyCalcHeading" class="calc-title" data-en="GATHERING BEVERAGE ESTIMATOR" data-ne="कार्यक्रम पेयपदार्थ गणक">GATHERING BEVERAGE ESTIMATOR</h2>
+                    <p class="calc-desc" data-en="Estimate water, soft drinks, ice, and beverage quantities for your gathering." data-ne="कार्यक्रमको लागि आवश्यक पानी, चिसो पेय र बरफको अनुमानित मात्रा निकाल्नुहोस्।">
+                        Estimate water, soft drinks, ice, and beverage quantities for your gathering.
+                    </p>
+                </div>
+
+                <div class="calc-form-group">
+                    <label for="customerName" class="calc-label" data-en="Your Name / Tol (e.g., Hari from Bokse):" data-ne="तपाईंको नाम / टोल (जस्तै: हरि, बोक्से):">Your Name / Tol (e.g., Hari from Bokse):</label>
+                    <input type="text" id="customerName" class="calc-input" placeholder="Hari (Bokse Chowk)" data-en="Hari (Bokse Chowk)" data-ne="हरि (बोक्से चोक)" />
+                </div>
+
+                <div class="calc-form-group">
+                    <label for="headcount" class="calc-label" data-en="Guest Count:" data-ne="पाहुना संख्या:">Guest Count:</label>
+                    <input type="number" id="headcount" class="calc-input" placeholder="e.g., 25" min="1" max="1000" oninput="previewEstimate()" />
+                </div>
+
+                <div class="calc-form-group">
+                    <label for="crowdVibe" class="calc-label" data-en="Gathering Type:" data-ne="कार्यक्रमको प्रकार:">Gathering Type:</label>
+                    <select id="crowdVibe" class="calc-select" onchange="previewEstimate()">
+                        <option value="light" data-en="Family / Non-Alcoholic (Water, Juices &amp; Soft Drinks)" data-ne="पारिवारिक / मदिरा रहित (पानी, जुस र सोडा)">Family / Non-Alcoholic (Water, Juices &amp; Soft Drinks)</option>
+                        <option value="standard" data-en="Standard Gathering (Water, Soft Drinks, Beer &amp; Spirits)" data-ne="सामान्य जमघट (पानी, सोडा, बियर र स्पिरिट)">Standard Gathering (Water, Soft Drinks, Beer &amp; Spirits)</option>
+                        <option value="heavy" data-en="Large Celebration (Full Beverage &amp; Ice Stock)" data-ne="ठूलो कार्यक्रम (भरपुर पेय र बरफ)">Large Celebration (Full Beverage &amp; Ice Stock)</option>
+                    </select>
+                </div>
+
+                <div id="resultsPanel" class="calc-output-box" aria-live="polite">
+                    <h3 class="calc-output-title" data-en="Estimated Quantity Breakdown:" data-ne="अनुमानित आवश्यक विवरण:">Estimated Quantity Breakdown:</h3>
+                    <p id="outputDetails" class="calc-output-text"></p>
+                </div>
+
+                <div class="calc-actions" data-nosnippet>
+                    <button type="button" onclick="processOrder('whatsapp')" class="btn-whatsapp">
+                        <span data-en="📱 Ask via WhatsApp" data-ne="📱 हवाट्सएपमा सोध्नुहोस्">📱 Ask via WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="processOrder('sms')" class="btn-sms">
+                        <span data-en="💬 Ask via SMS" data-ne="💬 एसएमएस पठाउनुहोस्">💬 Ask via SMS</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- COLLAPSIBLE PLACES WE SERVE DRAWER -->
             <details class="service-area-drawer" id="placesWeServeDrawer">
                 <summary class="service-area-summary">
-                    <div class="service-area-summary-left">
-                        <span class="service-area-summary-title" data-en="📍 Places We Serve Around Bokse & Gaighat" data-ne="📍 बोक्से र गाईघाट आसपासका सेवा क्षेत्रहरू">📍 Places We Serve Around Bokse & Gaighat</span>
-                        <span class="service-area-summary-sub" data-en="2–15 min motorbike ride • 20+ Gaighat & Triyuga tols" data-ne="२–१५ मिनेट मोटरसाइकल दूरी • २०+ गाईघाट र त्रियुगा टोलहरू">2–15 min motorbike ride • 20+ Gaighat & Triyuga tols</span>
+                    <div>
+                        <span class="service-area-summary-title" data-en="📍 Neighborhoods &amp; Tols Around Bokse &amp; Gaighat" data-ne="📍 बोक्से र गाईघाट आसपासका टोल तथा क्षेत्रहरू">📍 Neighborhoods &amp; Tols Around Bokse &amp; Gaighat</span>
+                        <span class="service-area-summary-sub" data-en="2–15 min drive along Sagarmatha Highway • 20+ Gaighat &amp; Triyuga tols" data-ne="सगरमाथा राजमार्गमा २–१५ मिनेट दूरी • २०+ गाईघाट र त्रियुगा टोलहरू">2–15 min drive along Sagarmatha Highway • 20+ Gaighat &amp; Triyuga tols</span>
                     </div>
-                    <span class="service-area-toggle-pill" data-en="View Areas" data-ne="क्षेत्र हेर्नुहोस्">View Areas</span>
+                    <span class="service-area-toggle-pill" data-en="View Tols" data-ne="टोल हेर्नुहोस्">View Tols</span>
                 </summary>
 
                 <div class="service-area-body">
-                    <p class="service-area-intro" data-en="Located right on the <strong>Sagarmatha Highway</strong> at Bokse Chowk (next to the Veterinary Office, Ward 10, Triyuga Municipality, Gaighat, Udayapur)—a fast motorbike run from every neighborhood and tol below." data-ne="<strong>सगरमाथा राजमार्ग</strong>को बोक्से चोक (भेटेरिनरी कार्यालय नजिक, वडा नं. १०, त्रियुगा नगरपालिका, गाईघाट, उदयपुर) मा अवस्थित—तलका सबै टोल र क्षेत्रहरूबाट केही मिनेटको मोटरसाइकल दूरीमा।">
-                        Located right on the <strong>Sagarmatha Highway</strong> at Bokse Chowk (next to the Veterinary Office, Ward 10, Triyuga Municipality, Gaighat, Udayapur)—a fast motorbike run from every neighborhood and tol below.
+                    <p class="service-area-intro" data-en="Located right on the <strong>Sagarmatha Highway</strong> at Bokse Chowk (next to the Veterinary Office, Ward 10, Triyuga Municipality, Gaighat, Udayapur)—convenient counter pickup with free highway parking for nearby neighborhoods." data-ne="<strong>सगरमाथा राजमार्ग</strong>को बोक्से चोक (भेटेरिनरी कार्यालय नजिक, वडा नं. १०, त्रियुगा नगरपालिका, गाईघाट, उदयपुर) मा अवस्थित—निःशुल्क राजमार्ग पार्किङसहित सजिलो काउन्टर पिकअप।">
+                        Located right on the <strong>Sagarmatha Highway</strong> at Bokse Chowk (next to the Veterinary Office, Ward 10, Triyuga Municipality, Gaighat, Udayapur)—convenient counter pickup with free highway parking for nearby neighborhoods.
                     </p>
 
-                    <!-- Key Value Props -->
-                    <div class="value-props-grid">
-                        <div class="value-prop-pill">
-                            <span class="value-prop-icon" aria-hidden="true">❄️</span>
-                            <span class="value-prop-text" data-en="10-Min Chilled Pickup" data-ne="१० मिनेटमा चिसो पिकअप">10-Min Chilled Pickup</span>
-                        </div>
-                        <div class="value-prop-pill">
-                            <span class="value-prop-icon" aria-hidden="true">🅿️</span>
-                            <span class="value-prop-text" data-en="Free Highway Parking" data-ne="निःशुल्क राजमार्ग पार्किङ">Free Highway Parking</span>
-                        </div>
-                        <div class="value-prop-pill">
-                            <span class="value-prop-icon" aria-hidden="true">📦</span>
-                            <span class="value-prop-text" data-en="Wholesale & Retail" data-ne="थोक तथा खुद्रा उपलब्ध">Wholesale & Retail</span>
-                        </div>
-                    </div>
-
-                    <!-- Zone 1 -->
                     <div class="zone-card zone-1">
                         <div class="zone-header-row">
-                            <span class="zone-name" data-en="Zone 1: Immediate Bokse & Highway" data-ne="जोन १: नजिकको बोक्से र राजमार्ग क्षेत्र">Zone 1: Immediate Bokse & Highway</span>
-                            <span class="zone-time-badge" data-en="🏍️ 2–7 Mins from Bokse" data-ne="🏍️ २–७ मिनेट दूरी">🏍️ 2–7 Mins from Bokse</span>
+                            <span class="zone-name" data-en="Zone 1: Immediate Bokse &amp; Highway" data-ne="जोन १: नजिकको बोक्से र राजमार्ग क्षेत्र">Zone 1: Immediate Bokse &amp; Highway</span>
+                            <span class="zone-time-badge">2–7 Mins</span>
                         </div>
                         <ul class="tol-chips">
                             <li class="tol-chip">Bokse (Sunrise Chowk &amp; Sagarmatha Highway)</li>
@@ -1352,11 +1083,10 @@
                         </ul>
                     </div>
 
-                    <!-- Zone 2 -->
                     <div class="zone-card zone-2">
                         <div class="zone-header-row">
                             <span class="zone-name" data-en="Zone 2: Central Gaighat &amp; Main Bazar" data-ne="जोन २: मुख्य गाईघाट र बजार क्षेत्र">Zone 2: Central Gaighat &amp; Main Bazar</span>
-                            <span class="zone-time-badge" data-en="🏍️ 5–12 Mins from Bokse" data-ne="🏍️ ५–१२ मिनेट दूरी">🏍️ 5–12 Mins from Bokse</span>
+                            <span class="zone-time-badge">5–12 Mins</span>
                         </div>
                         <ul class="tol-chips">
                             <li class="tol-chip">Main Chowk &amp; Pipalchowk (Pipal Bote)</li>
@@ -1370,11 +1100,10 @@
                         </ul>
                     </div>
 
-                    <!-- Zone 3 -->
                     <div class="zone-card zone-3">
                         <div class="zone-header-row">
                             <span class="zone-name" data-en="Zone 3: Extended Triyuga Areas" data-ne="जोन ३: विस्तारित त्रियुगा क्षेत्र">Zone 3: Extended Triyuga Areas</span>
-                            <span class="zone-time-badge" data-en="🏍️ 10–15 Mins from Bokse" data-ne="🏍️ १०–१५ मिनेट दूरी">🏍️ 10–15 Mins from Bokse</span>
+                            <span class="zone-time-badge">10–15 Mins</span>
                         </div>
                         <ul class="tol-chips">
                             <li class="tol-chip">Rajabas</li>
@@ -1386,18 +1115,13 @@
                             <li class="tol-chip">Jalajale</li>
                         </ul>
                     </div>
-
-                    <a href="https://wa.me/9779849175714?text=Hi%20SN%20Cold%20Store!%20I%20want%20to%20place%20a%2010-min%20chilled%20call-ahead%20counter%20pickup%20order." target="_blank" rel="noopener" class="service-area-cta" data-en="💬 WhatsApp for 10-Min Chilled Counter Pickup" data-ne="💬 १०-मिनेट चिसो काउन्टर पिकअपको लागि हवाट्सएप गर्नुहोस्">
-                        💬 WhatsApp for 10-Min Chilled Counter Pickup
-                    </a>
                 </div>
             </details>
         </main>
 
-        <!-- Footer SEO & Location Section -->
-        <footer class="footer-section" data-en="★ <strong>SN Cold Store</strong> • Bokse Chowk next to the Veterinary Office, Sagarmatha Highway (Gaighat–Diktel Highway), Bokse, Gaighat, Triyuga (56300) ★<br>Retail and wholesale cold store serving local regulars, travelers, and everyday gatherings across Bokse, Karamgachhi, Ratmate, Chappan, and Gaighat. Open 7 days a week (9 AM – 8 PM) for cold beer, drinks, spirits, and quarters, plus bhujiyas and playing cards—call or WhatsApp +977 984-9175714 for 10-minute chilled call-ahead counter pickup and free highway parking." data-ne="★ <strong>एस.एन. कोल्ड स्टोर</strong> • बोक्से चोक (भेटेरिनरी कार्यालय नजिक), सगरमाथा राजमार्ग (गाईघाट–दिक्तेल राजमार्ग), बोक्से, गाईघाट, त्रियुगा (५६३००) ★<br>बोक्से, करङ्गाछी, रातमाटे, छप्पन र गाईघाट क्षेत्रका नियमित ग्राहक, यात्रु तथा जमघटका लागि खुद्रा तथा थोक कोल्ड स्टोर। चिसो बियर, पेय, स्पिरिट, क्वाटर, भुजिया र तासका लागि हप्ताको ७ दिन (बिहान ९ – बेलुका ८) खुल्ला; १०-मिनेट अग्रिम काउन्टर पिकअप र निःशुल्क पार्किङका लागि +९७७ 984-9175714 मा कल वा हवाट्सएप गर्नुहोस्।">
-            ★ <strong>SN Cold Store</strong> • Bokse Chowk next to the Veterinary Office, Sagarmatha Highway (Gaighat–Diktel Highway), Bokse, Gaighat, Triyuga (56300) ★<br>
-            Retail and wholesale cold store serving local regulars, travelers, and everyday gatherings across Bokse, Karamgachhi, Ratmate, Chappan, and Gaighat. Open 7 days a week (9 AM – 8 PM) for cold beer, drinks, spirits, and quarters, plus bhujiyas and playing cards—call or WhatsApp +977 984-9175714 for 10-minute chilled call-ahead counter pickup and free highway parking.
+        <footer class="footer-section" data-en="<strong>SN Cold Store</strong> • Bokse Chowk (Next to Veterinary Office), Sagarmatha Highway (Gaighat–Diktel Highway), Bokse, Gaighat, Triyuga (56300)<br>Licensed retail and wholesale cold store open 7 days a week (9 AM – 8 PM) for cold drinks, bottled water, beer, spirits, wine, dalmoth, bhujiyas, and playing cards. Counter pickup only; valid 18+ government ID required for alcohol purchases. Contact: +977 984-9175714." data-ne="<strong>एस.एन. कोल्ड स्टोर</strong> • बोक्से चोक (भेटेरिनरी कार्यालय नजिक), सगरमाथा राजमार्ग (गाईघाट–दिक्तेल राजमार्ग), बोक्से, गाईघाट, त्रियुगा (५६३००)<br>चिसो पेय, पानी, बियर, स्पिरिट, वाइन, दालमोट, भुजिया र तासका लागि हप्ताको ७ दिन (बिहान ९ – बेलुका ८) खुल्ला। काउन्टर पिकअप मात्र; मदिरा खरिदका लागि १८+ उमेर खुलेको परिचयपत्र अनिवार्य छ। सम्पर्क: +९७७ 984-9175714।">
+            <strong>SN Cold Store</strong> • Bokse Chowk (Next to Veterinary Office), Sagarmatha Highway (Gaighat–Diktel Highway), Bokse, Gaighat, Triyuga (56300)<br>
+            Licensed retail and wholesale cold store open 7 days a week (9 AM – 8 PM) for cold drinks, bottled water, beer, spirits, wine, dalmoth, bhujiyas, and playing cards. Counter pickup only; valid 18+ government ID required for alcohol purchases. Contact: +977 984-9175714.
         </footer>
     </div>
 
@@ -1428,11 +1152,11 @@
             const R = 6371;
             const dLat = (lat2 - lat1) * Math.PI / 180;
             const dLon = (lon2 - lon1) * Math.PI / 180;
-            const a = 
-                Math.sin(dLat/2) * Math.sin(dLat/2) +
-                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * 
-                Math.sin(dLon/2) * Math.sin(dLon/2);
-            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
             return R * c;
         }
 
@@ -1449,20 +1173,14 @@
                             lastCalculatedKm = distKm;
                             lastCalculatedMins = Math.max(1, mins);
                             updateProximityDisplay();
-                        } else {
-                            setProximityFallback();
                         }
 
                         const dirBtn = document.getElementById('liveDirectionsBtn');
                         dirBtn.href = `https://www.google.com/maps/dir/?api=1&origin=${userLat},${userLng}&destination=${STORE_LAT},${STORE_LNG}&travelmode=driving`;
                     },
-                    () => {
-                        setProximityFallback();
-                    },
+                    () => {},
                     { timeout: 10000, maximumAge: 60000 }
                 );
-            } else {
-                setProximityFallback();
             }
         });
 
@@ -1471,113 +1189,111 @@
             const currentLang = document.getElementById('langSelector').value;
 
             if (lastCalculatedKm !== null && lastCalculatedMins !== null) {
-                if (currentLang === 'ne') {
-                    textVal.textContent = `${lastCalculatedKm.toFixed(1)} किमी टाढा • ~${lastCalculatedMins} मिनेट राइड`;
-                } else {
-                    textVal.textContent = `${lastCalculatedKm.toFixed(1)} km away • ~${lastCalculatedMins} min ride`;
-                }
-                textVal.setAttribute('data-en', `${lastCalculatedKm.toFixed(1)} km away • ~${lastCalculatedMins} min ride`);
-                textVal.setAttribute('data-ne', `${lastCalculatedKm.toFixed(1)} किमी टाढा • ~${lastCalculatedMins} मिनेट राइड`);
+                const enStr = `${lastCalculatedKm.toFixed(1)} km away • ~${lastCalculatedMins} min ride`;
+                const neStr = `${lastCalculatedKm.toFixed(1)} किमी टाढा • ~${lastCalculatedMins} मिनेट राइड`;
+                textVal.textContent = currentLang === 'ne' ? neStr : enStr;
+                textVal.setAttribute('data-en', enStr);
+                textVal.setAttribute('data-ne', neStr);
             }
         }
 
-        function setProximityFallback() {
-            lastCalculatedKm = null;
-            lastCalculatedMins = null;
-            const textVal = document.getElementById('liveDistanceText');
+        function computeEstimate(headcount, crowdVibe) {
+            if (crowdVibe === 'light') {
+                return {
+                    waterLiters: headcount * 1.5,
+                    softDrinkCases: Math.ceil(headcount / 12),
+                    beerBottles: 0,
+                    whiskeyQuarters: 0,
+                    icePacks: Math.ceil(headcount / 15)
+                };
+            }
+            if (crowdVibe === 'standard') {
+                return {
+                    waterLiters: headcount * 2.0,
+                    softDrinkCases: Math.ceil(headcount / 8),
+                    beerBottles: Math.ceil(headcount / 2.5),
+                    whiskeyQuarters: Math.ceil(headcount / 4),
+                    icePacks: Math.ceil(headcount / 10)
+                };
+            }
+            return {
+                waterLiters: headcount * 2.5,
+                softDrinkCases: Math.ceil(headcount / 6),
+                beerBottles: Math.ceil(headcount / 1.5),
+                whiskeyQuarters: Math.ceil(headcount / 2),
+                icePacks: Math.ceil(headcount / 6)
+            };
+        }
+
+        function previewEstimate() {
+            const headcount = parseInt(document.getElementById('headcount').value.trim(), 10);
+            const crowdVibe = document.getElementById('crowdVibe').value;
             const currentLang = document.getElementById('langSelector').value;
-            const enText = "Sagarmatha Highway (Gaighat–Diktel Highway) • 9 AM – 8 PM";
-            const neText = "सगरमाथा राजमार्ग (गाईघाट–दिक्तेल राजमार्ग) • बिहान ९ – बेलुका ८";
-            textVal.textContent = currentLang === 'ne' ? neText : enText;
-            textVal.setAttribute('data-en', enText);
-            textVal.setAttribute('data-ne', neText);
+            const panel = document.getElementById('resultsPanel');
+
+            if (isNaN(headcount) || headcount <= 0) {
+                panel.style.display = 'none';
+                return null;
+            }
+
+            const est = computeEstimate(headcount, crowdVibe);
+            const alcoholLineEn = est.beerBottles > 0
+                ? `• Beer: ~${est.beerBottles} Bottles<br>• Spirits (180ml Quarters): ~${est.whiskeyQuarters} Units<br>`
+                : '';
+            const alcoholLineNe = est.beerBottles > 0
+                ? `• बियर: ~${est.beerBottles} बोतल<br>• स्पिरिट्स (क्वाटर): ~${est.whiskeyQuarters} वटा<br>`
+                : '';
+
+            if (currentLang === 'ne') {
+                document.getElementById('outputDetails').innerHTML =
+                    `<strong>${headcount} जना पाहुनाका लागि अनुमानित विवरण:</strong><br>` +
+                    `• पिउने पानी: <strong>${est.waterLiters} लिटर</strong><br>` +
+                    `• चिसो पेय / सोडा: <strong>~${est.softDrinkCases} क्यारेट</strong><br>` +
+                    alcoholLineNe +
+                    `• बरफ (Ice): <strong>~${est.icePacks} प्याकेट</strong>`;
+            } else {
+                document.getElementById('outputDetails').innerHTML =
+                    `<strong>Estimated Quantities for ${headcount} Guests:</strong><br>` +
+                    `• Drinking Water: <strong>${est.waterLiters}L</strong><br>` +
+                    `• Soft Drinks / Mixers: <strong>~${est.softDrinkCases} Case(s)</strong><br>` +
+                    alcoholLineEn +
+                    `• Ice Packets: <strong>~${est.icePacks} Pack(s)</strong>`;
+            }
+
+            panel.style.display = 'block';
+            return { headcount, crowdVibe, ...est };
         }
 
         function processOrder(channel) {
             const customerName = document.getElementById('customerName').value.trim() || "Customer";
-            const headcount = parseInt(document.getElementById('headcount').value.trim(), 10);
-            const crowdVibe = document.getElementById('crowdVibe').value;
-            const customerPhone = document.getElementById('customerPhone').value.trim();
+            const est = previewEstimate();
             const currentLang = document.getElementById('langSelector').value;
 
-            if (isNaN(headcount) || headcount <= 0 || !customerPhone) {
-                alert(currentLang === 'ne' ? "कृपया सही पाहुनाको संख्या र मोबाइल नम्बर भर्नुहोस्।" : "Please enter a valid headcount and mobile number.");
+            if (!est) {
+                alert(currentLang === 'ne' ? "कृपया पाहुनाको संख्या राख्नुहोस्।" : "Please enter the guest count first.");
+                document.getElementById('headcount').focus();
                 return;
             }
 
-            const isDummy = /^(\d)\1+$/.test(customerPhone);
-            const isValidLength = customerPhone.length >= 10;
+            const alcoholMsg = est.beerBottles > 0
+                ? `- Beer: ~${est.beerBottles} Bottles\n- Spirits/Quarters: ~${est.whiskeyQuarters} Units (18+ ID ready)\n`
+                : '';
 
-            if (isDummy || !isValidLength || customerPhone === "1234567890") {
-                alert(currentLang === 'ne' ? "अमान्य नम्बर। अनुमानित विवरण हेर्नको लागि सही १०-अंकको मोबाइल नम्बर राख्नुहोस्।" : "Nice try. Enter a functional 10-digit mobile number to view your estimate.");
-                document.getElementById('customerPhone').focus();
-                return;
-            }
-
-            let waterLiters, softDrinkCases, beerBottles, whiskeyQuarters, icePacks;
-
-            if (crowdVibe === 'light') {
-                waterLiters = headcount * 1.5;
-                softDrinkCases = Math.ceil(headcount / 12);
-                beerBottles = Math.ceil(headcount / 6);       
-                whiskeyQuarters = Math.ceil(headcount / 12);   
-                icePacks = Math.ceil(headcount / 15);
-            } else if (crowdVibe === 'standard') {
-                waterLiters = headcount * 2.0;
-                softDrinkCases = Math.ceil(headcount / 8);     
-                beerBottles = Math.ceil(headcount / 2.5);      
-                whiskeyQuarters = Math.ceil(headcount / 4);    
-                icePacks = Math.ceil(headcount / 10);
-            } else {
-                waterLiters = headcount * 2.5;
-                softDrinkCases = Math.ceil(headcount / 6);     
-                beerBottles = Math.ceil(headcount / 1.5);      
-                whiskeyQuarters = Math.ceil(headcount / 2);    
-                icePacks = Math.ceil(headcount / 6);
-            }
-
-            const staffMessage = `Hey! This is ${customerName} I am just inquiring about the bundle pricings for my event. Here's what we locked in:\n` +
-                                 `- Drinking Water: ${waterLiters}L\n` +
-                                 `- Soft Drinks / Mixers: ~${softDrinkCases} Cases\n` +
-                                 `- Chilled Beer: ~${beerBottles} Bottles\n` +
-                                 `- Spirits / Quarters: ~${whiskeyQuarters} Quarters (Old Durbar/Khukuri/8848)\n` +
-                                 `- Ice Packets: ~${icePacks} Packs\n` +
-                                 `- Headcount: ~${headcount} People\n` +
-                                 `Call/Text me with the estimated total of this party bundle🍻\n\n` +
-                                 `📱 Contact: ${customerPhone}`;
+            const staffMessage = `Hi SN Cold Store (Bokse Chowk)! This is ${customerName} checking counter availability for ~${est.headcount} guests:\n` +
+                `- Drinking Water: ${est.waterLiters}L\n` +
+                `- Soft Drinks / Mixers: ~${est.softDrinkCases} Cases\n` +
+                alcoholMsg +
+                `- Ice Packets: ~${est.icePacks} Packs\n` +
+                `Please let me know counter availability.`;
 
             const encodedMessage = encodeURIComponent(staffMessage);
             const storeStaffNumber = "9779849175714";
 
-            if (currentLang === 'ne') {
-                document.getElementById('outputDetails').innerHTML = 
-                    `<strong>${headcount} जना पाहुनाका लागि (${customerName} - ${crowdVibe.toUpperCase()} जमघट):</strong><br>` +
-                    `• पिउने पानी: <strong>${waterLiters} लिटर</strong><br>` +
-                    `• चिसो पेय / सोडा (Mixers): <strong>~${softDrinkCases} क्यारेट</strong><br>` +
-                    `• चिसो बियर: <strong>~${beerBottles} बोतल</strong><br>` +
-                    `• स्पिरिट्स / क्वाटर (Old Durbar / Khukuri): <strong>~${whiskeyQuarters} वटा</strong><br>` +
-                    `• बरफ (Ice): <strong>~${icePacks} प्याकेट</strong><br><br>` +
-                    `<span style="color: #4cd137; font-size: 0.85rem;">✓ ${channel.toUpperCase()} मार्फत एस.एन. कोल्ड स्टोरमा अर्डर सफलतापूर्वक पठाइयो!</span>`;
-            } else {
-                document.getElementById('outputDetails').innerHTML = 
-                    `<strong>For ${headcount} Guests (${customerName} - ${crowdVibe} vibe):</strong><br>` +
-                    `• Drinking Water: <strong>${waterLiters}L</strong><br>` +
-                    `• Soft Drinks / Mixers: <strong>~${softDrinkCases} Case(s)</strong><br>` +
-                    `• Chilled Beer: <strong>~${beerBottles} Bottles</strong><br>` +
-                    `• Spirits / Quarters: <strong>~${whiskeyQuarters} Quarters (Old Durbar/Khukuri/8848)</strong><br>` +
-                    `• Ice Packets: <strong>~${icePacks} Pack(s)</strong><br><br>` +
-                    `<span style="color: #4cd137; font-size: 0.85rem;">✓ Order successfully dispatched via ${channel.toUpperCase()} to SN Cold Store staff!</span>`;
+            if (channel === 'whatsapp') {
+                window.location.href = `https://wa.me/${storeStaffNumber}?text=${encodedMessage}`;
+            } else if (channel === 'sms') {
+                window.location.href = `sms:${storeStaffNumber}?body=${encodedMessage}`;
             }
-            
-            document.getElementById('resultsPanel').style.display = 'block';
-
-            setTimeout(() => {
-                if (channel === 'whatsapp') {
-                    window.location.href = `https://wa.me/${storeStaffNumber}?text=${encodedMessage}`;
-                } else if (channel === 'sms') {
-                    window.location.href = `sms:${storeStaffNumber}?body=${encodedMessage}`;
-                }
-            }, 700);
         }
 
         function switchLanguage(lang) {
@@ -1600,7 +1316,8 @@
             }
         }
     </script>
-<!-- LIVE INVENTORY SYNC & AI OFFERCATALOG SCHEMA -->
+
+    <!-- LIVE INVENTORY SYNC & AI OFFERCATALOG SCHEMA (CASE-INSENSITIVE MATCHING) -->
     <script>
     (function enhanceStorefrontForAIAndLiveStock() {
         const API_BASE = "https://sn-cold-backend.onrender.com";
@@ -1613,7 +1330,6 @@
             const c = normalize(category);
             if (!c) return null;
 
-            // Match existing category headings case-insensitively first
             const existingCards = Array.from(document.querySelectorAll(".category-card"));
             for (const card of existingCards) {
                 const headingText = normalize(card.querySelector(".category-info h3")?.textContent);
@@ -1625,14 +1341,12 @@
                 }
             }
 
-            // Keyword / synonym fallback for common variations
             if (c === "beer" || c === "beers" || c.includes("beer")) return "dropdown-beer";
             if (c.includes("whiskey") || c.includes("whisky") || c.includes("spirit")) return "dropdown-whiskey";
             if (c.includes("vodka") || c.includes("rum") || c.includes("wine")) return "dropdown-vodka";
             if (c.includes("soft") || c.includes("energy") || c.includes("cola") || c.includes("soda")) return "dropdown-softdrinks";
             if (c.includes("water") || c.includes("juice") || c.includes("badam") || c.includes("frooti")) return "dropdown-beverages";
             if (c.includes("bhujiya") || c.includes("snack") || c.includes("card") || c.includes("dalmoth")) return "dropdown-snacks";
-            if (c.includes("cig") || c.includes("surya") || c.includes("shikhar")) return "dropdown-cigs";
             return null;
         }
 
@@ -1664,7 +1378,7 @@
 
                 schema.hasOfferCatalog = {
                     "@type": "OfferCatalog",
-                    "name": "SN Cold Store Retail & Wholesale Inventory",
+                    "name": "SN Cold Store Counter Availability",
                     "itemListElement": sourceItems.map((item, idx) => ({
                         "@type": "Offer",
                         "position": idx + 1,
@@ -1684,9 +1398,7 @@
                 };
 
                 ldScript.textContent = JSON.stringify(schema, null, 2);
-            } catch (_) {
-                // Keep original JSON-LD untouched if parsing ever fails
-            }
+            } catch (_) {}
         }
 
         updateJsonLdCatalog(null);
@@ -1747,8 +1459,8 @@
 
                     const badgeSpan = document.createElement("span");
                     badgeSpan.className = "brand-sub-badge";
-                    badgeSpan.textContent = isAvail ? "Ready" : "Out of Stock";
-                    badgeSpan.setAttribute("data-en", isAvail ? "Ready" : "Out of Stock");
+                    badgeSpan.textContent = isAvail ? "Available" : "Out of Stock";
+                    badgeSpan.setAttribute("data-en", isAvail ? "Available" : "Out of Stock");
                     badgeSpan.setAttribute("data-ne", isAvail ? "उपलब्ध" : "स्टक सकियो");
 
                     newRow.appendChild(titleSpan);
@@ -1770,10 +1482,9 @@
 
                 updateJsonLdCatalog(items);
             })
-            .catch(() => {
-                // Backend offline: keep current static page and initial JSON-LD intact
-            });
+            .catch(() => {});
     })();
     </script>
+
 </body>
 </html>
