@@ -312,16 +312,14 @@
     .badge-kharid { color: var(--cyan); font-weight: 800; }
 
     .modal-backdrop {
-  .modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: radial-gradient(circle at top, rgba(247, 127, 0, 0.14), #111111 55%, #0a0a0c 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  z-index: 50;
-}
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(247, 127, 0, 0.14), #111111 55%, #0a0a0c 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
     }
     .modal {
       background: var(--surface);
@@ -346,6 +344,8 @@
       font-weight: 700;
       z-index: 60;
       box-shadow: 0 8px 24px rgba(0,0,0,0.6);
+      max-width: 92vw;
+      text-align: center;
     }
   </style>
 </head>
@@ -545,7 +545,7 @@
     t.textContent = msg;
     t.classList.remove('hidden');
     clearTimeout(t._timer);
-    t._timer = setTimeout(() => t.classList.add('hidden'), 2600);
+    t._timer = setTimeout(() => t.classList.add('hidden'), 3200);
   }
 
   function authHeaders(includeAdmin = false) {
@@ -553,6 +553,22 @@
     if (staffToken) h['x-staff-token'] = staffToken;
     if (includeAdmin && adminToken) h['x-admin-token'] = adminToken;
     return h;
+  }
+
+  async function parseApiError(res, fallback) {
+    if (res.status === 401 || res.status === 403) {
+      localStorage.removeItem('sn_staff_token');
+      staffToken = '';
+      document.getElementById('staffLoginModal').classList.remove('hidden');
+      return `Session expired (${res.status}) — please log in again`;
+    }
+    const raw = await res.text();
+    try {
+      const data = JSON.parse(raw);
+      return `${res.status}: ${data.error || data.message || fallback}`;
+    } catch {
+      return `${res.status}: ${raw.slice(0, 90) || fallback}`;
+    }
   }
 
   // --- Universal Camera Scanner (iOS Safari, Android Chrome, Desktop) ---
@@ -626,53 +642,52 @@
   }
 
   // --- Staff Auth (Staff ID + Password) ---
-async function submitStaffLogin() {
-  const idEl = document.getElementById('staffIdInput');
-  const passEl = document.getElementById('staffPassInput');
-  const staffId = idEl.value.trim();
-  const password = passEl.value.trim();
-  if (!staffId || !password) return showToast('Enter Staff ID and Password');
-  idEl.blur();
-  passEl.blur();
+  async function submitStaffLogin() {
+    const idEl = document.getElementById('staffIdInput');
+    const passEl = document.getElementById('staffPassInput');
+    const staffId = idEl.value.trim();
+    const password = passEl.value.trim();
+    if (!staffId || !password) return showToast('Enter Staff ID and Password');
+    idEl.blur();
+    passEl.blur();
 
-  try {
-    const res = await fetch(`${API_BASE}/staff/login`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ staffId, password })
-    });
-    const data = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(data.error || 'Invalid Staff ID or Password');
-    staffToken = data.token;
-    localStorage.setItem('sn_staff_token', staffToken);
-    document.getElementById('staffLoginModal').classList.add('hidden');
-    document.querySelector('.container').classList.remove('hidden');
-    loadAllData();
-    showToast('Staff Counter Unlocked');
-  } catch (e) {
-    showToast(e.message);
+    try {
+      const res = await fetch(`${API_BASE}/staff/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ staffId, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Login failed (${res.status})`);
+      staffToken = data.token;
+      localStorage.setItem('sn_staff_token', staffToken);
+      document.getElementById('staffLoginModal').classList.add('hidden');
+      document.querySelector('.container').classList.remove('hidden');
+      loadAllData();
+      showToast('Staff Counter Unlocked');
+    } catch (e) {
+      showToast(e.message);
+    }
   }
-}
 
-function staffLogout() {
-  localStorage.removeItem('sn_staff_token');
-  localStorage.removeItem('sn_admin_token');
-  staffToken = '';
-  adminToken = '';
-  allItems = [];
-  document.getElementById('staffIdInput').value = '';
-  document.getElementById('staffPassInput').value = '';
-  document.getElementById('statTotal').textContent = '0';
-  document.getElementById('statIn').textContent = '0';
-  document.getElementById('statOut').textContent = '0';
-  document.getElementById('itemsList').innerHTML = '';
-  document.getElementById('txList').innerHTML = '<div class="hint">Logged out.</div>';
-  applyAdminUiState();
-  document.querySelector('.container').classList.add('hidden');
-  document.getElementById('staffLoginModal').classList.remove('hidden');
-  showToast('Logged out of counter');
-}
-
+  function staffLogout() {
+    localStorage.removeItem('sn_staff_token');
+    localStorage.removeItem('sn_admin_token');
+    staffToken = '';
+    adminToken = '';
+    allItems = [];
+    document.getElementById('staffIdInput').value = '';
+    document.getElementById('staffPassInput').value = '';
+    document.getElementById('statTotal').textContent = '0';
+    document.getElementById('statIn').textContent = '0';
+    document.getElementById('statOut').textContent = '0';
+    document.getElementById('itemsList').innerHTML = '';
+    document.getElementById('txList').innerHTML = '<div class="hint">Logged out.</div>';
+    applyAdminUiState();
+    document.querySelector('.container').classList.add('hidden');
+    document.getElementById('staffLoginModal').classList.remove('hidden');
+    showToast('Logged out of counter');
+  }
 
   // --- Partner Admin Auth ---
   function openAdminBox() {
@@ -696,8 +711,8 @@ function staffLogout() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ adminId, password })
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Admin login failed');
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || `Admin login failed (${res.status})`);
       adminToken = data.token;
       localStorage.setItem('sn_admin_token', adminToken);
       closeAdminBox();
@@ -733,6 +748,10 @@ function staffLogout() {
       const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(true) });
       if (res.status === 401 || res.status === 403) {
         document.getElementById('staffLoginModal').classList.remove('hidden');
+        return;
+      }
+      if (!res.ok) {
+        showToast(await parseApiError(res, 'Failed to load items'));
         return;
       }
       const data = await res.json();
@@ -872,7 +891,7 @@ function staffLogout() {
         headers: authHeaders(false),
         body: JSON.stringify({ barcode })
       });
-      if (!res.ok) throw new Error('Failed to link barcode');
+      if (!res.ok) throw new Error(await parseApiError(res, 'Failed to link barcode'));
       showToast('Barcode linked to SKU!');
       loadAllData();
     } catch (e) {
@@ -902,7 +921,7 @@ function staffLogout() {
   async function recordTransaction(type) {
     const itemId = document.getElementById('posSkuSelect').value;
     const item = allItems.find(i => i._id === itemId);
-    if (!item) return;
+    if (!item) return showToast('Select an SKU first');
 
     const rawQty = Math.max(1, parseInt(document.getElementById('posQtyInput').value, 10) || 1);
     const mode = document.getElementById('posUnitMode').value;
@@ -924,8 +943,7 @@ function staffLogout() {
           note
         })
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Could not save entry');
+      if (!res.ok) throw new Error(await parseApiError(res, 'Could not save entry'));
 
       document.getElementById('posQtyInput').value = 1;
       document.getElementById('posNoteInput').value = '';
@@ -933,7 +951,7 @@ function staffLogout() {
       lastScannedCode = '';
       updateTotalPreview();
       showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${units} units)`);
-      loadTransactions();
+      loadAllData();
     } catch (e) {
       showToast(e.message);
     }
@@ -986,7 +1004,7 @@ function staffLogout() {
         headers: authHeaders(false),
         body: JSON.stringify({ inStock })
       });
-      if (!res.ok) throw new Error('Stock update failed');
+      if (!res.ok) throw new Error(await parseApiError(res, 'Stock update failed'));
       const target = allItems.find(i => i._id === id);
       if (target) target.inStock = inStock;
       renderItems();
@@ -1008,7 +1026,7 @@ function staffLogout() {
         headers: authHeaders(true),
         body: JSON.stringify({ unitsPerBox, costPrice, retailPrice, boxRate })
       });
-      if (!res.ok) throw new Error('Pricing save failed');
+      if (!res.ok) throw new Error(await parseApiError(res, 'Pricing save failed'));
       showToast('Pricing & Box Qty saved');
       loadAllData();
     } catch (e) {
@@ -1033,7 +1051,7 @@ function staffLogout() {
         headers: authHeaders(false),
         body: JSON.stringify({ name, size, category, barcode, inStock: true })
       });
-      if (!res.ok) throw new Error('Failed to add item');
+      if (!res.ok) throw new Error(await parseApiError(res, 'Failed to add item'));
       closeAddModal();
       document.getElementById('newName').value = '';
       document.getElementById('newSize').value = '';
@@ -1045,15 +1063,15 @@ function staffLogout() {
     }
   }
 
- // --- Boot ---
-applyAdminUiState();
-if (!staffToken) {
-  document.querySelector('.container').classList.add('hidden');
-  document.getElementById('staffLoginModal').classList.remove('hidden');
-} else {
-  document.querySelector('.container').classList.remove('hidden');
-  loadAllData();
-}
+  // --- Boot ---
+  applyAdminUiState();
+  if (!staffToken) {
+    document.querySelector('.container').classList.add('hidden');
+    document.getElementById('staffLoginModal').classList.remove('hidden');
+  } else {
+    document.querySelector('.container').classList.remove('hidden');
+    loadAllData();
+  }
 </script>
 </body>
 </html>
