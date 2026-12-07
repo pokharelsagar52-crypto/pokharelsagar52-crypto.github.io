@@ -1600,14 +1600,40 @@
             }
         }
     </script>
-
-    <!-- LIVE INVENTORY SYNC & AI OFFERCATALOG SCHEMA -->
+<!-- LIVE INVENTORY SYNC & AI OFFERCATALOG SCHEMA -->
     <script>
     (function enhanceStorefrontForAIAndLiveStock() {
-        const API_BASE = "https://sn-cold-backend.onrender.com"; // Change to Render URL when deployed
+        const API_BASE = "https://sn-cold-backend.onrender.com";
 
         function normalize(str) {
-            return String(str || "").trim().toLowerCase();
+            return String(str || "").trim().toLowerCase().replace(/\s+/g, " ");
+        }
+
+        function resolveDropdownId(category) {
+            const c = normalize(category);
+            if (!c) return null;
+
+            // Match existing category headings case-insensitively first
+            const existingCards = Array.from(document.querySelectorAll(".category-card"));
+            for (const card of existingCards) {
+                const headingText = normalize(card.querySelector(".category-info h3")?.textContent);
+                const dropdownId = card.querySelector(".dropdown-content")?.id;
+                if (!headingText || !dropdownId) continue;
+
+                if (headingText === c || headingText.includes(c) || c.includes(headingText)) {
+                    return dropdownId;
+                }
+            }
+
+            // Keyword / synonym fallback for common variations
+            if (c === "beer" || c === "beers" || c.includes("beer")) return "dropdown-beer";
+            if (c.includes("whiskey") || c.includes("whisky") || c.includes("spirit")) return "dropdown-whiskey";
+            if (c.includes("vodka") || c.includes("rum") || c.includes("wine")) return "dropdown-vodka";
+            if (c.includes("soft") || c.includes("energy") || c.includes("cola") || c.includes("soda")) return "dropdown-softdrinks";
+            if (c.includes("water") || c.includes("juice") || c.includes("badam") || c.includes("frooti")) return "dropdown-beverages";
+            if (c.includes("bhujiya") || c.includes("snack") || c.includes("card") || c.includes("dalmoth")) return "dropdown-snacks";
+            if (c.includes("cig") || c.includes("surya") || c.includes("shikhar")) return "dropdown-cigs";
+            return null;
         }
 
         document.querySelectorAll(".brand-item").forEach((row) => {
@@ -1636,7 +1662,7 @@
                         };
                     });
 
-              schema.hasOfferCatalog = {
+                schema.hasOfferCatalog = {
                     "@type": "OfferCatalog",
                     "name": "SN Cold Store Retail & Wholesale Inventory",
                     "itemListElement": sourceItems.map((item, idx) => ({
@@ -1670,12 +1696,13 @@
             .then((items) => {
                 if (!Array.isArray(items) || !items.length) return;
 
+                const allExistingRows = Array.from(document.querySelectorAll(".brand-item"));
                 const outMatchers = items
                     .filter((i) => i.available === false)
                     .map((i) => normalize(i.name))
                     .filter(Boolean);
 
-                document.querySelectorAll(".brand-item").forEach((row) => {
+                allExistingRows.forEach((row) => {
                     const rowText = normalize(row.getAttribute("data-item-label"));
                     const baseRowName = rowText.split("(")[0].trim();
                     const isOut = outMatchers.some((outName) =>
@@ -1690,6 +1717,57 @@
                     }
                 });
 
+                items.forEach((item) => {
+                    const itemName = String(item.name || "").trim();
+                    if (!itemName) return;
+
+                    const normName = normalize(itemName);
+                    const alreadyListed = allExistingRows.some((row) => {
+                        const rowText = normalize(row.getAttribute("data-item-label"));
+                        const baseRowName = rowText.split("(")[0].trim();
+                        return rowText.includes(normName) || normName.includes(baseRowName);
+                    });
+                    if (alreadyListed) return;
+
+                    const dropdownId = resolveDropdownId(item.category);
+                    if (!dropdownId) return;
+                    const dropdownEl = document.getElementById(dropdownId);
+                    if (!dropdownEl) return;
+
+                    const isAvail = item.available !== false;
+                    const displayLabel = item.size ? `${itemName} (${item.size})` : itemName;
+
+                    const newRow = document.createElement("div");
+                    newRow.className = "brand-item";
+                    newRow.setAttribute("data-item-label", displayLabel);
+                    newRow.setAttribute("data-available", String(isAvail));
+
+                    const titleSpan = document.createElement("span");
+                    titleSpan.textContent = displayLabel;
+
+                    const badgeSpan = document.createElement("span");
+                    badgeSpan.className = "brand-sub-badge";
+                    badgeSpan.textContent = isAvail ? "Ready" : "Out of Stock";
+                    badgeSpan.setAttribute("data-en", isAvail ? "Ready" : "Out of Stock");
+                    badgeSpan.setAttribute("data-ne", isAvail ? "उपलब्ध" : "स्टक सकियो");
+
+                    newRow.appendChild(titleSpan);
+                    newRow.appendChild(badgeSpan);
+
+                    const actionsEl = dropdownEl.querySelector(".dropdown-actions");
+                    if (actionsEl) {
+                        dropdownEl.insertBefore(newRow, actionsEl);
+                    } else {
+                        dropdownEl.appendChild(newRow);
+                    }
+                    allExistingRows.push(newRow);
+                });
+
+                const currentLang = document.getElementById("langSelector")?.value;
+                if (currentLang && typeof switchLanguage === "function") {
+                    switchLanguage(currentLang);
+                }
+
                 updateJsonLdCatalog(items);
             })
             .catch(() => {
@@ -1697,6 +1775,5 @@
             });
     })();
     </script>
-
 </body>
 </html>
