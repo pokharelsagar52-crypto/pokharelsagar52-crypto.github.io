@@ -88,7 +88,6 @@
       margin-bottom: 14px;
     }
     .card-highlight { border-color: rgba(247, 127, 0, 0.55); }
-    .card-admin { border-color: rgba(255, 183, 3, 0.65); }
 
     .card-header {
       display: flex;
@@ -102,7 +101,23 @@
       font-weight: 800;
       color: var(--orange);
     }
-    .card-title.amber { color: var(--amber); }
+
+    .streak-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+    }
+    .streak-count {
+      font-weight: 800;
+      color: var(--cyan);
+      font-size: 0.95rem;
+    }
 
     .row {
       display: flex;
@@ -172,8 +187,8 @@
       gap: 8px;
     }
     .pos-actions .btn {
-      padding: 12px 10px;
-      font-size: 0.86rem;
+      padding: 13px 10px;
+      font-size: 0.88rem;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
@@ -183,133 +198,37 @@
       margin-top: 8px;
     }
 
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-    .stat-val {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--text);
-    }
-    .stat-val.green { color: var(--green); }
-    .stat-val.red { color: var(--red); }
-    .stat-val.cyan { color: var(--cyan); }
-    .stat-val.amber { color: var(--amber); }
-    .stat-lbl {
-      font-size: 0.68rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-top: 2px;
-      font-weight: 700;
-    }
-
-    .chips {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 10px;
-    }
-    .chip {
-      white-space: nowrap;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: var(--orange);
-      color: #111;
-      border-color: var(--orange);
-    }
-
-    .sku-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-    .sku-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-    .sku-name {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-    .sku-meta {
-      font-size: 0.76rem;
-      color: var(--cyan);
-      margin-top: 2px;
-    }
-    .sku-meta span { color: var(--muted); }
-    .status-pill {
-      padding: 7px 10px;
-      border-radius: 7px;
-      font-size: 0.74rem;
-      font-weight: 800;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .in-stock { background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.45); }
-    .out-stock { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
-
-    .admin-fields {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-    }
-    .admin-fields label {
-      display: block;
-      font-size: 0.66rem;
-      color: var(--amber);
-      margin-bottom: 3px;
-      font-weight: 700;
-    }
-    .admin-fields input {
-      padding: 6px 8px;
-      font-size: 0.8rem;
-    }
-    .admin-save-row {
-      grid-column: 1 / -1;
-      display: flex;
-      justify-content: flex-end;
-      gap: 6px;
-      margin-top: 4px;
-    }
-
     .tx-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      gap: 10px;
+      padding: 10px 0;
       border-bottom: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.84rem;
     }
     .tx-row:last-child { border-bottom: none; }
+    .tx-row.is-voided { opacity: 0.55; }
     .badge-bikri { color: var(--green); font-weight: 800; }
     .badge-kharid { color: var(--cyan); font-weight: 800; }
+    .badge-void { color: var(--red); font-weight: 800; }
+    .void-btn {
+      padding: 4px 8px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reason-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
 
     .modal-backdrop {
       position: fixed;
@@ -357,50 +276,17 @@
     <span id="headerSub">BOKSE CHOWK — STAFF & POS</span>
   </div>
   <div class="header-actions">
-    <button class="btn btn-amber" id="adminToggleBtn" onclick="openAdminBox()">Admin</button>
-    <button class="btn" onclick="openAddModal()">+ Add</button>
+    <button class="btn btn-amber" id="adminToggleBtn" onclick="window.location.href='admin.html'">Admin</button>
     <button class="btn" onclick="staffLogout()">Logout</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- Partner Admin Login Box -->
-  <div class="card card-admin hidden" id="adminLoginCard">
-    <div class="card-header">
-      <div class="card-title amber">Partner Admin Unlock</div>
-      <button class="btn" onclick="closeAdminBox()">Close</button>
-    </div>
-    <div class="row">
-      <input type="text" id="adminIdInput" placeholder="Partner Admin ID" autocomplete="username" />
-    </div>
-    <div class="row">
-      <input type="password" id="adminPassInput" placeholder="Admin Password" autocomplete="current-password" />
-    </div>
-    <button class="btn btn-amber" style="width:100%;" onclick="submitAdminLogin()">Unlock Partner Admin</button>
-  </div>
-
-  <!-- Partner Admin Live P&L Summary -->
-  <div class="card card-admin hidden" id="adminPnlCard">
-    <div class="card-header">
-      <div class="card-title amber">Partner Admin — Live P&L</div>
-      <button class="btn btn-red" onclick="lockAdmin()">Lock Admin</button>
-    </div>
-    <div class="stats-grid" style="margin-bottom:6px;">
-      <div class="stat-box">
-        <div class="stat-val green" id="pnlBikri">Rs 0</div>
-        <div class="stat-lbl">Total Bikri</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val cyan" id="pnlKharid">Rs 0</div>
-        <div class="stat-lbl">Total Kharid</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-val amber" id="pnlNet">Rs 0</div>
-        <div class="stat-lbl">Net Cashflow</div>
-      </div>
-    </div>
-    <div class="hint" style="text-align:center;" id="pnlSub">0 units sold · 0 units purchased (0 entries)</div>
+  <!-- Focus Counter Bar -->
+  <div class="streak-bar">
+    <span>Counter Focus: <strong>Every In & Out Logged</strong></span>
+    <span class="streak-count" id="todayLogCount">Today: 0 logs</span>
   </div>
 
   <!-- POS Counter Card -->
@@ -453,42 +339,8 @@
     <div class="hint">Scan a barcode repeatedly to auto-add quantity, or pick an SKU above.</div>
   </div>
 
-  <!-- Inventory Stats -->
-  <div class="stats-grid">
-    <div class="stat-box">
-      <div class="stat-val" id="statTotal">0</div>
-      <div class="stat-lbl">Total Items</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val green" id="statIn">0</div>
-      <div class="stat-lbl">In Stock</div>
-    </div>
-    <div class="stat-box">
-      <div class="stat-val red" id="statOut">0</div>
-      <div class="stat-lbl">Out of Stock</div>
-    </div>
-  </div>
-
-  <!-- Search & Filters -->
-  <div class="row">
-    <input type="text" id="searchInput" placeholder="Search item name or size (e.g. 8848, 650ml, Coke)..." oninput="renderItems()" />
-  </div>
-  <div class="row">
-    <select id="stockFilter" onchange="renderItems()">
-      <option value="all">All Stock Status</option>
-      <option value="in">In Stock Only</option>
-      <option value="out">Out of Stock Only</option>
-    </select>
-    <button class="btn" style="width:auto;" onclick="loadAllData()">Refresh</button>
-  </div>
-
-  <div class="chips" id="categoryChips"></div>
-
-  <!-- Inventory List -->
-  <div id="itemsList"></div>
-
-  <!-- Recent Ledger -->
-  <div class="card" style="margin-top:16px;">
+  <!-- Recent Ledger (Append-Only with Explicit Void) -->
+  <div class="card">
     <div class="card-header">
       <div class="card-title">Recent Kharid / Bikri Log</div>
       <button class="btn" onclick="loadTransactions()">Reload</button>
@@ -498,11 +350,11 @@
 
 </div>
 
-<!-- Staff Login Modal (Restored Staff ID + Password) -->
+<!-- Staff Login Modal -->
 <div class="modal-backdrop hidden" id="staffLoginModal">
   <div class="modal">
     <div class="card-title" style="margin-bottom:8px;">Staff Counter Login</div>
-    <p class="hint" style="margin-bottom:12px;">Enter SN Cold Store Staff ID and Password to access POS & stock control.</p>
+    <p class="hint" style="margin-bottom:12px;">Enter SN Cold Store Staff ID and Password to access POS counter.</p>
     <div class="row">
       <input type="text" id="staffIdInput" placeholder="Staff ID" autocomplete="username" autocapitalize="none" />
     </div>
@@ -513,18 +365,24 @@
   </div>
 </div>
 
-<!-- Add New SKU Modal -->
-<div class="modal-backdrop hidden" id="addSkuModal">
+<!-- Explicit Void Reason Modal (No Silent Deletion) -->
+<div class="modal-backdrop hidden" id="voidModal">
   <div class="modal">
     <div class="card-header">
-      <div class="card-title">Add New Item</div>
-      <button class="btn" onclick="closeAddModal()">Close</button>
+      <div class="card-title" style="color:var(--red);">Record Void Entry</div>
+      <button class="btn" onclick="closeVoidModal()">Cancel</button>
     </div>
-    <div class="row"><input type="text" id="newName" placeholder="Item Name (e.g. Gorkha Strong)" /></div>
-    <div class="row"><input type="text" id="newSize" placeholder="Size (e.g. 650ml)" /></div>
-    <div class="row"><input type="text" id="newCategory" placeholder="Category (e.g. Beer, Vodka, Soft Drinks)" /></div>
-    <div class="row"><input type="text" id="newBarcode" placeholder="Barcode (optional)" /></div>
-    <button class="btn btn-orange" style="width:100%;" onclick="createNewSku()">Save Item</button>
+    <p class="hint" id="voidTargetLabel" style="margin-bottom:10px;">Original entry stays logged; this records an official reversal.</p>
+    <div class="reason-grid">
+      <button class="btn" onclick="setVoidReason('Wrong Qty')">Wrong Qty</button>
+      <button class="btn" onclick="setVoidReason('Wrong Item')">Wrong Item</button>
+      <button class="btn" onclick="setVoidReason('Customer Return')">Customer Return</button>
+      <button class="btn" onclick="setVoidReason('Duplicate Scan')">Duplicate Scan</button>
+    </div>
+    <div class="row">
+      <input type="text" id="voidReasonInput" placeholder="Reason required to void..." />
+    </div>
+    <button class="btn btn-red" style="width:100%;" onclick="submitVoidEntry()">Confirm & Log Void</button>
   </div>
 </div>
 
@@ -536,7 +394,8 @@
   let staffToken = localStorage.getItem('sn_staff_token') || '';
   let adminToken = localStorage.getItem('sn_admin_token') || '';
   let allItems = [];
-  let selectedCategory = 'All';
+  let recentTxList = [];
+  let pendingVoidTx = null;
   let lastScannedCode = '';
   let html5QrInstance = null;
 
@@ -571,7 +430,7 @@
     }
   }
 
-  // --- Universal Camera Scanner (iOS Safari, Android Chrome, Desktop) ---
+  // --- Universal Camera Scanner ---
   async function toggleCamScanner() {
     if (html5QrInstance) {
       await stopCamScanner();
@@ -641,7 +500,7 @@
     btn.textContent = 'Scan Cam';
   }
 
-  // --- Staff Auth (Staff ID + Password) ---
+  // --- Staff Auth ---
   async function submitStaffLogin() {
     const idEl = document.getElementById('staffIdInput');
     const passEl = document.getElementById('staffPassInput');
@@ -658,7 +517,7 @@
         body: JSON.stringify({ staffId, password })
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Login failed (${res.status})`);
+      if (!res.ok) throw new Error(data.error || data.message || `Login failed (${res.status})`);
       staffToken = data.token;
       localStorage.setItem('sn_staff_token', staffToken);
       document.getElementById('staffLoginModal').classList.add('hidden');
@@ -678,74 +537,16 @@
     allItems = [];
     document.getElementById('staffIdInput').value = '';
     document.getElementById('staffPassInput').value = '';
-    document.getElementById('statTotal').textContent = '0';
-    document.getElementById('statIn').textContent = '0';
-    document.getElementById('statOut').textContent = '0';
-    document.getElementById('itemsList').innerHTML = '';
     document.getElementById('txList').innerHTML = '<div class="hint">Logged out.</div>';
-    applyAdminUiState();
     document.querySelector('.container').classList.add('hidden');
     document.getElementById('staffLoginModal').classList.remove('hidden');
     showToast('Logged out of counter');
   }
 
-  // --- Partner Admin Auth ---
-  function openAdminBox() {
-    if (adminToken) {
-      document.getElementById('adminPnlCard').classList.toggle('hidden');
-      return;
-    }
-    document.getElementById('adminLoginCard').classList.remove('hidden');
-  }
-  function closeAdminBox() {
-    document.getElementById('adminLoginCard').classList.add('hidden');
-  }
-
-  async function submitAdminLogin() {
-    const adminId = document.getElementById('adminIdInput').value.trim();
-    const password = document.getElementById('adminPassInput').value.trim();
-    if (!adminId || !password) return showToast('Enter Admin ID and Password');
-    try {
-      const res = await fetch(`${API_BASE}/admin/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ adminId, password })
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || `Admin login failed (${res.status})`);
-      adminToken = data.token;
-      localStorage.setItem('sn_admin_token', adminToken);
-      closeAdminBox();
-      applyAdminUiState();
-      loadAllData();
-      showToast('Partner Admin Unlocked');
-    } catch (e) {
-      showToast(e.message);
-    }
-  }
-
-  function lockAdmin() {
-    adminToken = '';
-    localStorage.removeItem('sn_admin_token');
-    applyAdminUiState();
-    renderItems();
-    showToast('Partner Admin Locked');
-  }
-
-  function applyAdminUiState() {
-    const isAdmin = Boolean(adminToken);
-    document.getElementById('adminPnlCard').classList.toggle('hidden', !isAdmin);
-    document.getElementById('headerSub').textContent = isAdmin
-      ? 'BOKSE CHOWK — PARTNER ADMIN + POS'
-      : 'BOKSE CHOWK — STAFF & POS';
-    const btn = document.getElementById('adminToggleBtn');
-    btn.textContent = isAdmin ? 'Partner Mode' : 'Admin';
-  }
-
   // --- Data Loading ---
   async function loadAllData() {
     try {
-      const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(true) });
+      const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(false) });
       if (res.status === 401 || res.status === 403) {
         document.getElementById('staffLoginModal').classList.remove('hidden');
         return;
@@ -757,11 +558,9 @@
       const data = await res.json();
       allItems = Array.isArray(data) ? data : (data.items || []);
       populatePosSelect();
-      renderCategories();
-      renderItems();
       loadTransactions();
     } catch (e) {
-      showToast('Backend waking up — tap Refresh in a few seconds');
+      showToast('Backend waking up — tap Reload in a few seconds');
     }
   }
 
@@ -773,90 +572,6 @@
     ).join('');
     if (prev && allItems.some(i => i._id === prev)) sel.value = prev;
     updateTotalPreview();
-  }
-
-  function renderCategories() {
-    const cats = ['All', ...new Set(allItems.map(i => i.category).filter(Boolean))];
-    document.getElementById('categoryChips').innerHTML = cats.map(c =>
-      `<div class="chip ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</div>`
-    ).join('');
-  }
-
-  function selectCategory(cat) {
-    selectedCategory = cat;
-    renderCategories();
-    renderItems();
-  }
-
-  function renderItems() {
-    const q = document.getElementById('searchInput').value.trim().toLowerCase();
-    const sf = document.getElementById('stockFilter').value;
-
-    const inCount = allItems.filter(i => i.inStock !== false).length;
-    document.getElementById('statTotal').textContent = allItems.length;
-    document.getElementById('statIn').textContent = inCount;
-    document.getElementById('statOut').textContent = allItems.length - inCount;
-
-    const filtered = allItems.filter(item => {
-      if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
-      if (sf === 'in' && item.inStock === false) return false;
-      if (sf === 'out' && item.inStock !== false) return false;
-      if (q) {
-        const hay = `${item.name} ${item.size || ''} ${item.category || ''} ${item.barcode || ''}`.toLowerCase();
-        if (!hay.includes(q)) return false;
-      }
-      return true;
-    });
-
-    const isAdmin = Boolean(adminToken);
-    document.getElementById('itemsList').innerHTML = filtered.map(item => {
-      const inStock = item.inStock !== false;
-      const bCode = item.barcode ? ` · #${item.barcode}` : '';
-      const adminBlock = isAdmin ? `
-        <div class="admin-fields">
-          <div>
-            <label>Box Qty</label>
-            <input type="number" id="boxQty_${item._id}" value="${item.unitsPerBox || 12}" />
-          </div>
-          <div>
-            <label>Cost (Rs)</label>
-            <input type="number" id="cost_${item._id}" value="${item.costPrice || 0}" />
-          </div>
-          <div>
-            <label>Retail (Rs)</label>
-            <input type="number" id="retail_${item._id}" value="${item.retailPrice || 0}" />
-          </div>
-          <div>
-            <label>Box Rate</label>
-            <input type="number" id="boxRate_${item._id}" value="${item.boxRate || 0}" />
-          </div>
-          <div class="admin-save-row">
-            <button class="btn btn-amber" style="padding:5px 10px; font-size:0.74rem;" onclick="saveAdminPricing('${item._id}')">Save Pricing</button>
-          </div>
-        </div>
-      ` : '';
-
-      return `
-        <div class="sku-card">
-          <div class="sku-top">
-            <div onclick="selectSkuForPos('${item._id}')" style="cursor:pointer; flex:1;">
-              <div class="sku-name">${item.name}</div>
-              <div class="sku-meta">${item.size || ''} <span>${item.category || ''}${bCode}</span></div>
-            </div>
-            <button class="status-pill ${inStock ? 'in-stock' : 'out-stock'}" onclick="toggleStock('${item._id}', ${!inStock})">
-              ${inStock ? 'IN STOCK' : 'OUT OF STOCK'}
-            </button>
-          </div>
-          ${adminBlock}
-        </div>
-      `;
-    }).join('');
-  }
-
-  function selectSkuForPos(id) {
-    document.getElementById('posSkuSelect').value = id;
-    updateTotalPreview();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   // --- POS Actions ---
@@ -926,20 +641,18 @@
     const rawQty = Math.max(1, parseInt(document.getElementById('posQtyInput').value, 10) || 1);
     const mode = document.getElementById('posUnitMode').value;
     const perBox = item.unitsPerBox || 12;
-    const units = mode === 'box' ? rawQty * perBox : rawQty;
+    const totalUnits = mode === 'box' ? rawQty * perBox : rawQty;
     const note = document.getElementById('posNoteInput').value.trim();
 
     try {
       const res = await fetch(`${API_BASE}/transactions`, {
         method: 'POST',
-        headers: authHeaders(true),
+        headers: authHeaders(false),
         body: JSON.stringify({
           itemId,
-          itemName: `${item.name} (${item.size || ''})`,
           type,
-          quantity: units,
+          quantity: rawQty,
           unitMode: mode,
-          boxCount: mode === 'box' ? rawQty : 0,
           note
         })
       });
@@ -950,8 +663,60 @@
       document.getElementById('barcodeInput').value = '';
       lastScannedCode = '';
       updateTotalPreview();
-      showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${units} units)`);
-      loadAllData();
+      showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${totalUnits} units)`);
+      loadTransactions();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  // --- Append-Only Void Flow ---
+  function openVoidModal(txId) {
+    const tx = recentTxList.find(t => t._id === txId);
+    if (!tx) return;
+    pendingVoidTx = tx;
+    const dispUnits = tx.totalUnits || tx.quantity;
+    document.getElementById('voidTargetLabel').textContent =
+      `Voiding ${tx.type.toUpperCase()}: ${tx.itemName} (${dispUnits}u). Original stays in audit trail.`;
+    document.getElementById('voidReasonInput').value = '';
+    document.getElementById('voidModal').classList.remove('hidden');
+  }
+
+  function closeVoidModal() {
+    pendingVoidTx = null;
+    document.getElementById('voidModal').classList.add('hidden');
+  }
+
+  function setVoidReason(reason) {
+    document.getElementById('voidReasonInput').value = reason;
+  }
+
+  async function submitVoidEntry() {
+    if (!pendingVoidTx) return;
+    const reason = document.getElementById('voidReasonInput').value.trim();
+    if (!reason) return showToast('Select or type a reason to void');
+
+    const voidType = pendingVoidTx.type === 'kharid' ? 'void_kharid' : 'void_bikri';
+    const mode = pendingVoidTx.entryUnit || 'unit';
+    const qty = Number(pendingVoidTx.quantity) || 1;
+
+    try {
+      const res = await fetch(`${API_BASE}/transactions`, {
+        method: 'POST',
+        headers: authHeaders(false),
+        body: JSON.stringify({
+          itemId: pendingVoidTx.itemId,
+          type: voidType,
+          quantity: qty,
+          unitMode: mode,
+          note: `VOID: ${reason}`,
+          voidOf: pendingVoidTx._id
+        })
+      });
+      if (!res.ok) throw new Error(await parseApiError(res, 'Could not log void'));
+      closeVoidModal();
+      showToast('Void entry logged to audit trail');
+      loadTransactions();
     } catch (e) {
       showToast(e.message);
     }
@@ -959,36 +724,58 @@
 
   async function loadTransactions() {
     try {
-      const res = await fetch(`${API_BASE}/transactions`, { headers: authHeaders(true) });
+      const res = await fetch(`${API_BASE}/transactions`, { headers: authHeaders(false) });
       if (!res.ok) return;
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.transactions || []);
+      recentTxList = list;
 
-      if (data.summary && adminToken) {
-        document.getElementById('pnlBikri').textContent = `Rs ${Math.round(data.summary.totalBikri || 0).toLocaleString()}`;
-        document.getElementById('pnlKharid').textContent = `Rs ${Math.round(data.summary.totalKharid || 0).toLocaleString()}`;
-        document.getElementById('pnlNet').textContent = `Rs ${Math.round(data.summary.netCashflow || 0).toLocaleString()}`;
-        document.getElementById('pnlSub').textContent =
-          `${data.summary.unitsSold || 0} units sold · ${data.summary.unitsPurchased || 0} units purchased (${list.length} entries)`;
-      }
+      const todayStr = new Date().toDateString();
+      const todayCount = list.filter(t =>
+        !String(t.type).startsWith('void_') &&
+        new Date(t.createdAt).toDateString() === todayStr
+      ).length;
+      document.getElementById('todayLogCount').textContent = `Today: ${todayCount} logs`;
+
+      const voidedIds = new Set(list.filter(t => t.voidOf).map(t => String(t.voidOf)));
 
       const box = document.getElementById('txList');
       if (!list.length) {
         box.innerHTML = '<div class="hint">No transactions recorded yet.</div>';
         return;
       }
+
       box.innerHTML = list.slice(0, 25).map(tx => {
+        const isVoidEntry = String(tx.type).startsWith('void_');
+        const wasVoided = voidedIds.has(String(tx._id));
         const isSale = tx.type === 'bikri';
-        const amtText = (adminToken && tx.totalAmount) ? ` · Rs ${Math.round(tx.totalAmount)}` : '';
+        const dispUnits = tx.totalUnits || tx.quantity;
+        const sizePart = tx.itemSize && !String(tx.itemName).includes(tx.itemSize) ? ` (${tx.itemSize})` : '';
+
+        let badgeClass = isSale ? 'badge-bikri' : 'badge-kharid';
+        let badgeText = isSale ? 'BIKRI' : 'KHARID';
+        let sign = isSale ? '-' : '+';
+
+        if (isVoidEntry) {
+          badgeClass = 'badge-void';
+          badgeText = tx.type === 'void_bikri' ? 'VOID SALE' : 'VOID IN';
+          sign = tx.type === 'void_bikri' ? '+' : '-';
+        }
+
+        const actionHtml = (!isVoidEntry && !wasVoided)
+          ? `<button class="void-btn" onclick="openVoidModal('${tx._id}')">Void</button>`
+          : (wasVoided ? `<span class="hint" style="color:var(--red);">VOIDED</span>` : '');
+
         return `
-          <div class="tx-row">
-            <div>
-              <span class="${isSale ? 'badge-bikri' : 'badge-kharid'}">${isSale ? 'BIKRI' : 'KHARID'}</span>
-              <strong>${tx.itemName || 'Item'}</strong>
+          <div class="tx-row ${wasVoided ? 'is-voided' : ''}">
+            <div style="flex:1;">
+              <span class="${badgeClass}">${badgeText}</span>
+              <strong>${tx.itemName || 'Item'}${sizePart}</strong>
               <div class="hint" style="margin-top:2px;">${tx.note || new Date(tx.createdAt).toLocaleString()}</div>
             </div>
-            <div style="text-align:right; font-weight:800;">
-              ${isSale ? '-' : '+'}${tx.quantity}u${amtText}
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span style="font-weight:800;">${sign}${dispUnits}u</span>
+              ${actionHtml}
             </div>
           </div>
         `;
@@ -996,75 +783,7 @@
     } catch (e) {}
   }
 
-  // --- Stock & Admin Pricing Updates ---
-  async function toggleStock(id, inStock) {
-    try {
-      const res = await fetch(`${API_BASE}/items/${id}`, {
-        method: 'PATCH',
-        headers: authHeaders(false),
-        body: JSON.stringify({ inStock })
-      });
-      if (!res.ok) throw new Error(await parseApiError(res, 'Stock update failed'));
-      const target = allItems.find(i => i._id === id);
-      if (target) target.inStock = inStock;
-      renderItems();
-      showToast(inStock ? 'Marked IN STOCK' : 'Marked OUT OF STOCK');
-    } catch (e) {
-      showToast(e.message);
-    }
-  }
-
-  async function saveAdminPricing(id) {
-    const unitsPerBox = Number(document.getElementById(`boxQty_${id}`).value) || 12;
-    const costPrice = Number(document.getElementById(`cost_${id}`).value) || 0;
-    const retailPrice = Number(document.getElementById(`retail_${id}`).value) || 0;
-    const boxRate = Number(document.getElementById(`boxRate_${id}`).value) || 0;
-
-    try {
-      const res = await fetch(`${API_BASE}/items/${id}/pricing`, {
-        method: 'PATCH',
-        headers: authHeaders(true),
-        body: JSON.stringify({ unitsPerBox, costPrice, retailPrice, boxRate })
-      });
-      if (!res.ok) throw new Error(await parseApiError(res, 'Pricing save failed'));
-      showToast('Pricing & Box Qty saved');
-      loadAllData();
-    } catch (e) {
-      showToast(e.message);
-    }
-  }
-
-  // --- Add SKU Modal ---
-  function openAddModal() { document.getElementById('addSkuModal').classList.remove('hidden'); }
-  function closeAddModal() { document.getElementById('addSkuModal').classList.add('hidden'); }
-
-  async function createNewSku() {
-    const name = document.getElementById('newName').value.trim();
-    const size = document.getElementById('newSize').value.trim();
-    const category = document.getElementById('newCategory').value.trim() || 'Other Beverages';
-    const barcode = document.getElementById('newBarcode').value.trim();
-    if (!name) return showToast('Enter item name');
-
-    try {
-      const res = await fetch(`${API_BASE}/items`, {
-        method: 'POST',
-        headers: authHeaders(false),
-        body: JSON.stringify({ name, size, category, barcode, inStock: true })
-      });
-      if (!res.ok) throw new Error(await parseApiError(res, 'Failed to add item'));
-      closeAddModal();
-      document.getElementById('newName').value = '';
-      document.getElementById('newSize').value = '';
-      document.getElementById('newBarcode').value = '';
-      showToast('New item added');
-      loadAllData();
-    } catch (e) {
-      showToast(e.message);
-    }
-  }
-
   // --- Boot ---
-  applyAdminUiState();
   if (!staffToken) {
     document.querySelector('.container').classList.add('hidden');
     document.getElementById('staffLoginModal').classList.remove('hidden');
