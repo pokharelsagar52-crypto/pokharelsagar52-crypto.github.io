@@ -88,6 +88,7 @@
       margin-bottom: 14px;
     }
     .card-highlight { border-color: rgba(247, 127, 0, 0.55); }
+    .card-admin { border-color: rgba(255, 183, 3, 0.65); }
 
     .card-header {
       display: flex;
@@ -101,6 +102,7 @@
       font-weight: 800;
       color: var(--orange);
     }
+    .card-title.amber { color: var(--amber); }
 
     .streak-bar {
       display: flex;
@@ -198,6 +200,145 @@
       margin-top: 8px;
     }
 
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .stat-val.green { color: var(--green); }
+    .stat-val.red { color: var(--red); }
+    .stat-val.cyan { color: var(--cyan); }
+    .stat-val.amber { color: var(--amber); }
+    .stat-lbl {
+      font-size: 0.66rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+      font-weight: 700;
+    }
+
+    .roi-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 9px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .roi-badge {
+      background: rgba(34, 197, 94, 0.16);
+      color: var(--green);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      white-space: nowrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--orange);
+      color: #111;
+      border-color: var(--orange);
+    }
+
+    .sku-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+    }
+    .sku-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .sku-name {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+    .sku-meta {
+      font-size: 0.76rem;
+      color: var(--cyan);
+      margin-top: 2px;
+    }
+    .sku-meta span { color: var(--muted); }
+    .status-pill {
+      padding: 7px 10px;
+      border-radius: 7px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .in-stock { background: rgba(34, 197, 94, 0.18); color: var(--green); border: 1px solid rgba(34, 197, 94, 0.45); }
+    .out-stock { background: rgba(239, 68, 68, 0.18); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.45); }
+
+    .admin-fields {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .admin-fields label {
+      display: block;
+      font-size: 0.66rem;
+      color: var(--amber);
+      margin-bottom: 3px;
+      font-weight: 700;
+    }
+    .admin-fields input {
+      padding: 6px 8px;
+      font-size: 0.8rem;
+      background: var(--surface);
+    }
+    .admin-save-row {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
     .tx-row {
       display: flex;
       justify-content: space-between;
@@ -276,14 +417,87 @@
     <span id="headerSub">BOKSE CHOWK — STAFF & POS</span>
   </div>
   <div class="header-actions">
-    <button class="btn btn-amber" id="adminToggleBtn" onclick="window.location.href='admin.html'">Admin</button>
+    <button class="btn btn-amber" id="adminToggleBtn" onclick="openAdminBox()">Admin</button>
+    <button class="btn hidden" id="adminAddBtn" onclick="openAddModal()">+ Add</button>
     <button class="btn" onclick="staffLogout()">Logout</button>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- Focus Counter Bar -->
+  <!-- Partner Admin Login Box (On Top) -->
+  <div class="card card-admin hidden" id="adminLoginCard">
+    <div class="card-header">
+      <div class="card-title amber">Partner Admin Unlock</div>
+      <button class="btn" onclick="closeAdminBox()">Close</button>
+    </div>
+    <div class="row">
+      <input type="text" id="adminIdInput" placeholder="Partner Admin ID" autocomplete="username" />
+    </div>
+    <div class="row">
+      <input type="password" id="adminPassInput" placeholder="Admin Password" autocomplete="current-password" onkeydown="if(event.key==='Enter') submitAdminLogin()" />
+    </div>
+    <button class="btn btn-amber" style="width:100%;" onclick="submitAdminLogin()">Unlock Partner Admin</button>
+  </div>
+
+  <!-- Partner Admin Command Center (On Top When Unlocked) -->
+  <div class="card card-admin hidden" id="adminPnlCard">
+    <div class="card-header">
+      <div class="card-title amber">Partner Admin — Money Makers & Control</div>
+      <button class="btn btn-red" onclick="lockAdmin()">Lock Admin</button>
+    </div>
+
+    <!-- P&L Scorecards -->
+    <div class="stats-grid" style="margin-bottom:6px;">
+      <div class="stat-box">
+        <div class="stat-val green" id="pnlBikri">Rs 0</div>
+        <div class="stat-lbl">Total Bikri</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val cyan" id="pnlKharid">Rs 0</div>
+        <div class="stat-lbl">Total Kharid</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-val amber" id="pnlNet">Rs 0</div>
+        <div class="stat-lbl">Net Cashflow</div>
+      </div>
+    </div>
+    <div class="hint" style="text-align:center; margin-bottom:12px;" id="pnlSub">0 units sold · 0 units purchased (0 entries)</div>
+
+    <!-- Top Money Makers (Weekly Return per Rs 1,000) -->
+    <div style="font-size:0.8rem; font-weight:800; color:var(--green); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.4px;">
+      Money Makers (Push These — Return per Rs 1k/wk)
+    </div>
+    <div id="moneyMakersList" style="margin-bottom:12px;">
+      <div class="hint">Log priced sales to see top cash-on-cash SKUs.</div>
+    </div>
+
+    <!-- Collapsible Catalog & Pricing Manager (Hidden from Staff) -->
+    <div style="border-top:1px solid var(--border); padding-top:10px;">
+      <div class="card-header" style="margin-bottom:8px;">
+        <div style="font-size:0.82rem; font-weight:800; color:var(--amber);">Catalog, Stock & Pricing (<span id="statTotal">0</span> SKUs · <span id="statIn" style="color:var(--green);">0</span> In · <span id="statOut" style="color:var(--red);">0</span> Out)</div>
+        <button class="btn" style="padding:5px 9px; font-size:0.74rem;" id="toggleCatalogBtn" onclick="toggleAdminCatalog()">Show SKUs</button>
+      </div>
+
+      <div id="adminCatalogDrawer" class="hidden">
+        <div class="row">
+          <input type="text" id="searchInput" placeholder="Search item name, size, or barcode..." oninput="renderItems()" />
+        </div>
+        <div class="row">
+          <select id="stockFilter" onchange="renderItems()">
+            <option value="all">All Stock Status</option>
+            <option value="in">In Stock Only</option>
+            <option value="out">Out of Stock Only</option>
+          </select>
+          <button class="btn" style="width:auto;" onclick="loadAllData()">Refresh</button>
+        </div>
+        <div class="chips" id="categoryChips"></div>
+        <div id="itemsList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Staff Focus Counter Bar -->
   <div class="streak-bar">
     <span>Counter Focus: <strong>Every In & Out Logged</strong></span>
     <span class="streak-count" id="todayLogCount">Today: 0 logs</span>
@@ -365,6 +579,21 @@
   </div>
 </div>
 
+<!-- Add New SKU Modal (Admin Only) -->
+<div class="modal-backdrop hidden" id="addSkuModal">
+  <div class="modal">
+    <div class="card-header">
+      <div class="card-title">Add New Item</div>
+      <button class="btn" onclick="closeAddModal()">Close</button>
+    </div>
+    <div class="row"><input type="text" id="newName" placeholder="Item Name (e.g. Somersby 0.0 Apple)" /></div>
+    <div class="row"><input type="text" id="newSize" placeholder="Size (e.g. 320ml)" /></div>
+    <div class="row"><input type="text" id="newCategory" placeholder="Category (e.g. Beer, Vodka, Soft Drinks)" /></div>
+    <div class="row"><input type="text" id="newBarcode" placeholder="Barcode (optional)" /></div>
+    <button class="btn btn-orange" style="width:100%;" onclick="createNewSku()">Save Item</button>
+  </div>
+</div>
+
 <!-- Explicit Void Reason Modal (No Silent Deletion) -->
 <div class="modal-backdrop hidden" id="voidModal">
   <div class="modal">
@@ -395,6 +624,7 @@
   let adminToken = localStorage.getItem('sn_admin_token') || '';
   let allItems = [];
   let recentTxList = [];
+  let selectedCategory = 'All';
   let pendingVoidTx = null;
   let lastScannedCode = '';
   let html5QrInstance = null;
@@ -537,16 +767,84 @@
     allItems = [];
     document.getElementById('staffIdInput').value = '';
     document.getElementById('staffPassInput').value = '';
+    document.getElementById('itemsList').innerHTML = '';
     document.getElementById('txList').innerHTML = '<div class="hint">Logged out.</div>';
+    applyAdminUiState();
     document.querySelector('.container').classList.add('hidden');
     document.getElementById('staffLoginModal').classList.remove('hidden');
     showToast('Logged out of counter');
   }
 
+  // --- Partner Admin Auth (On Top of staff.html) ---
+  function openAdminBox() {
+    if (adminToken) {
+      document.getElementById('adminPnlCard').classList.toggle('hidden');
+      return;
+    }
+    document.getElementById('adminLoginCard').classList.remove('hidden');
+  }
+
+  function closeAdminBox() {
+    document.getElementById('adminLoginCard').classList.add('hidden');
+  }
+
+  async function submitAdminLogin() {
+    const adminId = document.getElementById('adminIdInput').value.trim();
+    const password = document.getElementById('adminPassInput').value.trim();
+    if (!adminId || !password) return showToast('Enter Admin ID and Password');
+    try {
+      const res = await fetch(`${API_BASE}/admin/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ adminId, password })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || data.message || `Admin login failed (${res.status})`);
+      adminToken = data.token;
+      localStorage.setItem('sn_admin_token', adminToken);
+      closeAdminBox();
+      applyAdminUiState();
+      loadAllData();
+      showToast('Partner Admin Unlocked');
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  function lockAdmin() {
+    adminToken = '';
+    localStorage.removeItem('sn_admin_token');
+    applyAdminUiState();
+    loadTransactions();
+    showToast('Partner Admin Locked');
+  }
+
+  function applyAdminUiState() {
+    const isAdmin = Boolean(adminToken);
+    document.getElementById('adminPnlCard').classList.toggle('hidden', !isAdmin);
+    document.getElementById('adminAddBtn').classList.toggle('hidden', !isAdmin);
+    document.getElementById('headerSub').textContent = isAdmin
+      ? 'BOKSE CHOWK — PARTNER ADMIN + POS'
+      : 'BOKSE CHOWK — STAFF & POS';
+    document.getElementById('adminToggleBtn').textContent = isAdmin ? 'Partner Mode' : 'Admin';
+  }
+
+  function toggleAdminCatalog() {
+    const drawer = document.getElementById('adminCatalogDrawer');
+    const btn = document.getElementById('toggleCatalogBtn');
+    const willShow = drawer.classList.contains('hidden');
+    drawer.classList.toggle('hidden', !willShow);
+    btn.textContent = willShow ? 'Hide SKUs' : 'Show SKUs';
+    if (willShow) {
+      renderCategories();
+      renderItems();
+    }
+  }
+
   // --- Data Loading ---
   async function loadAllData() {
     try {
-      const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(false) });
+      const res = await fetch(`${API_BASE}/items`, { headers: authHeaders(true) });
       if (res.status === 401 || res.status === 403) {
         document.getElementById('staffLoginModal').classList.remove('hidden');
         return;
@@ -558,6 +856,10 @@
       const data = await res.json();
       allItems = Array.isArray(data) ? data : (data.items || []);
       populatePosSelect();
+      if (adminToken) {
+        renderCategories();
+        renderItems();
+      }
       loadTransactions();
     } catch (e) {
       showToast('Backend waking up — tap Reload in a few seconds');
@@ -572,6 +874,141 @@
     ).join('');
     if (prev && allItems.some(i => i._id === prev)) sel.value = prev;
     updateTotalPreview();
+  }
+
+  function renderCategories() {
+    const cats = ['All', ...new Set(allItems.map(i => i.category).filter(Boolean))];
+    document.getElementById('categoryChips').innerHTML = cats.map(c =>
+      `<div class="chip ${c === selectedCategory ? 'active' : ''}" onclick="selectCategory('${c.replace(/'/g, "\\'")}')">${c}</div>`
+    ).join('');
+  }
+
+  function selectCategory(cat) {
+    selectedCategory = cat;
+    renderCategories();
+    renderItems();
+  }
+
+  function renderItems() {
+    const inCount = allItems.filter(i => i.inStock !== false).length;
+    document.getElementById('statTotal').textContent = allItems.length;
+    document.getElementById('statIn').textContent = inCount;
+    document.getElementById('statOut').textContent = allItems.length - inCount;
+
+    if (!adminToken) return;
+
+    const q = document.getElementById('searchInput').value.trim().toLowerCase();
+    const sf = document.getElementById('stockFilter').value;
+
+    const filtered = allItems.filter(item => {
+      if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
+      if (sf === 'in' && item.inStock === false) return false;
+      if (sf === 'out' && item.inStock !== false) return false;
+      if (q) {
+        const hay = `${item.name} ${item.size || ''} ${item.category || ''} ${item.barcode || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    document.getElementById('itemsList').innerHTML = filtered.map(item => {
+      const inStock = item.inStock !== false;
+      const bCode = item.barcode ? ` · #${item.barcode}` : '';
+      return `
+        <div class="sku-card">
+          <div class="sku-top">
+            <div onclick="selectSkuForPos('${item._id}')" style="cursor:pointer; flex:1;">
+              <div class="sku-name">${item.name}</div>
+              <div class="sku-meta">${item.size || ''} <span>${item.category || ''}${bCode}</span></div>
+            </div>
+            <button class="status-pill ${inStock ? 'in-stock' : 'out-stock'}" onclick="toggleStock('${item._id}', ${!inStock})">
+              ${inStock ? 'IN STOCK' : 'OUT OF STOCK'}
+            </button>
+          </div>
+          <div class="admin-fields">
+            <div>
+              <label>Box Qty</label>
+              <input type="number" id="boxQty_${item._id}" value="${item.unitsPerBox || 12}" />
+            </div>
+            <div>
+              <label>Cost (Rs)</label>
+              <input type="number" id="cost_${item._id}" value="${item.costPrice || 0}" />
+            </div>
+            <div>
+              <label>Retail (Rs)</label>
+              <input type="number" id="retail_${item._id}" value="${item.retailPrice || 0}" />
+            </div>
+            <div>
+              <label>Box Rate</label>
+              <input type="number" id="boxRate_${item._id}" value="${item.boxRate || 0}" />
+            </div>
+            <div class="admin-save-row">
+              <button class="btn btn-amber" style="padding:5px 10px; font-size:0.74rem;" onclick="saveAdminPricing('${item._id}')">Save Pricing</button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function selectSkuForPos(id) {
+    document.getElementById('posSkuSelect').value = id;
+    updateTotalPreview();
+    document.getElementById('posSkuSelect').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function renderMoneyMakers(txList) {
+    const box = document.getElementById('moneyMakersList');
+    if (!box) return;
+
+    const sevenDaysAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+    const weeklySalesBySku = {};
+
+    for (const tx of txList) {
+      const ts = new Date(tx.createdAt).getTime();
+      if (ts < sevenDaysAgo) continue;
+      const units = Number(tx.totalUnits || tx.quantity || 0);
+      if (tx.type === 'bikri') {
+        weeklySalesBySku[tx.itemId] = (weeklySalesBySku[tx.itemId] || 0) + units;
+      } else if (tx.type === 'void_bikri') {
+        weeklySalesBySku[tx.itemId] = (weeklySalesBySku[tx.itemId] || 0) - units;
+      }
+    }
+
+    const ranked = allItems
+      .map(item => {
+        const cost = Number(item.costPrice || 0);
+        const retail = Number(item.retailPrice || item.unitPrice || 0);
+        const sold7d = Math.max(0, weeklySalesBySku[item._id] || 0);
+        if (cost <= 0 || retail <= cost) return null;
+
+        const profitPerUnit = retail - cost;
+        const marginPct = Math.round((profitPerUnit / retail) * 100);
+        const boxUnits = Number(item.unitsPerBox || item.boxMultiple || 12);
+        const shelfCapital = cost * boxUnits;
+        const weeklyProfit = profitPerUnit * sold7d;
+        const returnPer1k = shelfCapital > 0 ? Math.round((weeklyProfit / shelfCapital) * 1000) : 0;
+
+        return { item, marginPct, sold7d, returnPer1k, profitPerUnit };
+      })
+      .filter(Boolean)
+      .sort((a, b) => (b.returnPer1k - a.returnPer1k) || (b.marginPct - a.marginPct))
+      .slice(0, 3);
+
+    if (!ranked.length) {
+      box.innerHTML = '<div class="hint">Set Cost & Retail prices in Show SKUs below to rank weekly Rs return per 1k.</div>';
+      return;
+    }
+
+    box.innerHTML = ranked.map((r, idx) => `
+      <div class="roi-card">
+        <div>
+          <div style="font-weight:800; font-size:0.86rem;">${idx + 1}. ${r.item.name} (${r.item.size || ''})</div>
+          <div class="hint" style="margin-top:2px;">Margin: <strong style="color:var(--green);">${r.marginPct}%</strong> · ${r.sold7d}u sold/7d · Rs ${Math.round(r.profitPerUnit)}/unit</div>
+        </div>
+        <div class="roi-badge">${r.returnPer1k > 0 ? `Rs ${r.returnPer1k} / 1k wk` : `Rs ${Math.round(r.profitPerUnit)} profit`}</div>
+      </div>
+    `).join('');
   }
 
   // --- POS Actions ---
@@ -647,7 +1084,7 @@
     try {
       const res = await fetch(`${API_BASE}/transactions`, {
         method: 'POST',
-        headers: authHeaders(false),
+        headers: authHeaders(true),
         body: JSON.stringify({
           itemId,
           type,
@@ -703,7 +1140,7 @@
     try {
       const res = await fetch(`${API_BASE}/transactions`, {
         method: 'POST',
-        headers: authHeaders(false),
+        headers: authHeaders(true),
         body: JSON.stringify({
           itemId: pendingVoidTx.itemId,
           type: voidType,
@@ -724,7 +1161,7 @@
 
   async function loadTransactions() {
     try {
-      const res = await fetch(`${API_BASE}/transactions`, { headers: authHeaders(false) });
+      const res = await fetch(`${API_BASE}/transactions?limit=100`, { headers: authHeaders(true) });
       if (!res.ok) return;
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.transactions || []);
@@ -736,6 +1173,17 @@
         new Date(t.createdAt).toDateString() === todayStr
       ).length;
       document.getElementById('todayLogCount').textContent = `Today: ${todayCount} logs`;
+
+      if (adminToken) {
+        if (data.summary) {
+          document.getElementById('pnlBikri').textContent = `Rs ${Math.round(data.summary.totalBikri || 0).toLocaleString()}`;
+          document.getElementById('pnlKharid').textContent = `Rs ${Math.round(data.summary.totalKharid || 0).toLocaleString()}`;
+          document.getElementById('pnlNet').textContent = `Rs ${Math.round(data.summary.netCashflow || 0).toLocaleString()}`;
+          document.getElementById('pnlSub').textContent =
+            `${data.summary.unitsSold || 0} units sold · ${data.summary.unitsPurchased || 0} units purchased (${list.length} entries)`;
+        }
+        renderMoneyMakers(list);
+      }
 
       const voidedIds = new Set(list.filter(t => t.voidOf).map(t => String(t.voidOf)));
 
@@ -751,6 +1199,7 @@
         const isSale = tx.type === 'bikri';
         const dispUnits = tx.totalUnits || tx.quantity;
         const sizePart = tx.itemSize && !String(tx.itemName).includes(tx.itemSize) ? ` (${tx.itemSize})` : '';
+        const amtText = (adminToken && tx.totalAmount) ? ` · Rs ${Math.round(tx.totalAmount)}` : '';
 
         let badgeClass = isSale ? 'badge-bikri' : 'badge-kharid';
         let badgeText = isSale ? 'BIKRI' : 'KHARID';
@@ -774,7 +1223,7 @@
               <div class="hint" style="margin-top:2px;">${tx.note || new Date(tx.createdAt).toLocaleString()}</div>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
-              <span style="font-weight:800;">${sign}${dispUnits}u</span>
+              <span style="font-weight:800;">${sign}${dispUnits}u${amtText}</span>
               ${actionHtml}
             </div>
           </div>
@@ -783,7 +1232,75 @@
     } catch (e) {}
   }
 
+  // --- Stock & Admin Pricing Updates ---
+  async function toggleStock(id, inStock) {
+    try {
+      const res = await fetch(`${API_BASE}/items/${id}`, {
+        method: 'PATCH',
+        headers: authHeaders(false),
+        body: JSON.stringify({ inStock })
+      });
+      if (!res.ok) throw new Error(await parseApiError(res, 'Stock update failed'));
+      const target = allItems.find(i => i._id === id);
+      if (target) target.inStock = inStock;
+      renderItems();
+      showToast(inStock ? 'Marked IN STOCK' : 'Marked OUT OF STOCK');
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  async function saveAdminPricing(id) {
+    const unitsPerBox = Number(document.getElementById(`boxQty_${id}`).value) || 12;
+    const costPrice = Number(document.getElementById(`cost_${id}`).value) || 0;
+    const retailPrice = Number(document.getElementById(`retail_${id}`).value) || 0;
+    const boxRate = Number(document.getElementById(`boxRate_${id}`).value) || 0;
+
+    try {
+      const res = await fetch(`${API_BASE}/items/${id}/pricing`, {
+        method: 'PATCH',
+        headers: authHeaders(true),
+        body: JSON.stringify({ unitsPerBox, costPrice, retailPrice, boxRate })
+      });
+      if (!res.ok) throw new Error(await parseApiError(res, 'Pricing save failed'));
+      showToast('Pricing & Box Qty saved');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
+  // --- Add SKU Modal (Admin Only) ---
+  function openAddModal() { document.getElementById('addSkuModal').classList.remove('hidden'); }
+  function closeAddModal() { document.getElementById('addSkuModal').classList.add('hidden'); }
+
+  async function createNewSku() {
+    const name = document.getElementById('newName').value.trim();
+    const size = document.getElementById('newSize').value.trim();
+    const category = document.getElementById('newCategory').value.trim() || 'Other Beverages';
+    const barcode = document.getElementById('newBarcode').value.trim();
+    if (!name) return showToast('Enter item name');
+
+    try {
+      const res = await fetch(`${API_BASE}/items`, {
+        method: 'POST',
+        headers: authHeaders(false),
+        body: JSON.stringify({ name, size, category, barcode, inStock: true })
+      });
+      if (!res.ok) throw new Error(await parseApiError(res, 'Failed to add item'));
+      closeAddModal();
+      document.getElementById('newName').value = '';
+      document.getElementById('newSize').value = '';
+      document.getElementById('newBarcode').value = '';
+      showToast('New item added');
+      loadAllData();
+    } catch (e) {
+      showToast(e.message);
+    }
+  }
+
   // --- Boot ---
+  applyAdminUiState();
   if (!staffToken) {
     document.querySelector('.container').classList.add('hidden');
     document.getElementById('staffLoginModal').classList.remove('hidden');
