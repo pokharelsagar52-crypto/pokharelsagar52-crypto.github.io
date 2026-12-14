@@ -125,6 +125,7 @@
       display: flex;
       gap: 8px;
       margin-bottom: 8px;
+      position: relative;
     }
     input, select {
       width: 100%;
@@ -137,6 +138,31 @@
       outline: none;
     }
     input:focus, select:focus { border-color: var(--orange); }
+
+    .search-dropdown {
+      background: #141414;
+      border: 1px solid var(--orange);
+      border-radius: 9px;
+      margin-top: -4px;
+      margin-bottom: 10px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+    .search-hit {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+    .search-hit:last-child { border-bottom: none; }
+    .search-hit:active { background: rgba(247, 127, 0, 0.2); }
+    .search-hit-sub {
+      font-size: 0.72rem;
+      color: var(--cyan);
+    }
 
     #camWrap {
       display: none;
@@ -160,7 +186,7 @@
 
     .qty-row {
       display: grid;
-      grid-template-columns: 44px 1fr 44px 110px;
+      grid-template-columns: 44px 1fr 44px 104px auto;
       gap: 6px;
       margin-bottom: 8px;
     }
@@ -183,6 +209,45 @@
       font-weight: 700;
       margin-bottom: 8px;
     }
+
+    .basket-box {
+      background: #141414;
+      border: 1px dashed rgba(0, 245, 212, 0.5);
+      border-radius: 10px;
+      padding: 10px 11px;
+      margin-bottom: 10px;
+    }
+    .basket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+      text-transform: uppercase;
+    }
+    .basket-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.82rem;
+    }
+    .basket-line:last-child { border-bottom: none; }
+    .basket-del {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 6px;
+      padding: 3px 7px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .pos-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -190,7 +255,7 @@
     }
     .pos-actions .btn {
       padding: 13px 10px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       text-transform: uppercase;
       letter-spacing: 0.3px;
     }
@@ -447,7 +512,6 @@
       <button class="btn btn-red" onclick="lockAdmin()">Lock Admin</button>
     </div>
 
-    <!-- P&L Scorecards -->
     <div class="stats-grid" style="margin-bottom:6px;">
       <div class="stat-box">
         <div class="stat-val green" id="pnlBikri">Rs 0</div>
@@ -464,7 +528,6 @@
     </div>
     <div class="hint" style="text-align:center; margin-bottom:12px;" id="pnlSub">0 units sold · 0 units purchased (0 entries)</div>
 
-    <!-- Top Money Makers (Weekly Return per Rs 1,000) -->
     <div style="font-size:0.8rem; font-weight:800; color:var(--green); margin-bottom:6px; text-transform:uppercase; letter-spacing:0.4px;">
       Money Makers (Push These — Return per Rs 1k/wk)
     </div>
@@ -472,7 +535,6 @@
       <div class="hint">Log priced sales to see top cash-on-cash SKUs.</div>
     </div>
 
-    <!-- Collapsible Catalog & Pricing Manager (Hidden from Staff) -->
     <div style="border-top:1px solid var(--border); padding-top:10px;">
       <div class="card-header" style="margin-bottom:8px;">
         <div style="font-size:0.82rem; font-weight:800; color:var(--amber);">Catalog, Stock & Pricing (<span id="statTotal">0</span> SKUs · <span id="statIn" style="color:var(--green);">0</span> In · <span id="statOut" style="color:var(--red);">0</span> Out)</div>
@@ -506,7 +568,7 @@
   <!-- POS Counter Card -->
   <div class="card card-highlight">
     <div class="card-header">
-      <div class="card-title">POS Counter — Scan & Record</div>
+      <div class="card-title">POS Counter — Scan, Type & Chain</div>
       <button class="btn btn-cyan" id="scanCamBtn" onclick="toggleCamScanner()">Scan Cam</button>
     </div>
 
@@ -519,14 +581,18 @@
       </div>
     </div>
 
+    <!-- Unified Scan / Type / Search Bar -->
     <div class="row">
-      <input type="text" id="barcodeInput" placeholder="Scan or type barcode..." onkeydown="if(event.key==='Enter') lookupBarcode()" />
+      <input type="text" id="barcodeInput" placeholder="Scan barcode or type item name (e.g. somer, 8848, 650)..." oninput="handleSmartSearch()" onkeydown="if(event.key==='Enter') lookupBarcode()" />
       <button class="btn" style="width:auto; min-width:64px;" onclick="lookupBarcode()">Find</button>
     </div>
 
+    <!-- Instant Type-Ahead Matches -->
+    <div class="search-dropdown hidden" id="smartSearchResults"></div>
+
     <div class="row">
       <select id="posSkuSelect" onchange="updateTotalPreview()"></select>
-      <button class="btn btn-orange" style="width:auto; min-width:86px;" onclick="linkBarcodeToSku()">Link SKU</button>
+      <button class="btn btn-orange hidden" id="linkSkuBtn" style="width:auto; min-width:86px;" onclick="linkBarcodeToSku()">Link SKU</button>
     </div>
 
     <div class="qty-row">
@@ -537,20 +603,30 @@
         <option value="unit">Units</option>
         <option value="box">Boxes</option>
       </select>
+      <button class="btn btn-amber" style="white-space:nowrap;" onclick="addToOrderBasket()">+ Chain</button>
+    </div>
+
+    <div class="calc-preview" id="totalPreview">Current line: 1 unit</div>
+
+    <!-- Multi-Item Order Basket -->
+    <div class="basket-box hidden" id="orderBasketBox">
+      <div class="basket-header">
+        <span id="basketSummaryHeader">Order Basket (0 items)</span>
+        <button class="basket-del" onclick="clearOrderBasket()">Clear</button>
+      </div>
+      <div id="orderBasketList"></div>
     </div>
 
     <div class="row">
       <input type="text" id="posNoteInput" placeholder="Optional note (e.g. supplier bill #, party order)..." />
     </div>
 
-    <div class="calc-preview" id="totalPreview">Total: 1 unit</div>
-
     <div class="pos-actions">
-      <button class="btn btn-green" onclick="recordTransaction('bikri')">Record Bikri (Sale)</button>
-      <button class="btn btn-cyan" onclick="recordTransaction('kharid')">Record Kharid (In)</button>
+      <button class="btn btn-green" id="btnRecordBikri" onclick="recordTransaction('bikri')">Record Bikri (Sale)</button>
+      <button class="btn btn-cyan" id="btnRecordKharid" onclick="recordTransaction('kharid')">Record Kharid (In)</button>
     </div>
 
-    <div class="hint">Scan a barcode repeatedly to auto-add quantity, or pick an SKU above.</div>
+    <div class="hint">Type any letters or scan barcode to pick an SKU. Tap <strong>+ Chain</strong> to stack boxes + loose units or multiple items into one transaction.</div>
   </div>
 
   <!-- Recent Ledger (Append-Only with Explicit Void) -->
@@ -590,6 +666,7 @@
     <div class="row"><input type="text" id="newSize" placeholder="Size (e.g. 320ml)" /></div>
     <div class="row"><input type="text" id="newCategory" placeholder="Category (e.g. Beer, Vodka, Soft Drinks)" /></div>
     <div class="row"><input type="text" id="newBarcode" placeholder="Barcode (optional)" /></div>
+    <div class="row"><input type="number" id="newBoxUnits" min="1" placeholder="1 Box = how many units? (default: 12)" /></div>
     <button class="btn btn-orange" style="width:100%;" onclick="createNewSku()">Save Item</button>
   </div>
 </div>
@@ -624,6 +701,7 @@
   let adminToken = localStorage.getItem('sn_admin_token') || '';
   let allItems = [];
   let recentTxList = [];
+  let orderLines = [];
   let selectedCategory = 'All';
   let pendingVoidTx = null;
   let lastScannedCode = '';
@@ -765,6 +843,8 @@
     staffToken = '';
     adminToken = '';
     allItems = [];
+    orderLines = [];
+    renderOrderBasket();
     document.getElementById('staffIdInput').value = '';
     document.getElementById('staffPassInput').value = '';
     document.getElementById('itemsList').innerHTML = '';
@@ -823,6 +903,7 @@
     const isAdmin = Boolean(adminToken);
     document.getElementById('adminPnlCard').classList.toggle('hidden', !isAdmin);
     document.getElementById('adminAddBtn').classList.toggle('hidden', !isAdmin);
+    document.getElementById('linkSkuBtn').classList.toggle('hidden', !isAdmin);
     document.getElementById('headerSub').textContent = isAdmin
       ? 'BOKSE CHOWK — PARTNER ADMIN + POS'
       : 'BOKSE CHOWK — STAFF & POS';
@@ -953,6 +1034,7 @@
 
   function selectSkuForPos(id) {
     document.getElementById('posSkuSelect').value = id;
+    document.getElementById('smartSearchResults').classList.add('hidden');
     updateTotalPreview();
     document.getElementById('posSkuSelect').scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
@@ -1011,25 +1093,85 @@
     `).join('');
   }
 
-  // --- POS Actions ---
+  // --- Smart Type-Ahead & Barcode Search ---
+  function handleSmartSearch() {
+    const raw = document.getElementById('barcodeInput').value.trim();
+    const box = document.getElementById('smartSearchResults');
+    if (!raw) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    const q = raw.toLowerCase();
+    const matches = allItems.filter(i => {
+      const hay = `${i.name || ''} ${i.size || ''} ${i.category || ''} ${i.barcode || ''}`.toLowerCase();
+      return hay.includes(q);
+    }).slice(0, 8);
+
+    if (!matches.length) {
+      const noMatchMsg = adminToken
+        ? 'No matching item — pick SKU below & tap Link SKU'
+        : 'No matching item found';
+      box.innerHTML = `<div class="search-hit" style="color:var(--muted); cursor:default;">${noMatchMsg}</div>`;
+      box.classList.remove('hidden');
+      return;
+    }
+
+    box.innerHTML = matches.map(item => `
+      <div class="search-hit" onclick="pickSmartMatch('${item._id}')">
+        <div>
+          <strong>${item.name}</strong> <span style="color:var(--amber);">(${item.size || ''})</span>
+          <div class="search-hit-sub">${item.category || ''}${item.barcode ? ' · #' + item.barcode : ''}</div>
+        </div>
+        <span style="color:var(--cyan); font-weight:800; font-size:0.76rem;">Select</span>
+      </div>
+    `).join('');
+    box.classList.remove('hidden');
+  }
+
+  function pickSmartMatch(id) {
+    const item = allItems.find(i => i._id === id);
+    if (!item) return;
+    document.getElementById('posSkuSelect').value = item._id;
+    document.getElementById('barcodeInput').value = '';
+    document.getElementById('smartSearchResults').classList.add('hidden');
+    document.getElementById('posQtyInput').value = 1;
+    updateTotalPreview();
+    showToast(`Selected: ${item.name} (${item.size || ''})`);
+  }
+
   function lookupBarcode(fromCam = false) {
     const code = document.getElementById('barcodeInput').value.trim();
     if (!code) return;
-    const found = allItems.find(i => i.barcode && i.barcode.trim() === code);
-    if (found) {
+    const q = code.toLowerCase();
+
+    const exactBarcode = allItems.find(i => i.barcode && i.barcode.trim().toLowerCase() === q);
+    if (exactBarcode) {
       const sel = document.getElementById('posSkuSelect');
-      if (sel.value === found._id && lastScannedCode === code) {
+      if (sel.value === exactBarcode._id && lastScannedCode === q) {
         changeQty(1);
       } else {
-        sel.value = found._id;
+        sel.value = exactBarcode._id;
         document.getElementById('posQtyInput').value = 1;
         updateTotalPreview();
       }
-      lastScannedCode = code;
-      showToast(`Matched: ${found.name} (${found.size || ''})`);
+      lastScannedCode = q;
+      document.getElementById('smartSearchResults').classList.add('hidden');
+      showToast(`Matched: ${exactBarcode.name} (${exactBarcode.size || ''})`);
       if (fromCam) document.getElementById('barcodeInput').value = '';
+      return;
+    }
+
+    const nameMatches = allItems.filter(i =>
+      `${i.name || ''} ${i.size || ''}`.toLowerCase().includes(q)
+    );
+    if (nameMatches.length === 1) {
+      pickSmartMatch(nameMatches[0]._id);
+    } else if (nameMatches.length > 1) {
+      handleSmartSearch();
+      showToast(`${nameMatches.length} matches — tap one from the list`);
     } else {
-      showToast('New barcode — pick SKU below & tap Link SKU');
+      showToast(adminToken ? 'New barcode — pick SKU below & tap Link SKU' : 'Barcode not registered yet');
     }
   }
 
@@ -1044,6 +1186,7 @@
         body: JSON.stringify({ barcode })
       });
       if (!res.ok) throw new Error(await parseApiError(res, 'Failed to link barcode'));
+      document.getElementById('smartSearchResults').classList.add('hidden');
       showToast('Barcode linked to SKU!');
       loadAllData();
     } catch (e) {
@@ -1066,11 +1209,12 @@
     const perBox = (item && item.unitsPerBox) ? item.unitsPerBox : 12;
     const totalUnits = mode === 'box' ? qty * perBox : qty;
     document.getElementById('totalPreview').textContent = mode === 'box'
-      ? `Total: ${qty} box(es) = ${totalUnits} units`
-      : `Total: ${totalUnits} unit${totalUnits > 1 ? 's' : ''}`;
+      ? `Current line: ${qty} box(es) = ${totalUnits} units (1 box = ${perBox}u)`
+      : `Current line: ${totalUnits} unit${totalUnits > 1 ? 's' : ''}`;
   }
 
-  async function recordTransaction(type) {
+  // --- Chained Multi-Item Basket ---
+  function addToOrderBasket() {
     const itemId = document.getElementById('posSkuSelect').value;
     const item = allItems.find(i => i._id === itemId);
     if (!item) return showToast('Select an SKU first');
@@ -1079,28 +1223,129 @@
     const mode = document.getElementById('posUnitMode').value;
     const perBox = item.unitsPerBox || 12;
     const totalUnits = mode === 'box' ? rawQty * perBox : rawQty;
+
+    const existing = orderLines.find(l => l.itemId === itemId && l.unitMode === mode);
+    if (existing) {
+      existing.quantity += rawQty;
+      existing.totalUnits += totalUnits;
+    } else {
+      orderLines.push({
+        itemId,
+        itemName: item.name,
+        itemSize: item.size || '',
+        quantity: rawQty,
+        unitMode: mode,
+        totalUnits
+      });
+    }
+
+    document.getElementById('posQtyInput').value = 1;
+    document.getElementById('barcodeInput').value = '';
+    document.getElementById('smartSearchResults').classList.add('hidden');
+    lastScannedCode = '';
+    updateTotalPreview();
+    renderOrderBasket();
+    showToast(`Added to chain (${orderLines.length} line${orderLines.length > 1 ? 's' : ''})`);
+  }
+
+  function removeBasketLine(idx) {
+    orderLines.splice(idx, 1);
+    renderOrderBasket();
+  }
+
+  function clearOrderBasket() {
+    orderLines = [];
+    renderOrderBasket();
+  }
+
+  function renderOrderBasket() {
+    const box = document.getElementById('orderBasketBox');
+    const listEl = document.getElementById('orderBasketList');
+    const headerEl = document.getElementById('basketSummaryHeader');
+    const bikriBtn = document.getElementById('btnRecordBikri');
+    const kharidBtn = document.getElementById('btnRecordKharid');
+
+    if (!orderLines.length) {
+      box.classList.add('hidden');
+      bikriBtn.textContent = 'Record Bikri (Sale)';
+      kharidBtn.textContent = 'Record Kharid (In)';
+      return;
+    }
+
+    const grandUnits = orderLines.reduce((sum, l) => sum + l.totalUnits, 0);
+    headerEl.textContent = `Chained Order (${orderLines.length} lines · ${grandUnits} total units)`;
+    bikriBtn.textContent = `Record Bikri (${orderLines.length})`;
+    kharidBtn.textContent = `Record Kharid (${orderLines.length})`;
+
+    listEl.innerHTML = orderLines.map((l, idx) => {
+      const qtyDesc = l.unitMode === 'box'
+        ? `${l.quantity} box (${l.totalUnits}u)`
+        : `${l.quantity} unit${l.quantity > 1 ? 's' : ''}`;
+      return `
+        <div class="basket-line">
+          <div>
+            <strong>${l.itemName}</strong> <span style="color:var(--muted);">${l.itemSize}</span>
+            <span style="color:var(--amber); font-weight:800;"> · ${qtyDesc}</span>
+          </div>
+          <button class="basket-del" onclick="removeBasketLine(${idx})">✕</button>
+        </div>
+      `;
+    }).join('');
+
+    box.classList.remove('hidden');
+  }
+
+  async function recordTransaction(type) {
     const note = document.getElementById('posNoteInput').value.trim();
+    let linesToSubmit = [...orderLines];
+
+    if (!linesToSubmit.length) {
+      const itemId = document.getElementById('posSkuSelect').value;
+      const item = allItems.find(i => i._id === itemId);
+      if (!item) return showToast('Select an SKU first');
+
+      const rawQty = Math.max(1, parseInt(document.getElementById('posQtyInput').value, 10) || 1);
+      const mode = document.getElementById('posUnitMode').value;
+      const perBox = item.unitsPerBox || 12;
+      const totalUnits = mode === 'box' ? rawQty * perBox : rawQty;
+
+      linesToSubmit.push({
+        itemId,
+        itemName: item.name,
+        itemSize: item.size || '',
+        quantity: rawQty,
+        unitMode: mode,
+        totalUnits
+      });
+    }
 
     try {
-      const res = await fetch(`${API_BASE}/transactions`, {
-        method: 'POST',
-        headers: authHeaders(true),
-        body: JSON.stringify({
-          itemId,
-          type,
-          quantity: rawQty,
-          unitMode: mode,
-          note
-        })
-      });
-      if (!res.ok) throw new Error(await parseApiError(res, 'Could not save entry'));
+      let savedUnits = 0;
+      for (const line of linesToSubmit) {
+        const res = await fetch(`${API_BASE}/transactions`, {
+          method: 'POST',
+          headers: authHeaders(true),
+          body: JSON.stringify({
+            itemId: line.itemId,
+            type,
+            quantity: line.quantity,
+            unitMode: line.unitMode,
+            note
+          })
+        });
+        if (!res.ok) throw new Error(await parseApiError(res, `Failed on ${line.itemName}`));
+        savedUnits += line.totalUnits;
+      }
 
+      orderLines = [];
+      renderOrderBasket();
       document.getElementById('posQtyInput').value = 1;
       document.getElementById('posNoteInput').value = '';
       document.getElementById('barcodeInput').value = '';
+      document.getElementById('smartSearchResults').classList.add('hidden');
       lastScannedCode = '';
       updateTotalPreview();
-      showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${totalUnits} units)`);
+      showToast(`${type === 'bikri' ? 'Bikri' : 'Kharid'} saved (${linesToSubmit.length} line${linesToSubmit.length > 1 ? 's' : ''}, ${savedUnits} units)`);
       loadTransactions();
     } catch (e) {
       showToast(e.message);
@@ -1279,20 +1524,23 @@
     const size = document.getElementById('newSize').value.trim();
     const category = document.getElementById('newCategory').value.trim() || 'Other Beverages';
     const barcode = document.getElementById('newBarcode').value.trim();
+    const rawBox = document.getElementById('newBoxUnits').value.trim();
+    const unitsPerBox = rawBox ? Math.max(1, parseInt(rawBox, 10)) : 12;
     if (!name) return showToast('Enter item name');
 
     try {
       const res = await fetch(`${API_BASE}/items`, {
         method: 'POST',
         headers: authHeaders(false),
-        body: JSON.stringify({ name, size, category, barcode, inStock: true })
+        body: JSON.stringify({ name, size, category, barcode, unitsPerBox, inStock: true })
       });
       if (!res.ok) throw new Error(await parseApiError(res, 'Failed to add item'));
       closeAddModal();
       document.getElementById('newName').value = '';
       document.getElementById('newSize').value = '';
       document.getElementById('newBarcode').value = '';
-      showToast('New item added');
+      document.getElementById('newBoxUnits').value = '';
+      showToast(`New item added (1 box = ${unitsPerBox} units)`);
       loadAllData();
     } catch (e) {
       showToast(e.message);
